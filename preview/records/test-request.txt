@@ -1,0 +1,31 @@
+Author and run a small independent compatibility regression checkpoint. Read the
+mandatory doctrine at [PROJECT_ROOT]/docs/WORKFLOW.md and the task ledger
+[PROJECT_ROOT]/scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/LEDGER.md.
+No runtime/model calls. No production edits. All output on E:.
+
+You own only the new campaign's contract_tests/ directory (create it). Write a
+focused pytest module and concise REPORT.md; do not modify original tests. Source:
+[PROJECT_ROOT]-Lite/luna.py and new campaign v0_run.py / pilot_run.py.
+Builder is making the small patch concurrently; read ADAPTER_PATCH_REPORT.md when
+available before the final run. Do not spend time on unrelated code or grade data.
+
+Behavioral contract:
+- A recorded item.type=error containing the actual notice "Falling back from
+  WebSockets to HTTPS transport" followed by successful turn.completed is not
+  native-tool execution. It must not discard a valid response in L/v1, v0's
+  adapter guard, or the runner's posthoc event audit.
+- A terminal failed turn, unfinished fallback, unrelated error, or actual native
+  command/file/tool event must not be turned into successful inference. Preserve
+  original v0 reasoning-item allowance, and keep all event bytes for evidence.
+- A valid batch of 17 or more permitted tool calls executes every entry in order
+  and retains all results; nonempty/type/argument/allowed-tool checks remain.
+  Model, low reasoning, full-context transport, call budget, prompts and response
+  schema remain unchanged. The old 16 maximum was arbitrary and absent in schema.
+
+Use small deterministic fake completions/events; no test tied to alpha prompts.
+Exercise the shared loop and guard plus runner audit; inspect v0 guard wiring.
+Include a replay of the original failed fallback stream if useful, reading only
+[EVALUATION_ROOT]/tamagov1-2026-10-16/private/runs/K01/v1/engine/final/turn-0005/events.jsonl.
+An informative compact suite is preferred to exhaustive parametrization. About
+10 focused tests, at most 25 tool calls. Run tests, save stdout/JUnit and exact
+command. Report any failures to keeper without expanding repair scope. Stop.

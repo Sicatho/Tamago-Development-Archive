@@ -1,0 +1,63 @@
+{
+  "statuses": [
+    {
+      "arm": "L",
+      "status": "completed",
+      "count": 20
+    },
+    {
+      "arm": "v0",
+      "status": "TamagoRunStatus.PARTIAL",
+      "count": 19
+    },
+    {
+      "arm": "v0",
+      "status": "TamagoRunStatus.SUCCEEDED",
+      "count": 1
+    },
+    {
+      "arm": "v1",
+      "status": "completed",
+      "count": 19
+    },
+    {
+      "arm": "v1",
+      "status": "planning_failed",
+      "count": 1
+    }
+  ],
+  "model_calls": {
+    "L": 83,
+    "v0": 520,
+    "v1": 134
+  },
+  "errors": [
+    {
+      "id": "K02",
+      "arm": "v1",
+      "errors": [
+        {
+          "type": "completion_error",
+          "message": "tool_calls completion included final text",
+          "turn": 2
+        }
+      ]
+    }
+  ],
+  "fallback_notices": [],
+  "large_batches": [
+    {
+      "id": "F203",
+      "arm": "L",
+      "count": 18,
+      "path": "[EVALUATION_ROOT]\\tamagov1-rerun-2026-10-16\\private\\runs\\F203\\L\\engine\\request\\turn-0004\\response.json"
+    },
+    {
+      "id": "F203",
+      "arm": "v1",
+      "count": 18,
+      "path": "[EVALUATION_ROOT]\\tamagov1-rerun-2026-10-16\\private\\runs\\F203\\v1\\engine\\worker-analyze_data\\turn-0009\\response.json"
+    }
+  ],
+  "active_worlds": []
+}

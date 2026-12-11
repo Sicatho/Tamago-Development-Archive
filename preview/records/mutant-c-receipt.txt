@@ -1,0 +1,7 @@
+F................F.......F...F                                           [100%]
+=========================== short test summary info ===========================
+FAILED contract_tests\test_adapter_compat.py::test_l_fallback_notice_then_completed_returns_response_and_keeps_bytes
+FAILED contract_tests\test_adapter_compat.py::test_v0_guard_accepts_fallback_and_reasoning_and_keeps_bytes
+FAILED contract_tests\test_adapter_compat.py::test_original_k01_fallback_stream_is_accepted_by_all_layers
+FAILED contract_tests\test_adapter_compat.py::test_model_effort_context_transport_and_schema_unchanged
+4 failed, 26 passed in 0.54s

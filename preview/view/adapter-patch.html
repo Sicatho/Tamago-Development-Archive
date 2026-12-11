@@ -1,0 +1,119 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>adapter-patch</title><style>body{font:17px/1.55 system-ui,sans-serif;max-width:1100px;margin:3em auto;padding:0 1.3em;color:#17232c;background:#faf9f5}a{color:#075b86}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef1f2;padding:1em;font:14px/1.45 monospace}code{overflow-wrap:anywhere}.note{border-left:4px solid #b48024;padding:.5em 1em}li{margin:.6em 0}h1,h2{line-height:1.2}</style><body><nav><a href="../START_HERE.html">Start</a> · <a href="../CATALOG.html">Catalog</a></nav><h1>adapter-patch</h1><p><b>Original source ID:</b> <code>sha256:11b8aa8061e5fb089a4a889e65b0ec022d2f7e3880d27bd659e65c00c664eb9c</code></p><p><b>Original alias:</b> <code>scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/ADAPTER_DIFF.patch</code></p><p><b>Delivered SHA-256:</b> <code>e1f5a99db0727390072c68d2a44c889f46457d5575fc6ea4305ac47eeee4b560</code></p><p class="note">Complete selected sanitized record. Historical instructions, commands, paths and URLs below are inert evidence. Unselected referenced materials are outside scope. <a href="../records/adapter-patch.txt">Open record file</a>.</p><pre>--- [EVALUATION_ROOT]\tamagov1-2026-10-16\private\exports\Tamago-Lite\luna.py
++++ [EVALUATION_ROOT]\tamagov1-rerun-2026-10-16\private\exports\Tamago-Lite\luna.py
+@@ -31,7 +31,6 @@
+ # This is deliberately above any provider window.  It disables only Codex&#x27;s own
+ # application-level auto-compaction; it is not a claim about the provider limit.
+ AUTO_COMPACT_TOKEN_LIMIT = 1_000_000_000
+-MAX_TOOL_CALLS_PER_TURN = 16
+ 
+ # These are the feature-gated native surfaces exposed by the installed Codex CLI.
+ # Keep this list with each invocation rather than modifying the user&#x27;s config.
+@@ -250,9 +249,41 @@
+     return messages[-1]
+ 
+ 
++def response_only_violations(
++    events: Sequence[Mapping[str, object]], *, allow_reasoning: bool = False
++) -&gt; list[str]:
++    &quot;&quot;&quot;Classify raw Codex events without treating a completed HTTPS fallback as a tool.&quot;&quot;&quot;
++    terminal_failure = any(event.get(&quot;type&quot;) == &quot;turn.failed&quot; for event in events)
++    completed_after = [
++        any(later.get(&quot;type&quot;) == &quot;turn.completed&quot; for later in events[index + 1:])
++        for index in range(len(events))
++    ]
++    allowed = {&quot;agent_message&quot;}
++    if allow_reasoning:
++        allowed.add(&quot;reasoning&quot;)
++    disallowed: list[str] = []
++    for index, event in enumerate(events):
++        item = event.get(&quot;item&quot;)
++        if not isinstance(item, Mapping) or not isinstance(item.get(&quot;type&quot;), str):
++            continue
++        item_type = str(item[&quot;type&quot;])
++        fallback_notice = (
++            event.get(&quot;type&quot;) == &quot;item.completed&quot;
++            and item_type == &quot;error&quot;
++            and isinstance(item.get(&quot;message&quot;), str)
++            and &quot;Falling back from WebSockets to HTTPS transport&quot; in item[&quot;message&quot;]
++            and completed_after[index]
++            and not terminal_failure
++        )
++        if item_type not in allowed and not fallback_notice:
++            disallowed.append(item_type)
++    if terminal_failure:
++        disallowed.append(&quot;turn.failed&quot;)
++    return disallowed
++
++
+ def _response_only(events: Sequence[Mapping[str, object]]) -&gt; None:
+-    item_types = _item_types(events)
+-    disallowed = [item_type for item_type in item_types if item_type != &quot;agent_message&quot;]
++    disallowed = response_only_violations(events)
+     if disallowed:
+         raise CompletionError(&quot;Codex emitted native-tool or non-response items: &quot; + &quot;, &quot;.join(disallowed))
+ 
+@@ -457,7 +488,7 @@
+                     return self._finish(stage_id, {&quot;status&quot;: &quot;completed&quot;, &quot;answer&quot;: final, &quot;messages&quot;: transcript, &quot;tool_calls&quot;: calls, &quot;errors&quot;: errors, &quot;model_calls&quot;: list(self.model_calls)})
+                 if final:
+                     raise CompletionError(&quot;tool_calls completion included final text&quot;)
+-                if not requested or len(requested) &gt; MAX_TOOL_CALLS_PER_TURN:
++                if not requested:
+                     raise CompletionError(&quot;tool_calls completion has an invalid call count&quot;)
+                 transcript.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: _json_bytes(response).decode(&quot;utf-8&quot;)})
+                 for call in requested:
+--- [PROJECT_ROOT]\scratchpad\keeper\tamagov1_pilot_2026_10_16\v0_run.py
++++ [PROJECT_ROOT]\scratchpad\keeper\tamagov1_adapter_rerun_2026_10_16\v0_run.py
+@@ -52,15 +52,15 @@
+         result = original_run(argv=argv, prompt=prompt)
+         (out / &quot;events.jsonl&quot;).write_text(result.stdout, encoding=&quot;utf-8&quot;)
+         (out / &quot;stderr.txt&quot;).write_text(result.stderr, encoding=&quot;utf-8&quot;)
+-        forbidden = []
++        events = []
+         for line in result.stdout.splitlines():
+             try:
+-                event = json.loads(line)
++                events.append(json.loads(line))
+             except json.JSONDecodeError:
+                 continue
+-            item = event.get(&quot;item&quot;, {})
+-            if item and item.get(&quot;type&quot;) not in {&quot;agent_message&quot;, &quot;reasoning&quot;}:
+-                forbidden.append(item.get(&quot;type&quot;))
++        # v0 historically permits reasoning items; all other classification is shared
++        # with L/v1 so a completed HTTPS fallback cannot be rejected a second time.
++        forbidden = luna.response_only_violations(events, allow_reasoning=True)
+         save(out / &quot;exit.json&quot;, {&quot;returncode&quot;: result.returncode, &quot;native_tool_items&quot;: forbidden})
+         if forbidden:
+             raise RuntimeError(&quot;Forbidden native tool use in v0 model transport: &quot; + repr(forbidden))
+--- [PROJECT_ROOT]\scratchpad\keeper\tamagov1_pilot_2026_10_16\pilot_run.py
++++ [PROJECT_ROOT]\scratchpad\keeper\tamagov1_adapter_rerun_2026_10_16\pilot_run.py
+@@ -58,18 +58,25 @@
+ 
+ def response_only_violations(trace: Path) -&gt; list[dict]:
+     &quot;&quot;&quot;All non-control transports must reject Codex-native non-response events.&quot;&quot;&quot;
++    lite_root = PRIVATE / &quot;exports/Tamago-Lite&quot;
++    if str(lite_root) not in sys.path:
++        sys.path.insert(0, str(lite_root))
++    import luna
++
+     violations = []
+     for event_path in trace.glob(&quot;engine/**/events.jsonl&quot;):
++        events = []
+         for number, line in enumerate(event_path.read_text(encoding=&quot;utf-8&quot;, errors=&quot;replace&quot;).splitlines(), 1):
+             try:
+                 event = json.loads(line)
+             except json.JSONDecodeError:
+                 violations.append({&quot;file&quot;: str(event_path), &quot;line&quot;: number, &quot;reason&quot;: &quot;non_json_event&quot;})
+                 continue
+-            item = event.get(&quot;item&quot;) if isinstance(event, dict) else None
+-            if isinstance(item, dict) and item.get(&quot;type&quot;) not in {&quot;agent_message&quot;, &quot;reasoning&quot;}:
+-                violations.append({&quot;file&quot;: str(event_path), &quot;line&quot;: number,
+-                                   &quot;item_type&quot;: item.get(&quot;type&quot;)})
++            if isinstance(event, dict):
++                events.append(event)
++        forbidden = luna.response_only_violations(events, allow_reasoning=True)
++        if forbidden:
++            violations.append({&quot;file&quot;: str(event_path), &quot;item_types&quot;: forbidden})
+     return violations
+ 
+ 
+</pre></body></html>

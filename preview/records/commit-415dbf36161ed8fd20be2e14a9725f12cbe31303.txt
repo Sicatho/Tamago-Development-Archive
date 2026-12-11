@@ -1,0 +1,52 @@
+tree 96eaf1ef7b7e61edd38137f17d0881cae209734c
+parent a54884a42760b62f7771deab29fb492b6f43539f
+author [REDACTED_PERSON] <[REDACTED_EMAIL_5f5e50df3bc7]> 1787411197 +0500
+committer [REDACTED_PERSON] <[REDACTED_EMAIL_5f5e50df3bc7]> 1787411197 +0500
+
+test(TICKET-028): C7 supersession + C8 arbitration-naming RED pins (4 RED, 6 fences)
+
+Tests only, zero production changes. Adds the keeper's late scope items to the
+TICKET-028 pin set, in the same contract style as a54884a4.
+
+C7 - the supersession exit, filed as C3's FIFTH exit route
+  tests/test_rs_effectguard.py: +2 RED, +2 fences/controls.
+  A leaf electing planning:request_plan mid-DAG makes the executor return
+  _finish(status="superseded") (agentic_planner_executor.py:531-546). Every pending
+  node goes into superseded_node_ids on a plan_remainder_superseded_by_route_commit
+  receipt that no code reads; in armB/r1 the discarded node was the write itself.
+  Reproduced without a model: status superseded, node_results EMPTY (not even the
+  route-committing leaf keeps a result), superseded_node_ids ["write_smeltery_total"],
+  zero faults. Pins: the discarded required node mints the same typed fault family as
+  the C3 pins, and the run cannot close SUCCEEDED/Verified over it. Fence: a route
+  commit with an EMPTY remainder stays lawful and un-faulted, so C7 cannot be
+  "satisfied" by faulting every route commit. Carry-forward/merge-rebase of the
+  remainder is deliberately unpinned - separately ruled arc.
+
+C8 - silent arbitration drops get names
+  tests/test_rs_arbitrationnames.py (new, RS-ARBITRATIONNAMES): 2 RED, 4 fences.
+  Turn arbitration has three outcomes and only one leaves a record. :925-929 retires
+  the pending explicit plans and clears fork proposals with arbitration_reason_codes
+  still (); :952 clears a losing fork proposal whenever the turn carried no tool plans,
+  because the emitting guard at :937 requires model_plans. The :937-938 path DOES emit
+  model_tool_plan_not_dispatched_explicit_support_precedence plus an advisory to the
+  next turn - that is the template, and it is fenced along with duplicate suppression.
+  Neither pin asserts a literal code: each compares the drop turn's reason-code surface
+  against a matched no-conflict control run and requires the difference to be non-empty,
+  with _turn_reason_codes collecting every *reason_codes field by introspection so a
+  better-named field satisfies C8 without a test amendment. Observability only -
+  equivalence checking via _model_plan_key (:2500) is latent and unruled, and nothing
+  here presumes it.
+
+Suite state after this commit (five suites, -p no:randomly):
+  45 passed, 19 xfailed, 8 xpassed
+Burn-down: 0/19 flipped, 0 broken - RS-LEAFANSWER 0/6, RS-EFFECTGUARD 0/8,
+RS-LANELABEL 0/2, RS-ARBITRATIONNAMES 0/2, RS-DEGRADEEXIT 0/1.
+Full suite unchanged against its pre-existing baseline: 11 failed / 3304 passed, the
+same 11 failures that reproduce with these files removed.
+
+PIN_REPORT_d066.md gains a C7/C8 section, per-pin rows, deviation D8, and the two
+findings surfaced while authoring: the supersession exit records no node results at
+all, and an un-conflicted fork proposal does leave a code (so C8's silence is specific
+to the arbitration path).
+
+Co-Authored-By: [REDACTED_PERSON] <[REDACTED_EMAIL_5f5e50df3bc7]>

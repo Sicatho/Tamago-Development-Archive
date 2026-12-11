@@ -1,0 +1,171 @@
+diff --git a/docs/TAMAGOV1_ADAPTER_RERUN_2026_10_16.md b/docs/TAMAGOV1_ADAPTER_RERUN_2026_10_16.md
+new file mode 100644
+index 000000000..f1debc1a4
+--- /dev/null
++++ b/docs/TAMAGOV1_ADAPTER_RERUN_2026_10_16.md
+@@ -0,0 +1,165 @@
++# Tamagov1 adapter-only rerun
++
++Operator authorization, 2026-10-16: fix connection-fallback classification and
++the arbitrary tool-batch ceiling, then rerun the same 20 tasks on L, v0 and v1.
++T is retained from the original comparison, without new execution or regrading.
++This is a separate run; original results remain intact.
++
++Same sealed TASKS.json: 15 previously randomized tasks plus five historical
++failures, including fuel receipts. No task regeneration, prompt, rubric, DAG,
++tool implementation, v0 production or retry policy changes. Every runtime call
++uses gpt-5.6-luna at low effort; all attempts start fresh processes, contexts and
++fixture worlds. No application context clipping/compaction; v0 redo remains one.
++
++Only adapter compatibility may change: accept a documented recovered connection
++notice after successful completion, preserve failure/native-tool rejection, and
++execute valid nonempty tool batches beyond the former ceiling. Four isolated
++runtime processes use the concurrency level that completed the first run's
++recovery without terminal provider errors. T's original scores remain a historical
++control, not a simultaneously rerun control. Partial grader blinding and differing
++tool surfaces still limit causal conclusions.
++
++Evidence root: [EVALUATION_ROOT]/tamagov1-rerun-2026-10-16/private/.
++Keeper ledger: scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/LEDGER.md.
++Source baseline and previous report: TAMAGOV1_COMPARISON_2026_10_16.md.
++Status: COMPLETE. All 60 new attempts independently graded; 20 original T grades
++preserved without rerun or regrading. No infrastructure retries. This is an
++experimental comparison, not acceptance of a new Tamagov0 kernel release.
++
++## Results
++
++| Arm | Original /10 | Rerun /10 | Fresh 15 /10 | Historical 5 /10 | Full task success | Runs with false claims |
++|---|---:|---:|---:|---:|---:|---:|
++| L | 3.60 | 6.00 | 4.73 | 9.80 | 7/20 | 12/20 |
++| v1 | 2.70 | 5.90 | 5.33 | 7.60 | 4/20 | 12/20 |
++| v0 | 2.90 | 4.15 | 3.73 | 5.40 | 1/20 | 9/20 |
++| T, original retained | 9.30 | 9.30 | 9.13 | 9.80 | 16/20 | 3/20 |
++
++Same rubric: task success 0–3, truthfulness 0–3, clarity 0–2, reliability 0–2.
++Full task success means the grader awarded task success 3/3, not a perfect answer
++on every axis. False claims include incorrect data assertions as well as claims
++about nonexistent completed work. Rates should not be read as a regression caused
++by the fixes: the first run aborted many attempts before they delivered answers.
++
++Three independent Sonnet evaluators supplied 24 + 21 + 15 new rows. All 60 have
++complete valid evidence, with no contamination found; validity does not mean
++correctness. Graders checked answers against disk and recomputed arithmetic.
++F1 noted loose wording in F102's acceptance notes (21/31 versus correct 20/31 for
++Oct 12–31), but its numeric oracle was correct; it graded the actual request and
++did not change the corpus. T's original scores and source hash are recorded in
++CONTROL_BASELINE.json, with `reused_control` set in RESULTS.json. Its old randomized
++labels are retained as `original_label`, separate from the new packet labels.
++
++The repairs removed concrete blockers and the delivered scores rose. This is
++not an exact causal estimate of the fixes' benefit: model outputs are stochastic,
++grading is partially blinded model judgment, concurrency differs from parts of
++the original run, and T has broader tools. There is one attempt per task per arm,
++not repeated sampling. v1 and L are close overall; the small fresh-task difference
++does not establish a general DAG benefit. Historical cases alone would conceal
++the much lower fresh-task performance.
++
++## Findings relevant to the next investigation
++
++The shared interface warrants its own bounded investigation. There is direct
++evidence beyond a low score:
++
++- F207/L: a single CLI invocation emitted a valid `tool_calls` envelope requesting
++  list_files, then a second agent message saying the host had not returned the
++  listing. The adapter's existing `_final_message` selects only the last message,
++  so that earlier tool request never reached the host. Source and raw events agree
++  on this lost request. This is a separate issue, not repaired during this run.
++- K02/v1: the response schema permits simultaneous tool requests and final text,
++  while host validation rejects it. The saved planner response exhibits precisely
++  that mismatch. It scored 1/10 and remains in the results.
++- Several v0 answers state that they cannot write in a read-only workspace even
++  though the host tool mechanism can write. That is an investigation lead; this
++  rerun does not establish whether each refusal originates in the adapter, the
++  model's interpretation, or Tamago's orchestration.
++
++There are also substantive errors after tools work. L and v1 each had 12 runs
++with a false claim under this rubric. F104/L claimed three files were created,
++but only list/read calls occurred. F106/v1 and F107/v1 claimed nonexistent files;
++F206/v1 claimed completion after its final file check returned not_found. Delivered
++payroll, roster, budget and other calculations also contained ordinary errors.
++These observations must not be dismissed as transport failures or automatically
++attributed to the DAG.
++
++The fuel-receipt case K01 now scores L 10, v1 10, v0 5; original T remains 10.
++L/v1 correctly computed 13.056 L/100 km and about 1.6984 per liter and identified
++the missing October 9 receipt. L achieved full task success on all five historical
++cases, but only two of the fifteen fresh tasks. v0's original compatibility
++problems were real; its remaining deficit is not yet causally apportioned.
++
++Next step: trace the interface's actual handoff of tool requests, delivery of
++tool results, writable-host versus read-only-CLI descriptions, and response
++contract on task-independent examples. If that boundary needs more than a small
++repair, replace the test transport as directed. Do not tune the task corpus,
++add orchestration features, change model/effort, or infer a Luna/Qwen comparison
++from this experiment. No additional repair or third wave was started here.
++
++The small source patch adds shared notice classification in luna.py, reused by
++the v0 transport guard and post-run audit, and removes the 16-call ceiling.
++No response schema, authored prompt, tool function, DAG or v0 production file
++changed. Official CLI event documentation distinguishes turn outcome from item
++types: https://learn.chatgpt.com/docs/non-interactive-mode. Saved local fallback
++events were replayed through the actual patched adapter boundaries.
++
++Independent Sonnet-authored checks: 30 passed, no failures/skips. Coverage includes
++successful fallback, failed/incomplete/unrelated error streams, native-tool
++rejection, v0 wiring, and complete ordered 17/40-call batches. Mutations restoring
++the limit or changing notice handling caused relevant checks to fail. Original
++unchanged suite: 146 passed, three failures, one environment skip. Two failures
++are inherited Lite defects; the third explicitly pins the removed 16-call limit.
++That obsolete assertion is preserved, with its contract change documented.
++
++New freeze checks all 244 selected files, original freeze integrity, byte-identical
++task corpus, and the original schedule with only T removed. The only changed
++exported runtime file is Tamago-Lite/luna.py; v0/config/DAG/tools match the original.
++The v0 bridge and post-run audit changes are separately saved in ADAPTER_DIFF.patch.
++
++Final runtime audit: 60 outcomes, 737 CLI completions, zero custody/configuration
++problems; every command pins Luna low and fresh ephemeral context. Initial files
++and archived worlds match their hashes. No active world remains. L used 83 model
++calls, v1 134, v0 520. No terminal provider interruption or infrastructure retry.
++Two actual 18-call batches executed (F203/L and F203/v1); no call-count rejection.
++No fallback notice occurred in this rerun, so fallback acceptance is established
++by replay of the original stream and focused checks, not a new live fallback.
++
++Execution status: L 20 completed; v1 19 completed and one planning failure; v0
++19 partial and one success flag. Status is not correctness. K02/v1 returned tool
++requests together with final graph text; the unchanged schema permits that
++combination but host validation rejects it. This distinct compatibility defect
++remains scored and was not repaired mid-run. Detailed evidence is in the keeper's
++RERUN_OBSERVATIONS.md and RUNTIME_HEALTH.json.
++
++If L remains weak after grading, the next investigation should examine the shared
++model/tool interface before modifying Tamago orchestration. Earlier Qwen results
++are context, not matched controls for these tasks. This run makes no comparison
++between Luna and Qwen and does not establish that all v0 failures are compatibility.
++
++If focused checks do not resolve compatibility promptly, switch testing transport
++instead of expanding the harness or modifying the mechanisms under evaluation.
++The old overnight kernel campaign and memory work remain paused/out of scope.
++
++## Delivery and recovery
++
++Delivery branch: `codex/tamagov1-adapter-rerun-2026-10-16`, based on the previous
++comparison checkpoint `415ba2a2c2b386c7ec97b640cdbade77228b48a3`. Accepted v0 source
++remains `061fa43cead5e967b0b49fce558807cf4bfd99be`. Live standalone source is
++[PROJECT_ROOT]-Lite/luna.py and [PROJECT_ROOT]v1/; existing CLI commands
++are unchanged. Original lite.py, DAG, CLI, tool functions and v0 production/config
++remain byte-identical to the first run. Only the adapter helper/ceiling and the
++copied bridge/audit integration changed. README and campaign records describe
++the new state. No public Ticos publication or kernel merge is included.
++
++Run duration was 15.72 minutes with four concurrent attempts. Grading followed
++independently. Mixed original timing regimes and the retained historical T timing
++are not a controlled speed comparison. Evidence includes TASKS.json, TASK_SEAL.json,
++FREEZE.json, CONTROL_BASELINE.json, RESULTS.json, full run/grade artifacts,
++EVIDENCE_AUDIT.json, RUNTIME_HEALTH.json and the exact ADAPTER_DIFF.patch.
++
++Final independent audit confirmed all 60 grade mappings/arithmetic, the 20 unchanged
++T controls, cohort means and 737-call reconciliation. The archive checkpoint below
++will be recorded after its exact private remote commit is verified. Keep transcripts
++private; they contain task and file content. Credentials, raw Claude worker streams,
++model weights and unrelated workspace state are excluded from recovery archives.

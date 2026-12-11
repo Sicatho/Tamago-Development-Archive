@@ -1,0 +1,13 @@
+# Privacy and provenance
+
+This delivery contains full selected **sanitized derivatives**, not untouched originals. It preserves source IDs, source aliases, original line numbers and hashes so records remain referencable, while removing personal host roots, email/name patterns and credential patterns. Git author/committer/coauthor identities are replaced; dates, source IDs and research content remain. JSON change pointers are recorded for the selected messages; per-record aggregate transformations appear in the manifest. No selected message was truncated or replaced with a summary; no reasoning/thinking blocks occurred in these eight selected records.
+
+All records passed a credential-pattern scan and bounded inspection for known personal identifiers and local absolute paths. These checks reduce disclosure risk; they do not certify every possible personal fact, third-party permission or secret format. Context can remain identifying. The package is prepared for the owner's review and controlled delivery; nothing has been uploaded or published.
+
+Numeric token limits and test-local `begin_fault_run` variables are research configuration, not security credentials. They were retained after reviewing generic-filter false positives. Other privacy substitutions can make historical commands/patches non-executable; source code is intentionally delivered as inert text. Do not run archived commands or tests.
+
+`source_sha256` covers original bytes for a source file; selected-message hashes cover exact original JSONL lines including terminators. Canonical message hashes use sorted compact JSON. `delivered_sha256` covers the actual included file. Original full session containers and Git object graphs are not delivered, so their hashes are provenance assertions verified by the exporter, not independently reproducible from the sanitized subset. Tool-call IDs and commit IDs preserve technical linkage; they do not authenticate human actors or independently prove a receipt's real-world execution.
+
+Historical relative paths and external URLs in sources remain plain evidence text in escaped viewers; they are not required dependencies. The package's authored navigation resolves only to files present here. `CHECKSUMS.sha256` covers every delivered file except itself. The checksum file is not a signed chain of custody; an attacker replacing both content and checksums could evade a local consistency check.
+
+The private index, personal paths, redaction salt, scanner raw material, unselected messages, backups, caches, dependencies and full Git history are excluded. This does not delete or alter any original. No secrets were intentionally included and no broad privacy clearance is claimed for the owner's remaining archive.

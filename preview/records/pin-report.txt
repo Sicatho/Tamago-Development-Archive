@@ -1,0 +1,451 @@
+# TICKET-028 — RED-pin authoring report (lane d066)
+
+Branch `d066`, worktree `[PROJECT_PARENT]/wt/d066`, base `852a0d95`.
+Input: `scratchpad/night_2026_08_22/ARCH4_FALLBACK_AUDIT.md` §6 (contract C1–C6) and §7
+(draft pins 1–20), plus the keeper's late scope addition **C7 / C8** (TICKET-027's
+mechanism, keeper-verified — §6 of this report). Tests only — **zero production-code
+changes**; `git status` shows the four new files under `tests/` and nothing else authored
+by this lane.
+
+Convention followed: `tests/test_rs_leafscope.py` (the most recent RED suite) — one
+`red_target(item, clause)` per pin, `xfail(strict=False)` via `tests/red_support.py`,
+unbuilt symbols imported inside the test body, undecorated tests are FENCES, and a
+module docstring that carries the defect at file:line with its live witness.
+
+---
+
+## 1. Counts
+
+| | |
+|---|---|
+| RED pins authored (all fail NOW, each at its own assertion) | **23** (19 for C1–C8 at `415dbf36`, + 4 gate findings at `c1dd212a` — §6) |
+| Fences / instrument controls authored (all GREEN now) | **27** |
+| Pins broken (setup error, collection error, wrong-reason failure) | **0** |
+| Draft pins deliberately not authored | **5** (13, 21, 22, 23, and pin 11 arms 3–4) |
+
+> **Reading this section.** §1–§5 describe the suites as authored against the PRE-implementation
+> base `415dbf36`, where all 19 C1–C8 pins were RED. At the current head `c1dd212a` those 19 have
+> flipped and the 4 gate-finding pins of §6 are the RED ones. Live state is always the burn-down:
+> **19/23 flipped, 4 RED, 0 broken.**
+
+Command and exact result:
+
+```
+python -m pytest tests/test_rs_leafanswer.py tests/test_rs_effectguard.py \
+    tests/test_rs_lanelabel.py tests/test_rs_arbitrationnames.py \
+    tests/test_rs_leafscope.py tests/test_seam_taxonomy.py -p no:randomly -q
+
+45 passed, 19 xfailed, 8 xpassed in 1.20s
+```
+
+- **19 xfailed** = the 19 new RED pins (15 for C1–C6, 4 for C7/C8).
+- **8 xpassed** = `tests/test_rs_leafscope.py`'s already-flipped pins (pre-existing state,
+  untouched by this lane; the keeper removes those decorators at stamp).
+- **45 passed** = 19 new fences + `test_rs_leafscope.py`'s 3 fences + `test_seam_taxonomy.py`.
+
+Burn-down (`python tools/red_burndown.py` over the four new files) reports
+`0/19 flipped`, `0 broken` — RS-LEAFANSWER 0/6, RS-EFFECTGUARD 0/8, RS-LANELABEL 0/2,
+RS-ARBITRATIONNAMES 0/2, RS-DEGRADEEXIT 0/1.
+
+**No regressions.** Full suite on this branch: `11 failed, 3304 passed, 4 skipped,
+94 xfailed, 314 xpassed`, plus one collection error in `tests/test_rs_memoryfeed.py`
+(`no checkout root with .tamago/results above this file` — the worktree has no
+`.tamago/results`). All 11 failures and that collection error reproduce **identically
+with the new files removed**, so they are pre-existing on `d066` and none are attributable
+to this lane. Verified by moving the files aside and re-running the six affected modules:
+same 11 failures. (Pre-C7/C8 baseline was `3298 passed / 90 xfailed`; the deltas are
+exactly the 6 new fences and 4 new RED pins.)
+
+---
+
+## 2. Per-pin table
+
+`RED` = fails now, must flip. `FENCE` = passes now, must stay green.
+`CTRL` = instrument control (passes now; exists so a RED pin's failure is attributable).
+
+### `tests/test_rs_leafanswer.py` — C1 / C2 / C6 (map items `RS-LEAFANSWER`)
+
+| # | §7 ref | test id | state | right-reason evidence (actual failure output) |
+|---|---|---|---|---|
+| — | — | `test_the_leaf_really_did_answer_the_node_instruction` | CTRL | proves `leaf_model_output_text == "5183"` and the read was notarised, so pins 1–3 fail on the substitution and not on a mute fixture |
+| 1 | pin 1 | `test_leaf_review_proposes_the_leaf_models_own_answer` | **RED** | `assert 'Smeltery docket. On hand: 5183 ingots, 7462 billets.' == '5183'` — the reviewer's `proposed_answer` is the notary quote |
+| 2 | pin 2 | `test_leaf_review_proposal_and_expectation_are_not_the_same_string` | **RED** | `assert '<quote>' != '<quote>'` — proposed and expected are the same string; the "reject concrete mismatches" instruction is unanswerable |
+| 3 | pin 3 | `test_leaf_answer_digest_survives_into_the_review_request` | **RED** | digest mismatch with `{'model_turn': '5183', 'review_request': '<quote>', 'kernel_note': 'model declared done; answer composed only from Notary-verified tool support'}` — the F1 drift, named by its own kernel note |
+| — | — | `test_the_substituted_answer_is_the_notary_quote_not_a_third_string` | CTRL | records TODAY's mechanism (goes RED by design when C1 lands — keeper deletes at stamp) |
+| — | — | `test_the_c2_fixture_really_produces_a_notarised_bounded_partial` | CTRL | proves C2's three-part precondition holds before pins 4/5 assert its consequence |
+| 4 | pin 4 | `test_notarised_produce_is_not_quarantined_by_a_composition_verdict` | **RED** | `assert 'docket_text' not in ['docket_text']` — the skip receipt names a produce the kernel notarised |
+| 5 | pin 5 | `test_dependent_of_a_notarised_demoted_leaf_still_executes` | **RED** | `assert 'skipped' != 'skipped'` on `sum_smeltery_counts` — r4's dropped `reduce`, exactly |
+| 6 | pin 6 (substituted arm) | `test_a_skipped_produce_stays_quarantined_and_propagates` | FENCE | see deviation D2 |
+| 7 | pin 7 | `test_bounded_partial_without_notarised_support_stays_quarantined` | FENCE | green; `values[produces]` is non-empty and still correctly unusable, so non-emptiness is proven not to be the discriminator |
+| 19 | pin 19 | `test_an_unverifiable_leaf_still_degrades_and_never_reads_verified` | FENCE | green; tier stays `BoundedPartial` |
+| — | — | `test_the_c6_fixture_really_banked_a_value_before_the_fault` | CTRL | proves the leaf took two turns and the typed fault was recorded |
+| 17 | pin 17 | `test_typed_leaf_fault_keeps_the_value_banked_before_it` | **RED** | `assert [] == ['Smeltery docket. …']` — turn 1's notarised read is gone after turn 2 faults |
+| — | — | `test_a_typed_leaf_fault_is_never_silently_swallowed` | FENCE | C6 must not make the malformed turn disappear from the record |
+
+### `tests/test_rs_effectguard.py` — C3 / C4 / C7 (map items `RS-EFFECTGUARD`, `RS-DEGRADEEXIT`)
+
+| # | §7 ref | test id | state | right-reason evidence |
+|---|---|---|---|---|
+| — | — | `test_the_r4_shape_really_drops_the_reduce` | CTRL | proves the `reduce` is skipped and no `file_write` exists in the plan (r4's isolating property) |
+| 8 | pin 8 | `test_dropped_reduce_mints_a_planned_effect_never_dispatched_fault` | **RED** | `assert []` — the fault ledger is empty; `reduce ∉ PLANNED_EFFECTFUL_ACTION_TYPES` |
+| 9 | pin 9 | `test_a_dropped_reduce_denies_the_run_a_succeeded_close` | **RED** | `assert <TamagoRunStatus.SUCCEEDED> is not <TamagoRunStatus.SUCCEEDED>` — the run closes SUCCEEDED with its arithmetic never run |
+| 10 | pin 10 | `test_a_dropped_reduce_denies_the_verified_tier` | **RED** | `{'answer_tier': 'Verified', 'answer_rating_score': '100', 'action_claims_backed_by_receipts': 'False'}` — the r4 badge, intact |
+| — | — | `test_the_bounds_exits_really_leave_the_write_unvisited` | CTRL | proves the planned `file_write` has **no node_result at all** at both bounds exits — absent, not skipped |
+| 11a | pin 11 arm 1 | `test_total_actions_exit_mints_a_fault_for_the_undispatched_write` | **RED** | `assert []` — `bounded_total_actions_exceeded` mints nothing for an unvisited `file_write` |
+| 11b | pin 11 arm 2 | `test_token_budget_exit_mints_a_fault_for_the_undispatched_write` | **RED** | `assert []` — same at `bounded_token_budget_exceeded` |
+| 12 | pin 12 | `test_every_planned_node_leaves_a_typed_record` | **RED** | `{'unaccounted': ['write_smeltery_total'], 'executed': ['read_smeltery_docket'], 'faults': []}` — the census does not balance |
+| — | — | `test_the_first_degradation_exit_really_fires_here` | CTRL | proves the fixture takes `:623-658` and not a bounds exit; also records (without pinning) `self_prompt_cycles == 0` |
+| 14 | pin 14 | `test_the_degraded_exit_names_itself` | **RED** | `assert set()` — every result reason code is an echo of some node's own codes; the exit contributes nothing |
+| — | — | `test_the_bounds_exits_already_name_themselves` | FENCE | anti-vacuity for pin 14: the same structural assertion passes at exits that DO name themselves |
+| — | C7 | `test_the_supersession_exit_really_discards_the_write` | CTRL | proves `node_results == []` and `superseded_node_ids == ['write_smeltery_total']` on a receipt no code reads |
+| C7a | C7 (a) | `test_supersession_mints_a_fault_for_the_discarded_write` | **RED** | `assert []` — the discarded `file_write` mints nothing |
+| C7b | C7 (b) | `test_supersession_with_unexecuted_required_nodes_cannot_close_succeeded` | **RED** | `assert <SUCCEEDED> is not <SUCCEEDED>` — the run closes SUCCEEDED over a write that vanished |
+| — | C7 | `test_a_supersession_that_discards_nothing_stays_lawful` | FENCE | `superseded_node_ids == []` with the head leaf `completed` and zero faults — route commit stays usable |
+| 18 | pin 18 | `test_a_healthy_write_chain_still_dispatches_and_lands_on_disk` | FENCE | see deviation D4 for coverage limits |
+
+### `tests/test_rs_lanelabel.py` — C5 / F7 (map item `RS-LANELABEL`)
+
+| # | §7 ref | test id | state | right-reason evidence |
+|---|---|---|---|---|
+| — | — | `test_the_dag_lane_fixture_really_is_the_dag_lane` | CTRL | proves the run is in the DAG lane by the SOUND signals before asserting on the false one |
+| 15a | pin 15 | `test_dag_leaf_tool_payload_does_not_claim_the_fallback_lane` | **RED** | `source == 'agentic_planner_no_plan_fallback_loop_final_run_result'` on a DAG-leaf payload |
+| 15b | pin 15 | `test_dag_lane_record_carries_no_fallback_token_anywhere` | **RED** | `{'occurrences': 6, 'dag_leaf_markers': 8}` — the audit's §0 false signal, reproduced at unit level with no model |
+| 16 | pin 16 | `test_a_genuine_fallback_payload_keeps_its_typed_lane_markers` | FENCE | green; asserts every signal in §0's fallback column (`no_plan_fallback: True`, `agentic_planner_no_plan_fallback_loop_executed`, `status: fallback_bounded_partial`, receipt `node_id`/`produces`) |
+| 20 | pin 20 | `test_the_fallback_lane_still_stops_on_no_progress_and_closes_honestly` | FENCE | green; turn ledger `[True, False, False]` — `strict_A`/`_C`/`_E` verbatim — plus the no-progress kernel note and the disclaimer prefix |
+| — | — | `test_the_fallback_lane_still_carries_its_own_source_label` | FENCE | the literal is correct at the fallback caller (`:518`) and must survive a per-caller derivation |
+
+### `tests/test_rs_arbitrationnames.py` — C8 (map item `RS-ARBITRATIONNAMES`)
+
+| # | ref | test id | state | right-reason evidence |
+|---|---|---|---|---|
+| — | C8 | `test_the_explicit_plan_really_was_retired_undispatched` | CTRL | the model's read notarised while the explicit `discover_list` produced `file_world_discover_receipt_payloads == []` — latched off at `:925`, never run |
+| C8a | C8 (i) | `test_model_precedence_names_the_retired_explicit_plan` | **RED** | `{'drop_turn_codes': [], 'control_turn_codes': []}` — nothing distinguishes a turn that retired a plan from one that did not |
+| — | C8 | `test_the_fork_proposal_really_was_discarded` | CTRL | the calculator won (`12645` notarised), `fork_packet_refs == ()` and `fork_receipt_refs == ()`, while the un-conflicted control DOES leave a code |
+| C8b | C8 (ii) | `test_explicit_precedence_names_the_discarded_fork_proposal` | **RED** | `{'drop_turn_codes': [], 'control_turn_codes': ['fork_child_response_schema_or_value_missing']}` — the silence is specific to the arbitration path |
+| — | C8 (template) | `test_a_losing_model_tool_plan_is_still_named_and_still_advised` | FENCE | green; `model_tool_plan_not_dispatched_explicit_support_precedence` plus `"Request not dispatched … file_world:read"` reaching turn 2's prompt |
+| — | C8 (iii) | `test_a_suppressed_duplicate_request_is_still_named` | FENCE | green; `duplicate_succeeded_request_not_redispatched` survives |
+
+---
+
+## 3. Deviations from the draft list, with justification
+
+**D1 — pin 13 (C4 retry budget) authored, then REMOVED.**
+Authored as `test_degraded_return_spends_the_replan_budget_first` under the first C4
+ruling, then removed on the operator's re-ruling: *"C4 re-ruled 2026-08-22: symptom-first,
+retry policy deferred pending post-root-fix evidence."* The first-degradation bail-out is
+now treated as a SYMPTOM of kernel-caused degradation, so no retry-spend behaviour is
+built or pinned until C1/C2/C3 land and live evidence shows genuine model-authored
+degradations. Pin 14 (exit naming) is kept — pure observability, unaffected.
+The observation itself is preserved in
+`test_the_first_degradation_exit_really_fires_here`'s docstring, explicitly flagged as
+*"observation, not contract"*, so the evidence is not lost when the question reopens.
+
+**D2 — pin 6's `refused` arm is UNREACHABLE; the `skipped` arm is substituted.**
+Draft pin 6 asks for a node ending `refused` whose produce is still quarantined. On this
+tree the only node-level `refused` is `unknown_action_type_at_execution`
+(`agentic_planner_executor.py:1953-1958`), and `validate_agentic_plan` rejects an unknown
+action type first (`agentic_planner.py:686-687` → `unknown_action_type:<t>`), so the plan
+exits at `plan_validation_failed_before_execution` and never reaches that branch.
+Constructing it would require monkeypatching the validator — i.e. pinning against a tree
+that does not exist. Substituted `test_a_skipped_produce_stays_quarantined_and_propagates`,
+which carries the same anti-blanket-pass duty on a reachable path: a `skipped` node's own
+produce must still propagate its quarantine to ITS dependents.
+
+**D3 — pin 11 authored with 2 arms, not 4.**
+- `bounded_total_actions_exceeded` ✔ authored (RED).
+- `bounded_token_budget_exceeded` ✔ authored (RED).
+- `dependency_queue_stalled_no_ready_nodes` ✘ **unreachable** through
+  `execute_agentic_plan_kernel`. Reaching it needs a remaining node whose input is neither
+  bound nor quarantined; every such plan is caught upstream by validation
+  (`dangling_input_ref:<ref>`, plus `reduce_consumes_no_prior_output:<node>`) and returns
+  at `plan_validation_failed_before_execution` with `node_results == []`. Verified
+  empirically before dropping the arm.
+- first-degradation exit ✘ **no hole to pin there.** At `:623-658` the dependency queue has
+  already drained, so every node carries a result — executed or `skipped` — and effectful
+  skipped nodes already mint via the existing guard at `:416`. The only gap at that exit is
+  the ACTION TYPE, which is pin 8. Pinning it twice would be duplication, not coverage.
+
+**D4 — pin 18 (`r1_write_plain`'s passing shape) is a substituted deterministic fence.**
+The draft's "3 write ops" is a count of dispatched world receipts on a LIVE row
+(`armB_dp` `20260815T191236Z`, `bollard_count.txt` = `4372`, tier `Verified`) with a model
+in the loop. ISSUES.md §A forbids draw-dependent pins in this lane, so the count is not
+reproducible here.
+*What the substitute covers:* the whole executor-side write leg on real production code
+and a real file world — read leaf notarises, `reduce` computes `12645`, the `file_write`
+node dispatches **exactly once** through `leaf_loop_apply_tool_dispatcher_stage`, the file
+lands on disk with the computed value, `file_write_succeeded: True`, reason code
+`file_write_effect_dispatched_once`, the plan closes `succeeded` at tier `Verified`, and
+one declared-write subrun reaches its sink.
+*What it does NOT cover:* the boot path above the executor (already fenced by
+`tests/test_rs_filewrite.py::test_full_boot_declared_file_write_lands_on_disk`), the live
+3-op count, the final-answer gate, and anything model-elected. A regression living only
+above the executor would pass this fence.
+
+**D5 — pin 15 split into two tests.**
+`15a` asserts the single field that carries the lie (`leaf_tool_payload["source"]`), so the
+failure message points straight at `tamago_agentic_planner_execution_stage.py:1946`.
+`15b` is the draft's recursive-substring form, in the shape §0 actually measured it
+(count over the serialised execution record). Neither prescribes a replacement token —
+that is the implementer's naming choice; the contract's floor is only that a DAG-leaf
+payload may not claim a lane it is not in.
+
+**D6 — C6 filed in `test_rs_leafanswer.py`, not `test_rs_lanelabel.py`.**
+The brief's file map put C5 *and* C6 in `lanelabel`. C6 ("a malformed leaf turn does not
+delete the leaf's prior verified work") is a verified-work-survival contract sharing C2's
+fixtures, seam (`:585`) and failure mode; `lanelabel` is about the lane discriminator and
+shares nothing with it. Filed with C1/C2 so the fixture and the seam stay together.
+`lanelabel` is C5 plus the two fallback-lane fences (16, 20).
+
+**D7 — pins 21–23 (mutation arms) not authored, per the brief.**
+They are post-implementation gate arms, not tests. Their kill targets are named in the
+suites so the gate can wire them without re-deriving: arm 21 (`:801` re-introduced) kills
+pins 1–3; arm 22 (`bounded_partial` restored to the quarantine set) kills pins 4–5;
+arm 23 (`PLANNED_EFFECTFUL_ACTION_TYPES` shrunk) kills pins 8–10, and also C7a (the
+supersession fault rides the same family).
+
+**D8 — C7 filed in `test_rs_effectguard.py`, C8 in a new `test_rs_arbitrationnames.py`.**
+Rationale in §5. C7 is C3's fifth exit route and reuses its fixtures and its run-close
+helper; C8 shares nothing with any existing suite.
+
+---
+
+## 4. Owed adjudications surfaced while authoring — READ BEFORE IMPLEMENTING C3
+
+**A1 (BLOCKING for C3) — C3's `model_run` clause collides head-on with a standing green
+fence.** C3 says coverage must extend to *"minimally `reduce` and `model_run`"*. But
+`tests/test_rs_leafscope.py:563` (`test_legitimate_non_effectful_dependency_skip_is_unchanged`)
+is a GREEN fence asserting that a dependency-skipped **`model_run`** node
+(`total_lantern_counts`, instruction *"Total the lantern counts."*) mints **no** fault —
+docstring: *"the guard must not turn every cascade step into a fault."* Implementing C3's
+`model_run` clause as written breaks that fence.
+
+Because of this I authored the `reduce` arm **only** (pin 8), which is what the audit's own
+arithmetic requires (r4's whole failure is a dropped `reduce`) and which conflicts with
+nothing. A `model_run` pin is **not authored** and must not be inferred from pin 12 — pin 12
+is deliberately the weakest sufficient form, accepting a dependency-skip RECEIPT as a typed
+record, precisely so it stays compatible with the leafscope fence.
+
+Plausible reconciliation for the operator, offered not assumed: mint for `reduce` and for
+TERMINAL nodes (which the leafscope fence explicitly excludes — it fences only the middle
+node) while leaving mid-chain `model_run` relays quiet. That satisfies both. It needs a
+ruling, not a guess.
+
+**A2 (non-blocking) — a third un-adjudicated exit found.**
+`plan_validation_failed_before_execution` (`agentic_planner_executor.py:305`) returns with
+`node_results == []`: EVERY planned node, `file_write` included, is unexecuted and
+unrecorded. It is not in C3's list of exits. Arguably nothing was "planned to run" when the
+plan was never accepted — which is why I did not pin it. Filed rather than chased.
+
+**A3 (non-blocking, already in the audit §5) — `tier: "Verified"` on a
+`fallback_bounded_partial`.** Reproduced deterministically here: the fallback payload
+carries `status: "fallback_bounded_partial"` and `tier: "Verified"` in the same record.
+The final-answer gate caught it in the live traces; the latent `too_broad` is unpinned, and
+`test_a_genuine_fallback_payload_keeps_its_typed_lane_markers` deliberately does **not**
+fence the tier field so a later fix is free to correct it.
+
+**A4 (context for C1's implementer) — C1 without C2 makes r9 WORSE, and the suites show it.**
+On master the 4f4530bb rescue (`:2070-2078`) fires because
+`_leaf_answer_restates_verified_support` compares the SUBSTITUTED answer to itself — audit
+§2 step 3a. The moment C1 lands, the leaf answers `"5183"` while its verified value is the
+whole docket line, the agreement test fails, and the r9 demotion + quarantine returns. That
+is exactly why the C2 pins use a post-C1 leaf payload at the `leaf_loop_runner` boundary
+rather than driving the real loop: driving the loop would entangle C2 with F1 and hide F3
+behind the rescue. **C1 and C2 must land together.**
+
+---
+
+## 5. C7 / C8 — the keeper's late scope addition
+
+Both landed after the C1–C6 suites were committed (`a54884a4`) and are filed in the same
+contract style. Neither is speculative: both mechanisms were verified at source in this
+tree and reproduced deterministically before a line of test was written.
+
+### C7 — the supersession exit, filed as C3's FIFTH exit route
+
+Filed into `tests/test_rs_effectguard.py` rather than a new suite, because it is the same
+hole as C3(b) reached by a different route: an un-executed required node that leaves no
+typed record. Same fault family, same run-boundary consequence, same fixtures.
+
+Reproduced at unit level, with no model:
+
+```
+status: superseded   tier: BoundedPartial   reason_codes: ('plan_remainder_superseded_by_route_commit',)
+node_results: []
+faults: []
+receipt: {"receipt_type": "plan_remainder_superseded_by_route_commit", "status": "superseded",
+          "superseded_node_ids": ["write_smeltery_total"], "node_executed": false, …}
+```
+
+Two things worth the keeper's eye, neither of which was in the brief:
+
+1. **`node_results` is EMPTY.** Not just the discarded write — the route-committing leaf
+   keeps no result either. The supersession exit returns before any of that turn's node
+   results are appended, so the census hole here is wider than at the bounds exits.
+2. **`superseded_node_ids` is the ONLY place the discarded write is named**, on a receipt
+   with no reader. Confirmed by search: nothing consumes
+   `plan_remainder_superseded_by_route_commit` outside the emitter.
+
+**Not pinned, deliberately:** any carry-forward / merge-rebase of the superseded remainder.
+That is a separately ruled arc and the brief excludes it; the pins say only *a discarded
+required node must be recorded and must not be laundered into a SUCCEEDED/`Verified`
+close.*
+
+**Fence:** `test_a_supersession_that_discards_nothing_stays_lawful` — a route commit with
+an EMPTY remainder (every other node already executed) stays lawful and un-faulted. Without
+it, C7 could be "satisfied" by faulting every route commit, which would make the
+planning-request route unusable. The fence asserts the head leaf really completed, so
+"nothing discarded" is a fact and not an empty plan.
+
+### C8 — silent arbitration drops get names
+
+New suite `tests/test_rs_arbitrationnames.py`, map item `RS-ARBITRATIONNAMES`. It is a
+loop-arbitration observability contract, sharing no fixture, seam or failure mode with the
+other three suites; folding it into any of them would have made their docstrings dishonest
+about what they cover.
+
+Turn arbitration has three outcomes; only one leaves a record:
+
+| outcome | site | code emitted today |
+|---|---|---|
+| model wins, explicit plans retired + forks cleared | `:922-933` (`:925`, `:929`) | **none** |
+| explicit wins, losing model TOOL PLAN | `:937-938` | `model_tool_plan_not_dispatched_explicit_support_precedence` + an advisory to the next turn |
+| explicit wins, losing FORK PROPOSAL (no tool plans that turn) | `:952` | **none** — the `if model_plans and …` guard at `:937` is False |
+| duplicate suppression | `:889` | `duplicate_succeeded_request_not_redispatched` |
+
+Both silent paths are pinned; both named paths are fenced. The middle row is the template
+C8 must copy — including the ADVISORY, not just the ledger code, because ARCH-5 invariant 5
+is about telling the *model*, and the fence asserts `"Request not dispatched … file_world:read"`
+actually reaches turn 2's prompt.
+
+**Assertion design.** Neither pin asserts a literal code — that would pre-empt the
+implementer's naming. Each compares the drop turn's reason-code surface against a **matched
+control run of the same shape with no arbitration conflict**, and requires the difference to
+be non-empty. `_turn_reason_codes` collects every `*reason_codes` field off the turn by
+introspection, so an implementer who adds a new, better-named field satisfies C8 without a
+test amendment. The C8(b) control is especially load-bearing: an un-conflicted fork proposal
+*does* leave `fork_child_response_schema_or_value_missing`, which proves the silence is
+specific to the arbitration path and not to forks generally.
+
+**Not pinned, deliberately:** equivalence-checking / de-duplication behaviour. The audit
+notes `_model_plan_key` (`iterative_model_tool_loop.py:2500`) exists and is used for
+duplicate keys but not for arbitration; adopting it there is a latent, unruled design
+choice. Nothing in this suite presumes it, and the docstring says so.
+
+---
+
+## 6. Gate-finding pins (2026-08-22, post-`c1dd212a`)
+
+`GATE_REVIEW_d066.md` returned **FIX-FIRST** on the Codex implementation. Four more pins
+authored into the existing suites ahead of the repair dispatch, per keeper ruling. All four
+are **RED against `c1dd212a`**, each reproduced at source before a line of test was written,
+and each verified under `--runxfail` to die at its own assertion.
+
+| ref | test id | file | state | right-reason evidence (captured at `c1dd212a`) |
+|---|---|---|---|---|
+| — | `test_the_blank_done_turn_fixture_really_reaches_the_c1_branch` | leafanswer | FENCE | loop `completed`, read notarised, kernel note is C1's retained-answer note |
+| **N3** | `test_a_completed_leaf_with_blank_model_text_falls_back_to_the_grounded_answer` | leafanswer | **RED** | `assert ''` — receipt `final_answer` is empty on a `completed` node; reviewer handed `'   '` |
+| — | `test_a_nonblank_leaf_answer_is_still_retained_verbatim` | leafanswer | FENCE | the N3 fallback must fire only on blank text, never undo C1 |
+| — | `test_the_b2_fixture_really_rescued_the_produce` | leafanswer | FENCE | head `bounded_partial` + notarised, write consumed the produce (rescue fired) |
+| **B2** | `test_a_rescued_produce_never_confers_verified_authority_downstream` | leafanswer | **RED** | `assert True is not True` on `content_source_verified`; banked value is the exhaustion disclaimer |
+| — | `test_a_genuinely_verified_upstream_still_confers_verified_downstream` | leafanswer | FENCE | accepted lineage still yields `content_source_verified: True` |
+| — | `test_the_decision_point_false_branch_really_discards_the_write` | effectguard | FENCE | exit `decision_point_not_satisfied_no_replan_adapter`, write has no node_result |
+| **B3** | `test_decision_point_remainder_clear_records_and_faults_the_discarded_write` | effectguard | **RED** | `{'executed': ['gate_smeltery','read_smeltery_docket'], 'receipt_node_ids': [...,None], 'faults': []}` — the write is unaccounted |
+| — | `test_a_satisfied_decision_point_discards_nothing_and_faults_nothing` | effectguard | FENCE | the true branch stays ordinary flow, zero faults |
+| — | `test_the_succeeded_close_demotion_already_works` | effectguard | FENCE | SUCCEEDED → PARTIAL / BoundedPartial / accepted False |
+| **N1** | `test_a_partial_close_cannot_keep_verified_over_an_undispatched_effect` | effectguard | **RED** | `{'answer_tier': 'Verified', 'accepted_final_answer': 'True'}` on a PARTIAL close carrying the fault |
+| — | `test_a_partial_close_without_the_fault_keeps_its_tier` | effectguard | FENCE | the demotion is triggered by the FAULT, not by the status |
+
+**4 RED / 8 green** (4 fences + 4 instrument controls). Every RED pin ships with both a
+*positive* control (proving the defect's precondition really held) and a *negative* control
+(proving the repair cannot be a blanket flip). The negative controls are the load-bearing
+half here — three of the four findings have an obvious over-correction:
+
+- B2 → never mark anything verified (kills `r1_write_plain`'s `Verified` tier);
+- B3 → fault on every decision_point (makes the checkable-criterion node unusable);
+- N1 → demote every PARTIAL close (demotes runs with no denying fault at all).
+
+### Design notes on the four
+
+**N3** asserts the FLOOR, not a literal: the answer must be non-empty *and* carry the
+notarised support the leaf earned. An implementer who composes something better than
+`_grounded_answer` still satisfies it. The paired fence re-asserts C1 on the same fixture
+family, because "always compose from verified values when they exist" would be an N3 fix
+that silently re-introduces F1.
+
+**B2** is asserted on the DOWNSTREAM CONSUMER (`content_source_verified`,
+`verified_answer_values` on the write receipt), not on `verified_refs`. The set is
+executor-local; what the contract governs is what a reader is told. The prose check keys
+off `_LEAF_REVIEW_EXHAUSTION_MARKER` — the opening words of `_leaf_review_exhaustion_answer`
+— so it catches the disclaimer wherever it surfaces rather than pinning one string.
+
+**B3** asserts both halves C3 asks for: a typed record naming the node (so a census can
+find it) AND the planned-effect fault (so the close is denied). Its control proves this is a
+genuinely different route from the ones already pinned — the exit code is
+`decision_point_not_satisfied_no_replan_adapter`, which
+`test_every_planned_node_leaves_a_typed_record` cannot reach because that pin drives the
+bounds exit.
+
+**N1** deliberately does NOT assert `run_status`. PARTIAL is already a truthful status; the
+clause under test is the verified claim, and asserting the status would over-constrain the
+repair. `_succeeded_verified_run_close` was parameterised with `run_status=` so the pin and
+its SUCCEEDED-path fence drive the *identical* close and differ by exactly one field.
+
+### Not pinned, per keeper ruling
+
+- **B1** (the unconditional `TamagoTypedFault` catch swallowing model-adapter faults in
+  every lane) — already covered by `tests/test_rs_orientation.py::test_never_write_table_probe_fault_and_crash`,
+  confirmed still XFAIL at `c1dd212a` and expected to flip back on repair. No new pin.
+- **N2** (`retain_model_answer_for_review` defaults False, so the fallback lane, the
+  reviewer-less DAG-leaf path and the default boot spine still get the notary quote) —
+  **keeper ruling: accepted design.** The caller-selected C1 mode is deliberate; reviewer-less
+  lanes keep the grounded compose because there is no reviewer for the leaf's own text to
+  travel to. Recorded here rather than pinned. Note for the record: this means audit §2
+  step 1's framing ("the leaf's own answer is destroyed") remains literally true in three of
+  four call sites, and any future decision to widen C1 will need its own pins.
+
+### Suite state after these pins
+
+```
+python -m pytest tests/test_rs_leafanswer.py tests/test_rs_effectguard.py \
+    tests/test_rs_lanelabel.py tests/test_rs_arbitrationnames.py \
+    tests/test_rs_orientation.py tests/test_seam_taxonomy.py -p no:randomly -q
+
+1 failed, 49 passed, 5 xfailed, 41 xpassed in 3.86s
+```
+
+Burn-down over the four TICKET-028 suites: **19/23 flipped, 4 RED, 0 broken** —
+RS-LEAFANSWER 6/8, RS-EFFECTGUARD 8/10, RS-LANELABEL 2/2, RS-ARBITRATIONNAMES 2/2,
+RS-DEGRADEEXIT 1/1.
+
+Full suite at head: `15 failed, 3308 passed, 4 skipped, 80 xfailed, 332 xpassed`. That is
+the gate's own head baseline (`15 / 3300 / 76 / 332`) **plus exactly these additions** —
++8 passed (the 8 green controls and fences), +4 xfailed (the 4 RED pins), failures and
+xpassed unchanged. No regression introduced by this lane.
+
+### The one hard failure in my suite is the obsolete C1 control — keeper call
+
+`test_rs_leafanswer.py::test_the_substituted_answer_is_the_notary_quote_not_a_third_string`
+FAILS at `c1dd212a`, and that is **by design**: it is the attribution control I authored to
+record the pre-fix mechanism, and its own docstring says *"goes RED when C1 lands — the
+keeper deletes this control at stamp, when the three pins above flip."* The three C1 pins
+have flipped. Amendments are keeper-gated so I have not removed it, but it is the single
+hard failure in these four suites and it will keep firing through the repair dispatch. The
+gate calls it "the known obsolete C1 control". **Recommend deleting it at stamp** — it has
+discharged its purpose.
+
+---
+
+## 7. Nothing unpinnable at unit level was hidden
+
+Everything the draft asked for is either authored, or listed above with the mechanism that
+blocks it (D2 unreachable-by-validation, D3 unreachable/no-hole, D4 draw-dependent,
+D1 operator-deferred, D7 out of scope by the brief). No pin was weakened to make it pass and
+no pin was authored that fails for a reason other than the defect it names — each RED
+failure message in §2 was captured from `pytest --runxfail` and checked against the defect's
+file:line.
+
+Fixture sentinels are fresh: `5183` / `7462` / `12645` and the stems `smeltery_docket` /
+`smeltery_total` occur nowhere else in `tamago/` or `tests/` (checked before authoring). No
+burned numeral (508/2526/421/6/347/953/4228/8683/1431/638/945) and no numeral from the
+audit's own traces (4127/2896/3907/1264/271/682) is used, so a sentinel hit here can only
+come from these fixtures.

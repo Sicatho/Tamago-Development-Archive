@@ -1,0 +1,1106 @@
+{
+  "edition": "Tamago portable selected-record delivery 2026-11-24",
+  "scope": "Three selected research episodes; not full project, full sessions, private index, or runnable project",
+  "records": [
+    {
+      "key": "adapter-ledger",
+      "source_id": "sha256:605dee5e803b76f7b4491616ea15b5aecd60a7dc7885340c66c344b1a1b6a98f",
+      "kind": "source-file",
+      "episode": 1,
+      "source_alias": "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/LEDGER.md",
+      "source_sha256": "605dee5e803b76f7b4491616ea15b5aecd60a7dc7885340c66c344b1a1b6a98f",
+      "delivered_file": "records/adapter-ledger.txt",
+      "delivered_sha256": "c64e8dbbe709ddbe856ae060f483de871cb06856d3158ad79b2ff4d1ff6161dd",
+      "delivered_bytes": 4585,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {
+        "HOST_PATH": 1
+      },
+      "truncated": false,
+      "source_aliases": [
+        "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/LEDGER.md"
+      ],
+      "viewer_file": "view/adapter-ledger.html"
+    },
+    {
+      "key": "adapter-patch",
+      "source_id": "sha256:11b8aa8061e5fb089a4a889e65b0ec022d2f7e3880d27bd659e65c00c664eb9c",
+      "kind": "source-file",
+      "episode": 1,
+      "source_alias": "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/ADAPTER_DIFF.patch",
+      "source_sha256": "11b8aa8061e5fb089a4a889e65b0ec022d2f7e3880d27bd659e65c00c664eb9c",
+      "delivered_file": "records/adapter-patch.txt",
+      "delivered_sha256": "e1f5a99db0727390072c68d2a44c889f46457d5575fc6ea4305ac47eeee4b560",
+      "delivered_bytes": 6009,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {
+        "HOST_PATH": 6
+      },
+      "truncated": false,
+      "source_aliases": [
+        "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/ADAPTER_DIFF.patch"
+      ],
+      "viewer_file": "view/adapter-patch.html"
+    },
+    {
+      "key": "focused-report",
+      "source_id": "sha256:da334bac03e7303ff3b2c9dfd0d100befb10189454261e6b8e62d7570ecb59d9",
+      "kind": "source-file",
+      "episode": 1,
+      "source_alias": "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/contract_tests/REPORT.md",
+      "source_sha256": "da334bac03e7303ff3b2c9dfd0d100befb10189454261e6b8e62d7570ecb59d9",
+      "delivered_file": "records/focused-report.txt",
+      "delivered_sha256": "5c0b14f0dc37e5564488a195d005a762ffc59ca71557af2232c2e2bc5899a2c1",
+      "delivered_bytes": 4764,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {
+        "HOST_PATH": 2
+      },
+      "truncated": false,
+      "source_aliases": [
+        "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/contract_tests/REPORT.md"
+      ],
+      "viewer_file": "view/focused-report.html"
+    },
+    {
+      "key": "regression-junit",
+      "source_id": "sha256:c395d5cab73f241e3e8c5a56e6653dc83847d2fbdedd7ee44fc79796911be027",
+      "kind": "source-file",
+      "episode": 1,
+      "source_alias": "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/regression_junit.xml",
+      "source_sha256": "c395d5cab73f241e3e8c5a56e6653dc83847d2fbdedd7ee44fc79796911be027",
+      "delivered_file": "records/regression-junit.xml",
+      "delivered_sha256": "442c509a2f4c877a99fa667c6907ddd7a30617def7c3a87ba2f0b304c0499328",
+      "delivered_bytes": 24281,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {
+        "HOST_PATH": 9
+      },
+      "truncated": false,
+      "source_aliases": [
+        "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/regression_junit.xml"
+      ],
+      "viewer_file": "view/regression-junit.html"
+    },
+    {
+      "key": "adapter-formal-report",
+      "source_id": "sha256:c52a69519d72a274536362efdd64e043bbc1753089da40ad1c0799def88ef7b7",
+      "kind": "source-file",
+      "episode": 1,
+      "source_alias": "docs/TAMAGOV1_ADAPTER_RERUN_2026_10_16.md",
+      "source_sha256": "c52a69519d72a274536362efdd64e043bbc1753089da40ad1c0799def88ef7b7",
+      "delivered_file": "records/adapter-formal-report.txt",
+      "delivered_sha256": "ef4d1807312565a48361aead63bc0600de845f7d59d41bb48a693e9a7217f5fb",
+      "delivered_bytes": 11554,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {
+        "HOST_PATH": 3
+      },
+      "truncated": false,
+      "source_aliases": [
+        "docs/TAMAGOV1_ADAPTER_RERUN_2026_10_16.md"
+      ],
+      "viewer_file": "view/adapter-formal-report.html"
+    },
+    {
+      "key": "adapter-patch-report",
+      "source_id": "sha256:8f12101c3641f34278c0601e326716c7c32165da3330f124088181a5d50c8c9e",
+      "kind": "source-file",
+      "episode": 1,
+      "source_alias": "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/ADAPTER_PATCH_REPORT.md",
+      "source_sha256": "8f12101c3641f34278c0601e326716c7c32165da3330f124088181a5d50c8c9e",
+      "delivered_file": "records/adapter-patch-report.txt",
+      "delivered_sha256": "acb0680a040a6ff83b98092ba4431074c96c4003eb30db652689b9a5122b14f9",
+      "delivered_bytes": 1333,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {
+        "HOST_PATH": 1
+      },
+      "truncated": false,
+      "source_aliases": [
+        "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/ADAPTER_PATCH_REPORT.md"
+      ],
+      "viewer_file": "view/adapter-patch-report.html"
+    },
+    {
+      "key": "regression-review",
+      "source_id": "sha256:af0be458424bccb0766beabbc5a2e7da470d311da19a1764bde26feb1b6bb765",
+      "kind": "source-file",
+      "episode": 1,
+      "source_alias": "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/REGRESSION_REVIEW.md",
+      "source_sha256": "af0be458424bccb0766beabbc5a2e7da470d311da19a1764bde26feb1b6bb765",
+      "delivered_file": "records/regression-review.txt",
+      "delivered_sha256": "af0be458424bccb0766beabbc5a2e7da470d311da19a1764bde26feb1b6bb765",
+      "delivered_bytes": 898,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {},
+      "truncated": false,
+      "source_aliases": [
+        "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/REGRESSION_REVIEW.md"
+      ],
+      "viewer_file": "view/regression-review.html"
+    },
+    {
+      "key": "rerun-observations",
+      "source_id": "sha256:f129e43a12c5d8d3737c7a8df0a072a7c5af7acdfc7505527e944a84199f8f7f",
+      "kind": "source-file",
+      "episode": 1,
+      "source_alias": "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/RERUN_OBSERVATIONS.md",
+      "source_sha256": "f129e43a12c5d8d3737c7a8df0a072a7c5af7acdfc7505527e944a84199f8f7f",
+      "delivered_file": "records/rerun-observations.txt",
+      "delivered_sha256": "f129e43a12c5d8d3737c7a8df0a072a7c5af7acdfc7505527e944a84199f8f7f",
+      "delivered_bytes": 1821,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {},
+      "truncated": false,
+      "source_aliases": [
+        "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/RERUN_OBSERVATIONS.md"
+      ],
+      "viewer_file": "view/rerun-observations.html"
+    },
+    {
+      "key": "test-request",
+      "source_id": "sha256:69e4060c7eae9ceeb583c57e63a3b4883ea2cab616b9d0e5b045dd3e1e4deae1",
+      "kind": "source-file",
+      "episode": 1,
+      "source_alias": "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/CLAUDE_TEST_REQUEST.md",
+      "source_sha256": "69e4060c7eae9ceeb583c57e63a3b4883ea2cab616b9d0e5b045dd3e1e4deae1",
+      "delivered_file": "records/test-request.txt",
+      "delivered_sha256": "1e8625ab19f1ef785a239ddeb4ce9a4d04caab65442af3132c922173bc5e94b7",
+      "delivered_bytes": 2137,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {
+        "HOST_PATH": 4
+      },
+      "truncated": false,
+      "source_aliases": [
+        "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/CLAUDE_TEST_REQUEST.md"
+      ],
+      "viewer_file": "view/test-request.html"
+    },
+    {
+      "key": "evidence-audit",
+      "source_id": "sha256:fb0430a0cca65de6516e7b74cf1220e0c1bae201d30a36b182fb00ce7db15de1",
+      "kind": "source-file",
+      "episode": 1,
+      "source_alias": "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/EVIDENCE_AUDIT.json",
+      "source_sha256": "fb0430a0cca65de6516e7b74cf1220e0c1bae201d30a36b182fb00ce7db15de1",
+      "delivered_file": "records/evidence-audit.json",
+      "delivered_sha256": "fb0430a0cca65de6516e7b74cf1220e0c1bae201d30a36b182fb00ce7db15de1",
+      "delivered_bytes": 443,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {},
+      "truncated": false,
+      "source_aliases": [
+        "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/EVIDENCE_AUDIT.json"
+      ],
+      "viewer_file": "view/evidence-audit.html"
+    },
+    {
+      "key": "runtime-health",
+      "source_id": "sha256:b6d0f78efa3e0992ebb7c69c99a70af2d24333c48e068cc19a35c7fa649da877",
+      "kind": "source-file",
+      "episode": 1,
+      "source_alias": "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/RUNTIME_HEALTH.json",
+      "source_sha256": "b6d0f78efa3e0992ebb7c69c99a70af2d24333c48e068cc19a35c7fa649da877",
+      "delivered_file": "records/runtime-health.json",
+      "delivered_sha256": "ef783bb135aaa7a1982c4c129f9a8aed38b0572b901d3efd15ccb8580825b247",
+      "delivered_bytes": 1303,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {
+        "HOST_PATH": 2
+      },
+      "truncated": false,
+      "source_aliases": [
+        "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/RUNTIME_HEALTH.json"
+      ],
+      "viewer_file": "view/runtime-health.html"
+    },
+    {
+      "key": "focused-test-source",
+      "source_id": "sha256:5c6804938d327a95d7f57b76a2c2c2d43bec80615d40a25504ffb47a1d7363bd",
+      "kind": "source-file",
+      "episode": 1,
+      "source_alias": "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/contract_tests/test_adapter_compat.py",
+      "source_sha256": "5c6804938d327a95d7f57b76a2c2c2d43bec80615d40a25504ffb47a1d7363bd",
+      "delivered_file": "records/focused-test-source.txt",
+      "delivered_sha256": "b9ec6a669df7be73137c5b33484fd275f7f808f7b2689ad96e4bc27451c59000",
+      "delivered_bytes": 16322,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {
+        "HOST_PATH": 3
+      },
+      "truncated": false,
+      "nonsecret_preserved": "Numeric token configuration and test-local begin_fault_run return variable restored after source review; not credentials.",
+      "source_aliases": [
+        "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/contract_tests/test_adapter_compat.py"
+      ],
+      "viewer_file": "view/focused-test-source.html"
+    },
+    {
+      "key": "focused-command",
+      "source_id": "sha256:d591f62d0721f400d722919da8986007920b5a5aafbde0d63065e4a677151391",
+      "kind": "source-file",
+      "episode": 1,
+      "source_alias": "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/contract_tests/out/COMMAND.txt",
+      "source_sha256": "d591f62d0721f400d722919da8986007920b5a5aafbde0d63065e4a677151391",
+      "delivered_file": "records/focused-command.txt",
+      "delivered_sha256": "0dc767b9e775886a87f935d1f42e6391ecfd9dace93d148ed3ee0b0082b32e32",
+      "delivered_bytes": 228,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {
+        "HOST_PATH": 1
+      },
+      "truncated": false,
+      "source_aliases": [
+        "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/contract_tests/out/COMMAND.txt"
+      ],
+      "viewer_file": "view/focused-command.html"
+    },
+    {
+      "key": "focused-junit",
+      "source_id": "sha256:4adce279948f980ee8aca944c4a7ae1d1c916fd7ec7d958e6ad4a3f0e3a0ebac",
+      "kind": "source-file",
+      "episode": 1,
+      "source_alias": "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/contract_tests/out/junit.xml",
+      "source_sha256": "4adce279948f980ee8aca944c4a7ae1d1c916fd7ec7d958e6ad4a3f0e3a0ebac",
+      "delivered_file": "records/focused-junit.xml",
+      "delivered_sha256": "4adce279948f980ee8aca944c4a7ae1d1c916fd7ec7d958e6ad4a3f0e3a0ebac",
+      "delivered_bytes": 6541,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {},
+      "truncated": false,
+      "source_aliases": [
+        "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/contract_tests/out/junit.xml"
+      ],
+      "viewer_file": "view/focused-junit.html"
+    },
+    {
+      "key": "focused-stdout",
+      "source_id": "sha256:b8fd9e0bf9ce0741c828f88e12f8902639bcfab4a5a16d5211b5dadd246a9a34",
+      "kind": "source-file",
+      "episode": 1,
+      "source_alias": "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/contract_tests/out/stdout.txt",
+      "source_sha256": "b8fd9e0bf9ce0741c828f88e12f8902639bcfab4a5a16d5211b5dadd246a9a34",
+      "delivered_file": "records/focused-stdout.txt",
+      "delivered_sha256": "a44bb905394ea809894ffb121926dfb0e79367423e92d30d804e80f994b90bb4",
+      "delivered_bytes": 4548,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {
+        "USER_PATH": 1,
+        "HOST_PATH": 2
+      },
+      "truncated": false,
+      "source_aliases": [
+        "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/contract_tests/out/stdout.txt"
+      ],
+      "viewer_file": "view/focused-stdout.html"
+    },
+    {
+      "key": "focused-hash-receipt",
+      "source_id": "sha256:f4e33079804fea290face5af7ae320c3887edc965d36588bfc534c8a3be7fd4d",
+      "kind": "source-file",
+      "episode": 1,
+      "source_alias": "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/contract_tests/out/SHA256.txt",
+      "source_sha256": "f4e33079804fea290face5af7ae320c3887edc965d36588bfc534c8a3be7fd4d",
+      "delivered_file": "records/focused-hash-receipt.txt",
+      "delivered_sha256": "2655db3e94e467662ebb7e4c1d6a6772f715823a5302be20440a2e29a34a4c6b",
+      "delivered_bytes": 353,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {
+        "HOST_PATH": 1
+      },
+      "truncated": false,
+      "source_aliases": [
+        "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/contract_tests/out/SHA256.txt"
+      ],
+      "viewer_file": "view/focused-hash-receipt.html"
+    },
+    {
+      "key": "mutant-c-receipt",
+      "source_id": "sha256:c6efb2e375d22d4135ef2ada0bf72d3fee8d0de8c1fa18226b17eb83b42603bd",
+      "kind": "source-file",
+      "episode": 1,
+      "source_alias": "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/contract_tests/out/mutant_c.txt",
+      "source_sha256": "c6efb2e375d22d4135ef2ada0bf72d3fee8d0de8c1fa18226b17eb83b42603bd",
+      "delivered_file": "records/mutant-c-receipt.txt",
+      "delivered_sha256": "c6efb2e375d22d4135ef2ada0bf72d3fee8d0de8c1fa18226b17eb83b42603bd",
+      "delivered_bytes": 629,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {},
+      "truncated": false,
+      "source_aliases": [
+        "scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/contract_tests/out/mutant_c.txt"
+      ],
+      "viewer_file": "view/mutant-c-receipt.html"
+    },
+    {
+      "key": "process-defects",
+      "source_id": "sha256:e6873b4f15061c2c688e62b4e7d9f203cc22b45ce2aab55a028821bd7f8311a7",
+      "kind": "source-file",
+      "episode": 2,
+      "source_alias": "docs/PROCESS_DEFECT_SAMPLES_2026_08_22.md",
+      "source_sha256": "e6873b4f15061c2c688e62b4e7d9f203cc22b45ce2aab55a028821bd7f8311a7",
+      "delivered_file": "records/process-defects.txt",
+      "delivered_sha256": "8330184b11155e63eca2c18f3d322fdae30f10a1e023324087bc4f5b9254ed0f",
+      "delivered_bytes": 985989,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {
+        "USER_PATH": 1,
+        "USER": 2,
+        "HOST_PATH": 53
+      },
+      "truncated": false,
+      "source_aliases": [
+        "docs/PROCESS_DEFECT_SAMPLES_2026_08_22.md"
+      ],
+      "viewer_file": "view/process-defects.html"
+    },
+    {
+      "key": "pin-report",
+      "source_id": "sha256:84d654088d4e2bc0dbc52dff15d7c99213df85f1f91f04e304b9b08ee3f4e3a1",
+      "kind": "source-file",
+      "episode": 2,
+      "source_alias": "scratchpad/night_2026_08_22/PIN_REPORT_d066.md",
+      "source_sha256": "84d654088d4e2bc0dbc52dff15d7c99213df85f1f91f04e304b9b08ee3f4e3a1",
+      "delivered_file": "records/pin-report.txt",
+      "delivered_sha256": "61eb02eb9a6836d616aff5a41131ba7f2a23481d63356e0d981671b8bb602d6a",
+      "delivered_bytes": 33336,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {
+        "HOST_PATH": 1
+      },
+      "truncated": false,
+      "source_aliases": [
+        "scratchpad/night_2026_08_22/PIN_REPORT_d066.md"
+      ],
+      "viewer_file": "view/pin-report.html"
+    },
+    {
+      "key": "rerun-results",
+      "source_id": "sha256:7608c634ddb302f7ced525df5984dbc7343e6101c9fbf45deda2890b94b0fd31",
+      "kind": "evaluation-record",
+      "episode": 1,
+      "source_alias": "evaluation/tamagov1-rerun-2026-10-16/private/RESULTS.json",
+      "source_sha256": "7608c634ddb302f7ced525df5984dbc7343e6101c9fbf45deda2890b94b0fd31",
+      "delivered_file": "records/rerun-results.json",
+      "delivered_sha256": "036c37af3496fd82ba3cb4d7e1266b707800a0e64cf51fc29064bc6c78fcdcc5",
+      "delivered_bytes": 110304,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {
+        "HOST_PATH": 1
+      },
+      "truncated": false,
+      "source_aliases": [
+        "evaluation/tamagov1-rerun-2026-10-16/private/RESULTS.json"
+      ],
+      "viewer_file": "view/rerun-results.html"
+    },
+    {
+      "key": "f203-l-response",
+      "source_id": "sha256:953448136e48b4ef188cfd749f1364fc10ff0232d67e1463194e918e3cddfd57",
+      "kind": "evaluation-record",
+      "episode": 1,
+      "source_alias": "evaluation/tamagov1-rerun-2026-10-16/private/runs/F203/L/engine/request/turn-0004/response.json",
+      "source_sha256": "953448136e48b4ef188cfd749f1364fc10ff0232d67e1463194e918e3cddfd57",
+      "delivered_file": "records/f203-l-response.json",
+      "delivered_sha256": "953448136e48b4ef188cfd749f1364fc10ff0232d67e1463194e918e3cddfd57",
+      "delivered_bytes": 2977,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {},
+      "truncated": false,
+      "source_aliases": [
+        "evaluation/tamagov1-rerun-2026-10-16/private/runs/F203/L/engine/request/turn-0004/response.json"
+      ],
+      "viewer_file": "view/f203-l-response.html"
+    },
+    {
+      "key": "f203-l-loop",
+      "source_id": "sha256:987d2fac12aa302921bc53aa1ae3fe58ad1edbf6635a48e64a15394e26a20ae8",
+      "kind": "evaluation-record",
+      "episode": 1,
+      "source_alias": "evaluation/tamagov1-rerun-2026-10-16/private/runs/F203/L/engine/request/loop-result.json",
+      "source_sha256": "987d2fac12aa302921bc53aa1ae3fe58ad1edbf6635a48e64a15394e26a20ae8",
+      "delivered_file": "records/f203-l-loop.json",
+      "delivered_sha256": "987d2fac12aa302921bc53aa1ae3fe58ad1edbf6635a48e64a15394e26a20ae8",
+      "delivered_bytes": 34105,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {},
+      "truncated": false,
+      "source_aliases": [
+        "evaluation/tamagov1-rerun-2026-10-16/private/runs/F203/L/engine/request/loop-result.json"
+      ],
+      "viewer_file": "view/f203-l-loop.html"
+    },
+    {
+      "key": "f203-v1-response",
+      "source_id": "sha256:e18969179efe0a5b0041f3cda0988358c7a92fe2d2491e0ecdad15f046645417",
+      "kind": "evaluation-record",
+      "episode": 1,
+      "source_alias": "evaluation/tamagov1-rerun-2026-10-16/private/runs/F203/v1/engine/worker-analyze_data/turn-0009/response.json",
+      "source_sha256": "e18969179efe0a5b0041f3cda0988358c7a92fe2d2491e0ecdad15f046645417",
+      "delivered_file": "records/f203-v1-response.json",
+      "delivered_sha256": "e18969179efe0a5b0041f3cda0988358c7a92fe2d2491e0ecdad15f046645417",
+      "delivered_bytes": 1970,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {},
+      "truncated": false,
+      "source_aliases": [
+        "evaluation/tamagov1-rerun-2026-10-16/private/runs/F203/v1/engine/worker-analyze_data/turn-0009/response.json"
+      ],
+      "viewer_file": "view/f203-v1-response.html"
+    },
+    {
+      "key": "f203-v1-loop",
+      "source_id": "sha256:8f99af6218ab6679639ebc922bdd952f3654bd1dc476b70c08123eb9a4115267",
+      "kind": "evaluation-record",
+      "episode": 1,
+      "source_alias": "evaluation/tamagov1-rerun-2026-10-16/private/runs/F203/v1/engine/worker-analyze_data/loop-result.json",
+      "source_sha256": "8f99af6218ab6679639ebc922bdd952f3654bd1dc476b70c08123eb9a4115267",
+      "delivered_file": "records/f203-v1-loop.json",
+      "delivered_sha256": "8f99af6218ab6679639ebc922bdd952f3654bd1dc476b70c08123eb9a4115267",
+      "delivered_bytes": 60879,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {},
+      "truncated": false,
+      "source_aliases": [
+        "evaluation/tamagov1-rerun-2026-10-16/private/runs/F203/v1/engine/worker-analyze_data/loop-result.json"
+      ],
+      "viewer_file": "view/f203-v1-loop.html"
+    },
+    {
+      "key": "message-ee790033-6d85-4e3d-a383-05e3d2796b7b",
+      "source_id": "claude:ee790033-6d85-4e3d-a383-05e3d2796b7b",
+      "kind": "selected-message",
+      "episode": 3,
+      "source_alias": "c1325116-d0e3-45e3-b44c-b58059c7502f.jsonl#line=25147",
+      "source_sha256": "8b162a1825dbec5e939fc0625e9d58cfd7aeea4ac07d1bb62227b77c9bfc57b9",
+      "delivered_file": "records/message-ee790033-6d85-4e3d-a383-05e3d2796b7b.json",
+      "delivered_sha256": "9bbcd1bdda2cc4ba0663c38e5488b7db3ad04a5e79adc6aeab9cb54fabff61cb",
+      "delivered_bytes": 2294,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {
+        "LOCAL_PATH": 1
+      },
+      "truncated": false,
+      "source_container_id": "sha256:7f143e0ea01a65bad46d570b282a0aac12f83ad36140ead446f401c6e0dd8eef",
+      "source_container_alias": "c1325116-d0e3-45e3-b44c-b58059c7502f.jsonl",
+      "source_line_number": 25147,
+      "source_message_id": "claude:ee790033-6d85-4e3d-a383-05e3d2796b7b",
+      "original_line_sha256": "8b162a1825dbec5e939fc0625e9d58cfd7aeea4ac07d1bb62227b77c9bfc57b9",
+      "original_line_hash_scope": "exact source bytes including line terminator if present",
+      "canonical_record_sha256": "74cfb3de40d166d33e699f5c080cdd6726baf6489a5efe77aec900f27476d23a",
+      "canonical_hash_method": "UTF-8 json.dumps sort_keys=True,separators=(comma,colon),ensure_ascii=False",
+      "filter_redaction_counts": {},
+      "additional_local_path_redactions": 1,
+      "changed_json_pointers": [
+        "/cwd"
+      ],
+      "omitted_reasoning_block_pointers": [],
+      "source_hash_scope": "exact source bytes including line terminator if present",
+      "source_aliases": [
+        "c1325116-d0e3-45e3-b44c-b58059c7502f.jsonl#line=25147"
+      ],
+      "viewer_file": "view/message-ee790033-6d85-4e3d-a383-05e3d2796b7b.html"
+    },
+    {
+      "key": "message-c4b78aa4-ddd3-448d-82aa-28bcc659e809",
+      "source_id": "claude:c4b78aa4-ddd3-448d-82aa-28bcc659e809",
+      "kind": "selected-message",
+      "episode": 3,
+      "source_alias": "c1325116-d0e3-45e3-b44c-b58059c7502f.jsonl#line=25158",
+      "source_sha256": "0214be1f4c48e92ffb493cae7a84f198ce4e5b3c53e788cbc021e52fb6bdc8c8",
+      "delivered_file": "records/message-c4b78aa4-ddd3-448d-82aa-28bcc659e809.json",
+      "delivered_sha256": "a466459e761216e04f2ffd0e7d9ddccf5321d6275e2b4249391042677dc849fc",
+      "delivered_bytes": 26641,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {
+        "USER_PATH": 4,
+        "LOCAL_PATH": 3
+      },
+      "truncated": false,
+      "source_container_id": "sha256:7f143e0ea01a65bad46d570b282a0aac12f83ad36140ead446f401c6e0dd8eef",
+      "source_container_alias": "c1325116-d0e3-45e3-b44c-b58059c7502f.jsonl",
+      "source_line_number": 25158,
+      "source_message_id": "claude:c4b78aa4-ddd3-448d-82aa-28bcc659e809",
+      "original_line_sha256": "0214be1f4c48e92ffb493cae7a84f198ce4e5b3c53e788cbc021e52fb6bdc8c8",
+      "original_line_hash_scope": "exact source bytes including line terminator if present",
+      "canonical_record_sha256": "c84eb2686929719e2a85a403dd836914b4a7e7944f990950eeaaf390b7eab31b",
+      "canonical_hash_method": "UTF-8 json.dumps sort_keys=True,separators=(comma,colon),ensure_ascii=False",
+      "filter_redaction_counts": {
+        "USER_PATH": 4
+      },
+      "additional_local_path_redactions": 3,
+      "changed_json_pointers": [
+        "/cwd",
+        "/message/content/0/input/content",
+        "/message/content/0/input/file_path",
+        "/wireToolInputs/toolu_01VeFr1FfAEu9ERy2TLXhEeX/content",
+        "/wireToolInputs/toolu_01VeFr1FfAEu9ERy2TLXhEeX/file_path"
+      ],
+      "omitted_reasoning_block_pointers": [],
+      "source_hash_scope": "exact source bytes including line terminator if present",
+      "source_aliases": [
+        "c1325116-d0e3-45e3-b44c-b58059c7502f.jsonl#line=25158"
+      ],
+      "viewer_file": "view/message-c4b78aa4-ddd3-448d-82aa-28bcc659e809.html"
+    },
+    {
+      "key": "message-d71ae432-8c60-44b3-b177-7d8694e0f0d0",
+      "source_id": "claude:d71ae432-8c60-44b3-b177-7d8694e0f0d0",
+      "kind": "selected-message",
+      "episode": 3,
+      "source_alias": "c1325116-d0e3-45e3-b44c-b58059c7502f.jsonl#line=25159",
+      "source_sha256": "bab1416895a067deee2223bdefc94bfc1af9bc9319ab821ebbecf04451d21a09",
+      "delivered_file": "records/message-d71ae432-8c60-44b3-b177-7d8694e0f0d0.json",
+      "delivered_sha256": "7d1a431c64144fdd8b0cde47502e5d5fa5114c24a7066c2a96ae436f02cda455",
+      "delivered_bytes": 13198,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {
+        "USER_PATH": 3,
+        "LOCAL_PATH": 2
+      },
+      "truncated": false,
+      "source_container_id": "sha256:7f143e0ea01a65bad46d570b282a0aac12f83ad36140ead446f401c6e0dd8eef",
+      "source_container_alias": "c1325116-d0e3-45e3-b44c-b58059c7502f.jsonl",
+      "source_line_number": 25159,
+      "source_message_id": "claude:d71ae432-8c60-44b3-b177-7d8694e0f0d0",
+      "original_line_sha256": "bab1416895a067deee2223bdefc94bfc1af9bc9319ab821ebbecf04451d21a09",
+      "original_line_hash_scope": "exact source bytes including line terminator if present",
+      "canonical_record_sha256": "b8e6cd004f0108f5e45c749b3c11ec75ff11533441cf29df063b5d6ee3316444",
+      "canonical_hash_method": "UTF-8 json.dumps sort_keys=True,separators=(comma,colon),ensure_ascii=False",
+      "filter_redaction_counts": {
+        "USER_PATH": 3
+      },
+      "additional_local_path_redactions": 2,
+      "changed_json_pointers": [
+        "/cwd",
+        "/message/content/0/content",
+        "/toolUseResult/content",
+        "/toolUseResult/filePath"
+      ],
+      "omitted_reasoning_block_pointers": [],
+      "source_hash_scope": "exact source bytes including line terminator if present",
+      "source_aliases": [
+        "c1325116-d0e3-45e3-b44c-b58059c7502f.jsonl#line=25159"
+      ],
+      "viewer_file": "view/message-d71ae432-8c60-44b3-b177-7d8694e0f0d0.html"
+    },
+    {
+      "key": "message-f547d276-c59f-449e-abd0-7d2cba9e7136",
+      "source_id": "claude:f547d276-c59f-449e-abd0-7d2cba9e7136",
+      "kind": "selected-message",
+      "episode": 3,
+      "source_alias": "c1325116-d0e3-45e3-b44c-b58059c7502f.jsonl#line=25160",
+      "source_sha256": "28602e42320067917e53e1f9aa565d38ddc035ff0b6a9449938d20cbf712538c",
+      "delivered_file": "records/message-f547d276-c59f-449e-abd0-7d2cba9e7136.json",
+      "delivered_sha256": "09511a0d9375accb4e644b364617a7c16160d976e527b7d71393d7c6db3679a4",
+      "delivered_bytes": 4154,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {
+        "LOCAL_PATH": 3
+      },
+      "truncated": false,
+      "source_container_id": "sha256:7f143e0ea01a65bad46d570b282a0aac12f83ad36140ead446f401c6e0dd8eef",
+      "source_container_alias": "c1325116-d0e3-45e3-b44c-b58059c7502f.jsonl",
+      "source_line_number": 25160,
+      "source_message_id": "claude:f547d276-c59f-449e-abd0-7d2cba9e7136",
+      "original_line_sha256": "28602e42320067917e53e1f9aa565d38ddc035ff0b6a9449938d20cbf712538c",
+      "original_line_hash_scope": "exact source bytes including line terminator if present",
+      "canonical_record_sha256": "24c47bbaea7acbf4ea678699c5b23d5a6f7c4193a08b8839d8d623fa5baa24be",
+      "canonical_hash_method": "UTF-8 json.dumps sort_keys=True,separators=(comma,colon),ensure_ascii=False",
+      "filter_redaction_counts": {},
+      "additional_local_path_redactions": 3,
+      "changed_json_pointers": [
+        "/cwd",
+        "/message/content/0/input/command",
+        "/wireToolInputs/toolu_01BTWAaEyYNy3ZfoGZFRJTM9/command"
+      ],
+      "omitted_reasoning_block_pointers": [],
+      "source_hash_scope": "exact source bytes including line terminator if present",
+      "source_aliases": [
+        "c1325116-d0e3-45e3-b44c-b58059c7502f.jsonl#line=25160"
+      ],
+      "viewer_file": "view/message-f547d276-c59f-449e-abd0-7d2cba9e7136.html"
+    },
+    {
+      "key": "message-6be02d1b-e030-4888-a220-b6abdc99837c",
+      "source_id": "claude:6be02d1b-e030-4888-a220-b6abdc99837c",
+      "kind": "selected-message",
+      "episode": 3,
+      "source_alias": "c1325116-d0e3-45e3-b44c-b58059c7502f.jsonl#line=25167",
+      "source_sha256": "cd19419635ca929cd5d9486215dbb5f95db61c3874f33165fb048db0e01466ea",
+      "delivered_file": "records/message-6be02d1b-e030-4888-a220-b6abdc99837c.json",
+      "delivered_sha256": "07a54397750f87e0b8b891f75ea1e3a73145f70fc02e27602c04ed7d529a784d",
+      "delivered_bytes": 3177,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {
+        "LOCAL_PATH": 3
+      },
+      "truncated": false,
+      "source_container_id": "sha256:7f143e0ea01a65bad46d570b282a0aac12f83ad36140ead446f401c6e0dd8eef",
+      "source_container_alias": "c1325116-d0e3-45e3-b44c-b58059c7502f.jsonl",
+      "source_line_number": 25167,
+      "source_message_id": "claude:6be02d1b-e030-4888-a220-b6abdc99837c",
+      "original_line_sha256": "cd19419635ca929cd5d9486215dbb5f95db61c3874f33165fb048db0e01466ea",
+      "original_line_hash_scope": "exact source bytes including line terminator if present",
+      "canonical_record_sha256": "96dda83c66bc8e4404f643058ef22070456fc5530c44aa8b82782e83d7ee7bc5",
+      "canonical_hash_method": "UTF-8 json.dumps sort_keys=True,separators=(comma,colon),ensure_ascii=False",
+      "filter_redaction_counts": {},
+      "additional_local_path_redactions": 3,
+      "changed_json_pointers": [
+        "/cwd",
+        "/message/content/0/content",
+        "/toolUseResult/stderr"
+      ],
+      "omitted_reasoning_block_pointers": [],
+      "source_hash_scope": "exact source bytes including line terminator if present",
+      "source_aliases": [
+        "c1325116-d0e3-45e3-b44c-b58059c7502f.jsonl#line=25167"
+      ],
+      "viewer_file": "view/message-6be02d1b-e030-4888-a220-b6abdc99837c.html"
+    },
+    {
+      "key": "message-ad303991-b64a-49b8-9383-83cbc3d19c35",
+      "source_id": "claude:ad303991-b64a-49b8-9383-83cbc3d19c35",
+      "kind": "selected-message",
+      "episode": 3,
+      "source_alias": "c1325116-d0e3-45e3-b44c-b58059c7502f.jsonl#line=25170",
+      "source_sha256": "04ef1617af9708c99a6e2c1789e5b2819f173f6eebc787d6039e6d539555aa21",
+      "delivered_file": "records/message-ad303991-b64a-49b8-9383-83cbc3d19c35.json",
+      "delivered_sha256": "4a3cb88c42b197b1860e30f1f3e6fdd933491155aaa0a1b9b04025d84d42389f",
+      "delivered_bytes": 4895,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {
+        "USER_PATH": 2,
+        "EMAIL": 2,
+        "LOCAL_PATH": 3
+      },
+      "truncated": false,
+      "source_container_id": "sha256:7f143e0ea01a65bad46d570b282a0aac12f83ad36140ead446f401c6e0dd8eef",
+      "source_container_alias": "c1325116-d0e3-45e3-b44c-b58059c7502f.jsonl",
+      "source_line_number": 25170,
+      "source_message_id": "claude:ad303991-b64a-49b8-9383-83cbc3d19c35",
+      "original_line_sha256": "04ef1617af9708c99a6e2c1789e5b2819f173f6eebc787d6039e6d539555aa21",
+      "original_line_hash_scope": "exact source bytes including line terminator if present",
+      "canonical_record_sha256": "8929375c4f4c662536b451cd992b32eb0ca7d77abe9db7e7826c4519d33534ea",
+      "canonical_hash_method": "UTF-8 json.dumps sort_keys=True,separators=(comma,colon),ensure_ascii=False",
+      "filter_redaction_counts": {
+        "USER_PATH": 2,
+        "EMAIL": 2
+      },
+      "additional_local_path_redactions": 3,
+      "changed_json_pointers": [
+        "/cwd",
+        "/message/content/0/input/command",
+        "/wireToolInputs/toolu_01Gn78oim6KeLiBswqJ4qR25/command"
+      ],
+      "omitted_reasoning_block_pointers": [],
+      "source_hash_scope": "exact source bytes including line terminator if present",
+      "source_aliases": [
+        "c1325116-d0e3-45e3-b44c-b58059c7502f.jsonl#line=25170"
+      ],
+      "viewer_file": "view/message-ad303991-b64a-49b8-9383-83cbc3d19c35.html"
+    },
+    {
+      "key": "message-efe06e3a-49b0-464b-a616-cd5948949842",
+      "source_id": "claude:efe06e3a-49b0-464b-a616-cd5948949842",
+      "kind": "selected-message",
+      "episode": 3,
+      "source_alias": "c1325116-d0e3-45e3-b44c-b58059c7502f.jsonl#line=25171",
+      "source_sha256": "af5378612da90c68600ed2311a0627cb0cbeb3721d3dcdf7acfbfc48b9d7fa8b",
+      "delivered_file": "records/message-efe06e3a-49b0-464b-a616-cd5948949842.json",
+      "delivered_sha256": "a8a14c1f2e612679ea1e7dd8f381ad46a7ff9e3e492056d565149a19c536d975",
+      "delivered_bytes": 21883,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {
+        "LOCAL_PATH": 7
+      },
+      "truncated": false,
+      "source_container_id": "sha256:7f143e0ea01a65bad46d570b282a0aac12f83ad36140ead446f401c6e0dd8eef",
+      "source_container_alias": "c1325116-d0e3-45e3-b44c-b58059c7502f.jsonl",
+      "source_line_number": 25171,
+      "source_message_id": "claude:efe06e3a-49b0-464b-a616-cd5948949842",
+      "original_line_sha256": "af5378612da90c68600ed2311a0627cb0cbeb3721d3dcdf7acfbfc48b9d7fa8b",
+      "original_line_hash_scope": "exact source bytes including line terminator if present",
+      "canonical_record_sha256": "fe094a0c6ee8d4c6261a3a4c66804d876e7beadc0609b3d7c19b50303993e538",
+      "canonical_hash_method": "UTF-8 json.dumps sort_keys=True,separators=(comma,colon),ensure_ascii=False",
+      "filter_redaction_counts": {},
+      "additional_local_path_redactions": 7,
+      "changed_json_pointers": [
+        "/cwd",
+        "/toolUseResult/bashEditDiff/changedFiles/0",
+        "/toolUseResult/bashEditDiff/changedFiles/1",
+        "/toolUseResult/bashEditDiff/changedFiles/2",
+        "/toolUseResult/bashEditDiff/files/0/filePath",
+        "/toolUseResult/bashEditDiff/files/1/filePath",
+        "/toolUseResult/bashEditDiff/files/2/filePath"
+      ],
+      "omitted_reasoning_block_pointers": [],
+      "source_hash_scope": "exact source bytes including line terminator if present",
+      "source_aliases": [
+        "c1325116-d0e3-45e3-b44c-b58059c7502f.jsonl#line=25171"
+      ],
+      "viewer_file": "view/message-efe06e3a-49b0-464b-a616-cd5948949842.html"
+    },
+    {
+      "key": "message-cf36b85c-b887-4f21-a7fb-693b974fba3c",
+      "source_id": "claude:cf36b85c-b887-4f21-a7fb-693b974fba3c",
+      "kind": "selected-message",
+      "episode": 2,
+      "source_alias": "b471e69d-6805-4785-bc26-fe76854c6662.jsonl#line=434",
+      "source_sha256": "0d8f0401b24c9d6970196f12edce5f228ad7c3f6531824a06c0436237d4323ce",
+      "delivered_file": "records/message-cf36b85c-b887-4f21-a7fb-693b974fba3c.json",
+      "delivered_sha256": "114266ee90c44be47c51d5a4dd14f7a6539611c29451119f055cc6e4b200a8ae",
+      "delivered_bytes": 869,
+      "representation": "complete selected record, sanitized",
+      "redaction_counts": {
+        "LOCAL_PATH": 1
+      },
+      "truncated": false,
+      "source_container_id": "sha256:13c9605538b5e922ae4b733c2b1767e11472cd039f4d40c454eb45e5e1020b4e",
+      "source_container_alias": "b471e69d-6805-4785-bc26-fe76854c6662.jsonl",
+      "source_line_number": 434,
+      "source_message_id": "claude:cf36b85c-b887-4f21-a7fb-693b974fba3c",
+      "original_line_sha256": "0d8f0401b24c9d6970196f12edce5f228ad7c3f6531824a06c0436237d4323ce",
+      "original_line_hash_scope": "exact source bytes including line terminator if present",
+      "canonical_record_sha256": "4b6a437e3d6d4cbbd78855ab75c1a957d07043636204155e6b4b689744eb2670",
+      "canonical_hash_method": "UTF-8 json.dumps sort_keys=True,separators=(comma,colon),ensure_ascii=False",
+      "filter_redaction_counts": {},
+      "additional_local_path_redactions": 1,
+      "changed_json_pointers": [
+        "/cwd"
+      ],
+      "omitted_reasoning_block_pointers": [],
+      "source_hash_scope": "exact source bytes including line terminator if present",
+      "source_aliases": [
+        "b471e69d-6805-4785-bc26-fe76854c6662.jsonl#line=434"
+      ],
+      "viewer_file": "view/message-cf36b85c-b887-4f21-a7fb-693b974fba3c.html"
+    },
+    {
+      "key": "commit-822af95b364c322c6a819dc0bfaf5bf68b34f4e7",
+      "source_id": "git:Tamago:822af95b364c322c6a819dc0bfaf5bf68b34f4e7",
+      "kind": "git-commit-metadata",
+      "episode": 1,
+      "source_alias": "Tamago commit 822af95b364c322c6a819dc0bfaf5bf68b34f4e7",
+      "source_sha256": "e625e59b0fb7b4d0567c4baf77e7cca5dc51dc083e3f798ef0c2fd6d971af5ed",
+      "delivered_file": "records/commit-822af95b364c322c6a819dc0bfaf5bf68b34f4e7.txt",
+      "delivered_sha256": "c77c8f1c1cf17808482cc7a3f13b5b6bf22fd044de6f1028e4cbd193054c2729",
+      "delivered_bytes": 313,
+      "representation": "complete commit metadata and message, identities sanitized; not a Git object",
+      "redaction_counts": {
+        "EMAIL": 2,
+        "GIT_IDENTITY": 2
+      },
+      "truncated": false,
+      "source_bytes": 287,
+      "original_git_object_id": "822af95b364c322c6a819dc0bfaf5bf68b34f4e7",
+      "original_git_object_hash_verified_at_export": true,
+      "source_aliases": [
+        "Tamago commit 822af95b364c322c6a819dc0bfaf5bf68b34f4e7"
+      ],
+      "viewer_file": "view/commit-822af95b364c322c6a819dc0bfaf5bf68b34f4e7.html"
+    },
+    {
+      "key": "diff-822af95b364c322c6a819dc0bfaf5bf68b34f4e7",
+      "source_id": "git-diff:Tamago:822af95b364c322c6a819dc0bfaf5bf68b34f4e7:e525ff02ca4ce604",
+      "kind": "git-diff",
+      "episode": 1,
+      "source_alias": "Tamago diff 822af95b364c322c6a819dc0bfaf5bf68b34f4e7",
+      "source_sha256": "7ccbb3a6e80756ee27b8d07acb660fa5150194a9352ea006a3fe3b410b4575df",
+      "delivered_file": "records/diff-822af95b364c322c6a819dc0bfaf5bf68b34f4e7.txt",
+      "delivered_sha256": "d356fe4d7adbe7b43622e39e295c4f95c1b4fe3d8b3a433d6f110be2a6d8e0c5",
+      "delivered_bytes": 10907,
+      "representation": "complete text diff for listed selected paths; historical paths are data",
+      "redaction_counts": {
+        "HOST_PATH": 3
+      },
+      "truncated": false,
+      "commit_source_id": "git:Tamago:822af95b364c322c6a819dc0bfaf5bf68b34f4e7",
+      "selected_paths": [
+        "docs/TAMAGOV1_ADAPTER_RERUN_2026_10_16.md"
+      ],
+      "all_changed_paths": [
+        "docs/TAMAGOV1_ADAPTER_RERUN_2026_10_16.md",
+        "docs/backups/tamagov1-rerun-2026-10-17-000048/BACKUP.json",
+        "docs/backups/tamagov1-rerun-2026-10-17-000048/recovery.zip"
+      ],
+      "omitted_paths": [
+        "docs/backups/tamagov1-rerun-2026-10-17-000048/BACKUP.json",
+        "docs/backups/tamagov1-rerun-2026-10-17-000048/recovery.zip"
+      ],
+      "source_aliases": [
+        "Tamago diff 822af95b364c322c6a819dc0bfaf5bf68b34f4e7"
+      ],
+      "viewer_file": "view/diff-822af95b364c322c6a819dc0bfaf5bf68b34f4e7.html"
+    },
+    {
+      "key": "commit-a54884a42760b62f7771deab29fb492b6f43539f",
+      "source_id": "git:Tamago:a54884a42760b62f7771deab29fb492b6f43539f",
+      "kind": "git-commit-metadata",
+      "episode": 2,
+      "source_alias": "Tamago commit a54884a42760b62f7771deab29fb492b6f43539f",
+      "source_sha256": "0d2a3073f7b7a069595114c1dbbabd9440031487c0c3ddf97fdc1cd610f999c1",
+      "delivered_file": "records/commit-a54884a42760b62f7771deab29fb492b6f43539f.txt",
+      "delivered_sha256": "d9aa83f6ef9b18c9211f2d18288abb43b6803830905ead22dbfa2d0f18ea5f21",
+      "delivered_bytes": 3260,
+      "representation": "complete commit metadata and message, identities sanitized; not a Git object",
+      "redaction_counts": {
+        "EMAIL": 3,
+        "GIT_IDENTITY": 3
+      },
+      "truncated": false,
+      "source_bytes": 3222,
+      "original_git_object_id": "a54884a42760b62f7771deab29fb492b6f43539f",
+      "original_git_object_hash_verified_at_export": true,
+      "source_aliases": [
+        "Tamago commit a54884a42760b62f7771deab29fb492b6f43539f"
+      ],
+      "viewer_file": "view/commit-a54884a42760b62f7771deab29fb492b6f43539f.html"
+    },
+    {
+      "key": "diff-a54884a42760b62f7771deab29fb492b6f43539f",
+      "source_id": "git-diff:Tamago:a54884a42760b62f7771deab29fb492b6f43539f:a056b986ae82c451",
+      "kind": "git-diff",
+      "episode": 2,
+      "source_alias": "Tamago diff a54884a42760b62f7771deab29fb492b6f43539f",
+      "source_sha256": "854091775d099304d50ef8a975f18574d97e9b838b776a6fbf8bc22b950f71b9",
+      "delivered_file": "records/diff-a54884a42760b62f7771deab29fb492b6f43539f.txt",
+      "delivered_sha256": "bacb4a2100467b970992c22c7ebe91fcb0bf1de4fb5128e5286b8a86a57110fd",
+      "delivered_bytes": 100112,
+      "representation": "complete text diff for listed selected paths; historical paths are data",
+      "redaction_counts": {
+        "EMAIL": 15,
+        "HOST_PATH": 1
+      },
+      "truncated": false,
+      "commit_source_id": "git:Tamago:a54884a42760b62f7771deab29fb492b6f43539f",
+      "selected_paths": [
+        "scratchpad/night_2026_08_22/PIN_REPORT_d066.md",
+        "tests/test_rs_effectguard.py",
+        "tests/test_rs_lanelabel.py",
+        "tests/test_rs_leafanswer.py"
+      ],
+      "all_changed_paths": [
+        "scratchpad/night_2026_08_22/PIN_REPORT_d066.md",
+        "tests/test_rs_effectguard.py",
+        "tests/test_rs_lanelabel.py",
+        "tests/test_rs_leafanswer.py"
+      ],
+      "omitted_paths": [],
+      "nonsecret_preserved": "Numeric token configuration and test-local begin_fault_run return variable restored after source review; not credentials.",
+      "source_aliases": [
+        "Tamago diff a54884a42760b62f7771deab29fb492b6f43539f"
+      ],
+      "viewer_file": "view/diff-a54884a42760b62f7771deab29fb492b6f43539f.html"
+    },
+    {
+      "key": "commit-415dbf36161ed8fd20be2e14a9725f12cbe31303",
+      "source_id": "git:Tamago:415dbf36161ed8fd20be2e14a9725f12cbe31303",
+      "kind": "git-commit-metadata",
+      "episode": 2,
+      "source_alias": "Tamago commit 415dbf36161ed8fd20be2e14a9725f12cbe31303",
+      "source_sha256": "fd00661213cccd01cf06cd6a4db54c925b1b22914d35fdd39d68109af7072eb4",
+      "delivered_file": "records/commit-415dbf36161ed8fd20be2e14a9725f12cbe31303.txt",
+      "delivered_sha256": "e8574979b06b1cfb4d53bb38a529b35d648e494a9cae805ea316647ebe104ecd",
+      "delivered_bytes": 3285,
+      "representation": "complete commit metadata and message, identities sanitized; not a Git object",
+      "redaction_counts": {
+        "EMAIL": 3,
+        "GIT_IDENTITY": 3
+      },
+      "truncated": false,
+      "source_bytes": 3247,
+      "original_git_object_id": "415dbf36161ed8fd20be2e14a9725f12cbe31303",
+      "original_git_object_hash_verified_at_export": true,
+      "source_aliases": [
+        "Tamago commit 415dbf36161ed8fd20be2e14a9725f12cbe31303"
+      ],
+      "viewer_file": "view/commit-415dbf36161ed8fd20be2e14a9725f12cbe31303.html"
+    },
+    {
+      "key": "diff-415dbf36161ed8fd20be2e14a9725f12cbe31303",
+      "source_id": "git-diff:Tamago:415dbf36161ed8fd20be2e14a9725f12cbe31303:629e26f462f7673a",
+      "kind": "git-diff",
+      "episode": 2,
+      "source_alias": "Tamago diff 415dbf36161ed8fd20be2e14a9725f12cbe31303",
+      "source_sha256": "2269c3c747aea1e0acb230b1622753fafb9541bacea920202a6c2babe71855c4",
+      "delivered_file": "records/diff-415dbf36161ed8fd20be2e14a9725f12cbe31303.txt",
+      "delivered_sha256": "2a5a60ee86768c417b4e81e368807e4e508b83b987badc108e6419c2fa8b443a",
+      "delivered_bytes": 44028,
+      "representation": "complete text diff for listed selected paths; historical paths are data",
+      "redaction_counts": {
+        "EMAIL": 4,
+        "HOST_PATH": 1
+      },
+      "truncated": false,
+      "commit_source_id": "git:Tamago:415dbf36161ed8fd20be2e14a9725f12cbe31303",
+      "selected_paths": [
+        "scratchpad/night_2026_08_22/PIN_REPORT_d066.md",
+        "tests/test_rs_arbitrationnames.py",
+        "tests/test_rs_effectguard.py"
+      ],
+      "all_changed_paths": [
+        "scratchpad/night_2026_08_22/PIN_REPORT_d066.md",
+        "tests/test_rs_arbitrationnames.py",
+        "tests/test_rs_effectguard.py"
+      ],
+      "omitted_paths": [],
+      "nonsecret_preserved": "Numeric token configuration and test-local begin_fault_run return variable restored after source review; not credentials.",
+      "source_aliases": [
+        "Tamago diff 415dbf36161ed8fd20be2e14a9725f12cbe31303"
+      ],
+      "viewer_file": "view/diff-415dbf36161ed8fd20be2e14a9725f12cbe31303.html"
+    },
+    {
+      "key": "commit-0ef281254e4aa87860423be7bd8f99f1d1cde98b",
+      "source_id": "git:Tamago:0ef281254e4aa87860423be7bd8f99f1d1cde98b",
+      "kind": "git-commit-metadata",
+      "episode": 2,
+      "source_alias": "Tamago commit 0ef281254e4aa87860423be7bd8f99f1d1cde98b",
+      "source_sha256": "faa56b5d446fe79360fab892ebe2014e2d895a4a8603808e6fe2574a6977a031",
+      "delivered_file": "records/commit-0ef281254e4aa87860423be7bd8f99f1d1cde98b.txt",
+      "delivered_sha256": "ce3a2c0b1f23d9f8521ce43ae1f040d959714dcb158f1be1f39f0c9507d8fe38",
+      "delivered_bytes": 611,
+      "representation": "complete commit metadata and message, identities sanitized; not a Git object",
+      "redaction_counts": {
+        "EMAIL": 3,
+        "GIT_IDENTITY": 3
+      },
+      "truncated": false,
+      "source_bytes": 573,
+      "original_git_object_id": "0ef281254e4aa87860423be7bd8f99f1d1cde98b",
+      "original_git_object_hash_verified_at_export": true,
+      "source_aliases": [
+        "Tamago commit 0ef281254e4aa87860423be7bd8f99f1d1cde98b"
+      ],
+      "viewer_file": "view/commit-0ef281254e4aa87860423be7bd8f99f1d1cde98b.html"
+    },
+    {
+      "key": "diff-0ef281254e4aa87860423be7bd8f99f1d1cde98b",
+      "source_id": "git-diff:Tamago:0ef281254e4aa87860423be7bd8f99f1d1cde98b:bd0c1b408f97cc32",
+      "kind": "git-diff",
+      "episode": 2,
+      "source_alias": "Tamago diff 0ef281254e4aa87860423be7bd8f99f1d1cde98b",
+      "source_sha256": "ab9184b84c021d0410be2f2137eccad2e3391ab38b3e16d77c13ee99aba38188",
+      "delivered_file": "records/diff-0ef281254e4aa87860423be7bd8f99f1d1cde98b.txt",
+      "delivered_sha256": "ab9184b84c021d0410be2f2137eccad2e3391ab38b3e16d77c13ee99aba38188",
+      "delivered_bytes": 2501,
+      "representation": "complete text diff for listed selected paths; historical paths are data",
+      "redaction_counts": {},
+      "truncated": false,
+      "commit_source_id": "git:Tamago:0ef281254e4aa87860423be7bd8f99f1d1cde98b",
+      "selected_paths": [
+        "ISSUES.md",
+        "docs/TICOS_CODE_EXECUTION_ELECTION_RULING_2026_08_22.md"
+      ],
+      "all_changed_paths": [
+        "ISSUES.md",
+        "docs/TICOS_CODE_EXECUTION_ELECTION_RULING_2026_08_22.md"
+      ],
+      "omitted_paths": [],
+      "source_aliases": [
+        "Tamago diff 0ef281254e4aa87860423be7bd8f99f1d1cde98b"
+      ],
+      "viewer_file": "view/diff-0ef281254e4aa87860423be7bd8f99f1d1cde98b.html"
+    },
+    {
+      "key": "commit-9cf700d520ff1fbdbaec36d6a93ca05defdfc12c",
+      "source_id": "git:Tamago:9cf700d520ff1fbdbaec36d6a93ca05defdfc12c",
+      "kind": "git-commit-metadata",
+      "episode": 3,
+      "source_alias": "Tamago commit 9cf700d520ff1fbdbaec36d6a93ca05defdfc12c",
+      "source_sha256": "3945e4b1397c018ea36d46a43d647748782a0953d95995646b8b16c01373f363",
+      "delivered_file": "records/commit-9cf700d520ff1fbdbaec36d6a93ca05defdfc12c.txt",
+      "delivered_sha256": "da5779ba98ed82c8db155b933471126a714c0518d5ce26e4c914dcd50deba4d7",
+      "delivered_bytes": 889,
+      "representation": "complete commit metadata and message, identities sanitized; not a Git object",
+      "redaction_counts": {
+        "EMAIL": 3,
+        "GIT_IDENTITY": 3
+      },
+      "truncated": false,
+      "source_bytes": 854,
+      "original_git_object_id": "9cf700d520ff1fbdbaec36d6a93ca05defdfc12c",
+      "original_git_object_hash_verified_at_export": true,
+      "source_aliases": [
+        "Tamago commit 9cf700d520ff1fbdbaec36d6a93ca05defdfc12c"
+      ],
+      "viewer_file": "view/commit-9cf700d520ff1fbdbaec36d6a93ca05defdfc12c.html"
+    },
+    {
+      "key": "diff-9cf700d520ff1fbdbaec36d6a93ca05defdfc12c",
+      "source_id": "git-diff:Tamago:9cf700d520ff1fbdbaec36d6a93ca05defdfc12c:57fbeecc9f499940",
+      "kind": "git-diff",
+      "episode": 3,
+      "source_alias": "Tamago diff 9cf700d520ff1fbdbaec36d6a93ca05defdfc12c",
+      "source_sha256": "ee029a59bdb68e6e1dca03696bc3357bbb1890846e7e0bca369e15ddbc6c4ba0",
+      "delivered_file": "records/diff-9cf700d520ff1fbdbaec36d6a93ca05defdfc12c.txt",
+      "delivered_sha256": "ee029a59bdb68e6e1dca03696bc3357bbb1890846e7e0bca369e15ddbc6c4ba0",
+      "delivered_bytes": 18142,
+      "representation": "complete text diff for listed selected paths; historical paths are data",
+      "redaction_counts": {},
+      "truncated": false,
+      "commit_source_id": "git:Tamago:9cf700d520ff1fbdbaec36d6a93ca05defdfc12c",
+      "selected_paths": [
+        "ISSUES.md",
+        "docs/CHECKIN_2026-09-27.md",
+        "scratchpad/run_2026_09_05/RUN_LOG.md"
+      ],
+      "all_changed_paths": [
+        "ISSUES.md",
+        "docs/CHECKIN_2026-09-27.md",
+        "scratchpad/run_2026_09_05/RUN_LOG.md"
+      ],
+      "omitted_paths": [],
+      "source_aliases": [
+        "Tamago diff 9cf700d520ff1fbdbaec36d6a93ca05defdfc12c"
+      ],
+      "viewer_file": "view/diff-9cf700d520ff1fbdbaec36d6a93ca05defdfc12c.html"
+    },
+    {
+      "key": "retained-effectguard-test",
+      "source_id": "sha256:93d9bce9171e90f939fca17bc3e1e82205812d9d9b613349f92f862c0c1782b2",
+      "kind": "git-source-file",
+      "episode": 2,
+      "source_alias": "tests/test_rs_effectguard.py @ 415dbf36161ed8fd20be2e14a9725f12cbe31303",
+      "source_sha256": "93d9bce9171e90f939fca17bc3e1e82205812d9d9b613349f92f862c0c1782b2",
+      "delivered_file": "records/retained-effectguard-test.txt",
+      "delivered_sha256": "93d9bce9171e90f939fca17bc3e1e82205812d9d9b613349f92f862c0c1782b2",
+      "delivered_bytes": 41010,
+      "representation": "complete selected historical test source, sanitized and inert .txt",
+      "redaction_counts": {},
+      "truncated": false,
+      "git_blob_id": "f36b4ac15b0fb45b6d9324ffca404504b404dbce",
+      "commit_source_id": "git:Tamago:415dbf36161ed8fd20be2e14a9725f12cbe31303",
+      "nonsecret_preserved": "Numeric token configuration and test-local begin_fault_run return variable restored after source review; not credentials.",
+      "source_aliases": [
+        "tests/test_rs_effectguard.py @ 415dbf36161ed8fd20be2e14a9725f12cbe31303"
+      ],
+      "viewer_file": "view/retained-effectguard-test.html"
+    }
+  ],
+  "input_review_zip_sha256": "c903ea79f5a1417bb5533a8a42ec75f96cfded0d07e6c718a0c28b123bc30ef6",
+  "original_source_id_rules": {
+    "source-file": "sha256 of exact source bytes",
+    "selected-message": "claude: original UUID; line and canonical hashes retained",
+    "git-commit-metadata": "git:Tamago: original commit SHA; sanitized export is not hash-identical Git object",
+    "git-diff": "commit and explicit path-selection digest; source_sha256 hashes original selected diff"
+  },
+  "withheld_context": [
+    {
+      "id": "sha256:7f143e0ea01a65bad46d570b282a0aac12f83ad36140ead446f401c6e0dd8eef",
+      "kind": "full session container",
+      "delivered": false,
+      "reason": "Only the eight named message records selected; full containers contain unselected conversation history"
+    },
+    {
+      "id": "sha256:13c9605538b5e922ae4b733c2b1767e11472cd039f4d40c454eb45e5e1020b4e",
+      "kind": "full session container",
+      "delivered": false,
+      "reason": "Only the eight named message records selected; full containers contain unselected conversation history"
+    }
+  ],
+  "privacy": "Sanitized derivatives; source identifiers retained, host roots and personal/credential patterns filtered. Historical commands are data. No redaction salt or private index included."
+}

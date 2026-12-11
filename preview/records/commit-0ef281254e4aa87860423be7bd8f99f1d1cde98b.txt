@@ -1,0 +1,12 @@
+tree b0c8d0137d0d71161acb9140dc6f786349cb2ede
+parent 7e50e05b823670f6118e211b4895a2c2d1b98b1a
+author [REDACTED_PERSON] <[REDACTED_EMAIL_5f5e50df3bc7]> 1787409731 +0500
+committer [REDACTED_PERSON] <[REDACTED_EMAIL_5f5e50df3bc7]> 1787409731 +0500
+
+docs: C4 re-ruled — symptom-first, retry-spend deferred behind the TICKET-028 roots
+
+Only the exit-naming observability requirement survives into tonight's batch.
+Audit Q3 already evidences the ruling: the one fired replan authored a better
+DAG and failed identically against the untouched root.
+
+Co-Authored-By: [REDACTED_PERSON] <[REDACTED_EMAIL_5f5e50df3bc7]>

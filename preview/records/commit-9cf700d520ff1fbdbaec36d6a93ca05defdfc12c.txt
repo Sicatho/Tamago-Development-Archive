@@ -1,0 +1,8 @@
+tree 32ad2de80d8876a3597a47c68d6e4177546c4435
+parent eb65a4aaafa3574c7c475d01e35119fbda65086b
+author [REDACTED_PERSON] <[REDACTED_EMAIL_5f5e50df3bc7]> 1790920220 -0400
+committer [REDACTED_PERSON] <[REDACTED_EMAIL_5f5e50df3bc7]> 1790920220 -0400
+
+THE TENTH RULING 2026-10-02 (the operator's return): the reviewer's packet is a JSON object; the synthesis sees everything in the trace incl. the verdict -- TICKET-221's deletion withdrawn into TICKET-218 (the keeper's 'self-approval' reading corrected: the rows are one token plus refs, the record is thin); Luna must run under the kernel's own grammars -- one grammar for both routes before wave 15 (TICKET-225 (a); the no-schema recommendation withdrawn); the fixes ordered: the upstream losses, the wired inputs (229), the null result (226/227); check-in; run log; memory
+
+Co-Authored-By: [REDACTED_PERSON] <[REDACTED_EMAIL_5f5e50df3bc7]>

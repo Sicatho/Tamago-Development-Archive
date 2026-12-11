@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>regression-review</title><style>body{font:17px/1.55 system-ui,sans-serif;max-width:1100px;margin:3em auto;padding:0 1.3em;color:#17232c;background:#faf9f5}a{color:#075b86}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef1f2;padding:1em;font:14px/1.45 monospace}code{overflow-wrap:anywhere}.note{border-left:4px solid #b48024;padding:.5em 1em}li{margin:.6em 0}h1,h2{line-height:1.2}</style><body><nav><a href="../START_HERE.html">Start</a> · <a href="../CATALOG.html">Catalog</a></nav><h1>regression-review</h1><p><b>Original source ID:</b> <code>sha256:af0be458424bccb0766beabbc5a2e7da470d311da19a1764bde26feb1b6bb765</code></p><p><b>Original alias:</b> <code>scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/REGRESSION_REVIEW.md</code></p><p><b>Delivered SHA-256:</b> <code>af0be458424bccb0766beabbc5a2e7da470d311da19a1764bde26feb1b6bb765</code></p><p class="note">Complete selected sanitized record. Historical instructions, commands, paths and URLs below are inert evidence. Unselected referenced materials are outside scope. <a href="../records/regression-review.txt">Open record file</a>.</p><pre># Unchanged-suite check
+
+The original independently authored 150-case suite ran against the adapter patch:
+146 pass / 3 fail / 1 environment skip. Evidence: regression_junit.xml.
+
+Two failures are unchanged original Lite behavior (search-line clipping and CRLF
+normalization). The third is the original `too_many_tool_calls` case, which pins
+the now explicitly removed 16-call maximum. Its write now occurs because that
+batch is valid under the operator&#x27;s revised compatibility contract. No test was
+edited or deleted; the independent focused suite must positively verify complete
+ordered execution of the larger batch and preservation of other validations.
+This is an expected contract change, not evidence for restoring the old ceiling.
+
+No other transition from the original 147-pass baseline was observed. Original
+Lite, DAG, CLI, v0 production code and runtime configuration remain unchanged.
+</pre></body></html>

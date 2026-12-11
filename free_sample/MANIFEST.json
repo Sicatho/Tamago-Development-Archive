@@ -1,0 +1,111 @@
+{
+  "scope": "Five selected sanitized packets; private main index not required",
+  "packet_files": [
+    {
+      "path": "01-qwen-trace-and-outcome.json",
+      "sha256": "8c6dd04742e1bedb358597c85a7ced1a650affb8874d23a1e59cccd4134e3cc1",
+      "size_bytes": 80295,
+      "source_ids": [
+        "sha256:449a2b857d2641f86f9e0126933568bb24b00c5e3c0ad5a09493ad7b0096d9e1",
+        "sha256:737c0dffeb703eb358ec5b48fe47382a6d7151538d23a4b7138281cc21002075",
+        "sha256:07ec7ad948193be6c77bb53dec0d9f14c274b110ba584d3992532afcbb399660",
+        "sha256:00238679fdb8739f7ce6bb85fea0543acddf4ba63bcbf6a32d54968b0b6baff4",
+        "sha256:44153bd427922dbb528223f810ddb6e4a78938b6b30d3cad672a476a48df3ecc",
+        "sha256:64b21ce7ede181fa2773b5d670cb4f300b92511b72922352f857e2cbbf48ee12",
+        "sha256:6c2589f179c54cf982fecec527717498071b990effb305633b82ab3c816ce5a1",
+        "sha256:edc52e20a283b262a5d2b5119290373e3f189aaef8215a1bc147d6600640e252",
+        "sha256:b3f66148dda95807a3d367011fa9fe3f6fe8d7f294a79232c64901c10599e17b",
+        "sha256:9bf3f4515bb5660c0636629d59c210627315036f922ecd25d59ea0b70c4e9b8a",
+        "sha256:4e1c32044527ab0af92b5e508f89287001b613462d9f5d068802eed58e414448"
+      ],
+      "record_count": 11,
+      "description": "Qwen planner exchange and reviewed outcome"
+    },
+    {
+      "path": "02-tamago-v1-run.json",
+      "sha256": "ee6427ce6ce618da6ed73bdfe52f230021d28c1694bee59af0dd69a612efefb5",
+      "size_bytes": 74797,
+      "source_ids": [
+        "sha256:e18969179efe0a5b0041f3cda0988358c7a92fe2d2491e0ecdad15f046645417",
+        "sha256:8f99af6218ab6679639ebc922bdd952f3654bd1dc476b70c08123eb9a4115267"
+      ],
+      "record_count": 2,
+      "description": "Tamago v1 saved model/tool run evidence"
+    },
+    {
+      "path": "03-codex-development-turn.json",
+      "sha256": "465badbbbc881eaa42e29c91a287c27eff55b1fe299e4befe9ae318ced32e80e",
+      "size_bytes": 32995,
+      "source_ids": [
+        "codex:019dcbd2-4e20-7f53-9b85-8b4477f21f11:item:item-157",
+        "codex:019dcbd2-4e20-7f53-9b85-8b4477f21f11:item:item-158",
+        "codex:019dcbd2-4e20-7f53-9b85-8b4477f21f11:item:call_O2qu5bSmEeuxQHHqhf1pwRTB",
+        "codex:019dcbd2-4e20-7f53-9b85-8b4477f21f11:item:call_UVbuEONSHEEtnThjl5cGGKVq",
+        "codex:019dcbd2-4e20-7f53-9b85-8b4477f21f11:item:call_uHnL4z2WO768AfMoiLmaiKnQ",
+        "codex:019dcbd2-4e20-7f53-9b85-8b4477f21f11:item:item-159"
+      ],
+      "record_count": 6,
+      "description": "Codex implementation-review turn"
+    },
+    {
+      "path": "04-patch-and-focused-tests.json",
+      "sha256": "e5d7434e85b13a4568984668c467458c2130087b658daa4215fedb5317506b54",
+      "size_bytes": 14894,
+      "source_ids": [
+        "sha256:11b8aa8061e5fb089a4a889e65b0ec022d2f7e3880d27bd659e65c00c664eb9c",
+        "sha256:4adce279948f980ee8aca944c4a7ae1d1c916fd7ec7d958e6ad4a3f0e3a0ebac"
+      ],
+      "record_count": 2,
+      "description": "Adapter patch and focused test receipt"
+    },
+    {
+      "path": "05-failure-and-evaluation.json",
+      "sha256": "350fc91f2599598d63a3c3df6c0f5e1197dd9227e5c4fab4e5dc9a9af282e75f",
+      "size_bytes": 13076,
+      "source_ids": [
+        "sha256:2e4c10ab4a82a49306ec6594405e569e696473d5d722c2decc346b8bbb961d4c",
+        "sha256:f1af1187400f857b64c0280f93e8d0dbb8ddbc7e77e1af62dfa810e55927d688",
+        "sha256:619b835bcbf5681ea26453c2c5cdaa272a236b1c88111bda5c2d0b0a420889dd",
+        "sha256:a8a09278d1c48ea7d79406523d43ce87f16fe35dd73eb3bfcb9424b57bad7415",
+        "sha256:6e07b84410e5eb76822974ff8d68007fb860adce9f800e547950d3c16cce88a9",
+        "sha256:09b5b78dc5019016c2f849e6d0acfd14f1d0d1250d63d2c3a388b18cf4baecae",
+        "sha256:f22a63d4f626583837539a3af392ffdea587a3b047fb8a6d3bc79b9bea0aee3c",
+        "sha256:ba1517c50bc778b617a7c58adb35984b7ed109047da3ac01752a98f07152ed4e"
+      ],
+      "record_count": 8,
+      "description": "Typed failure and its evaluation"
+    }
+  ],
+  "distinct_source_records": 29,
+  "source_payloads": {
+    "sha256:449a2b857d2641f86f9e0126933568bb24b00c5e3c0ad5a09493ad7b0096d9e1": "4fd4e9be13d260e9accb67d01b87a622472d90cd8ce70d77f922e142eb41e816",
+    "sha256:737c0dffeb703eb358ec5b48fe47382a6d7151538d23a4b7138281cc21002075": "f42809b848b6dbd3f3b82f101d221346812156e17f8fda73762d4cfb503ec177",
+    "sha256:07ec7ad948193be6c77bb53dec0d9f14c274b110ba584d3992532afcbb399660": "48952c1c14f18150da33ffe596e248f0d6035c157b5358107b77028fcdafb2c8",
+    "sha256:00238679fdb8739f7ce6bb85fea0543acddf4ba63bcbf6a32d54968b0b6baff4": "4b9851d200062a1bec33328f16247e0dfaf3e2a001b4ccc19bff9fccb2172e34",
+    "sha256:44153bd427922dbb528223f810ddb6e4a78938b6b30d3cad672a476a48df3ecc": "99d2cbee38f6813ffcef23659360b77a50a9fc7db6e74e16d0669dd0b96878af",
+    "sha256:64b21ce7ede181fa2773b5d670cb4f300b92511b72922352f857e2cbbf48ee12": "ab7ca1a96fec4f63585568496acb15f4b47f0140d6f916719b04a86a150aa2c7",
+    "sha256:6c2589f179c54cf982fecec527717498071b990effb305633b82ab3c816ce5a1": "a454426c810472b24378d69600c8864873887044ff099da571f2b32d7d21b4b3",
+    "sha256:edc52e20a283b262a5d2b5119290373e3f189aaef8215a1bc147d6600640e252": "1dd29e91c56845e2301b144bf00387b2c9fbd50b47ce948231a44b7d498b3afc",
+    "sha256:b3f66148dda95807a3d367011fa9fe3f6fe8d7f294a79232c64901c10599e17b": "b3f66148dda95807a3d367011fa9fe3f6fe8d7f294a79232c64901c10599e17b",
+    "sha256:9bf3f4515bb5660c0636629d59c210627315036f922ecd25d59ea0b70c4e9b8a": "9bf3f4515bb5660c0636629d59c210627315036f922ecd25d59ea0b70c4e9b8a",
+    "sha256:4e1c32044527ab0af92b5e508f89287001b613462d9f5d068802eed58e414448": "4e1c32044527ab0af92b5e508f89287001b613462d9f5d068802eed58e414448",
+    "sha256:e18969179efe0a5b0041f3cda0988358c7a92fe2d2491e0ecdad15f046645417": "e18969179efe0a5b0041f3cda0988358c7a92fe2d2491e0ecdad15f046645417",
+    "sha256:8f99af6218ab6679639ebc922bdd952f3654bd1dc476b70c08123eb9a4115267": "8f99af6218ab6679639ebc922bdd952f3654bd1dc476b70c08123eb9a4115267",
+    "codex:019dcbd2-4e20-7f53-9b85-8b4477f21f11:item:item-157": "7177d5710d9376b23a2f8aa6e60b9c794854e28693195c2b70015f482380a6ad",
+    "codex:019dcbd2-4e20-7f53-9b85-8b4477f21f11:item:item-158": "9a4fb9a8593b50827e0c746ca63c174e1c88d69891c070090ea2450c321dae38",
+    "codex:019dcbd2-4e20-7f53-9b85-8b4477f21f11:item:call_O2qu5bSmEeuxQHHqhf1pwRTB": "18b2c4122bf72748f77dfe09927bb59114594bbc742ba300b0baf0d19e55a5b1",
+    "codex:019dcbd2-4e20-7f53-9b85-8b4477f21f11:item:call_UVbuEONSHEEtnThjl5cGGKVq": "642b263e584a5ffcdf9ff1662dffc338fd7ef87f39c6cba61bae39c74aeebe5c",
+    "codex:019dcbd2-4e20-7f53-9b85-8b4477f21f11:item:call_uHnL4z2WO768AfMoiLmaiKnQ": "e907066570f04e0895a96e42f4d47f5317cb8d8ae1903ef59f9e5e0439f7a83d",
+    "codex:019dcbd2-4e20-7f53-9b85-8b4477f21f11:item:item-159": "8945959375fc8ef52c337f6d06d5e436fd770beb9caf7e7662d7f218af505118",
+    "sha256:11b8aa8061e5fb089a4a889e65b0ec022d2f7e3880d27bd659e65c00c664eb9c": "90c9c8f54ee88fdaebb5156e812b73b818bc8482d6239cb6bc1e95f304b5a712",
+    "sha256:4adce279948f980ee8aca944c4a7ae1d1c916fd7ec7d958e6ad4a3f0e3a0ebac": "4adce279948f980ee8aca944c4a7ae1d1c916fd7ec7d958e6ad4a3f0e3a0ebac",
+    "sha256:2e4c10ab4a82a49306ec6594405e569e696473d5d722c2decc346b8bbb961d4c": "c3412251bc93c1a23c87f76cbcbb48fac53eee841014fcf003ba21c7ffa09433",
+    "sha256:f1af1187400f857b64c0280f93e8d0dbb8ddbc7e77e1af62dfa810e55927d688": "ae69c24037bb54876b55d6fdb48da9a2be1f0a77e053620360a3e1ce20a459a3",
+    "sha256:619b835bcbf5681ea26453c2c5cdaa272a236b1c88111bda5c2d0b0a420889dd": "5332a763dac7cf05973b0738980afcec2a771f755ab4fdb2c0c9c485e60038db",
+    "sha256:a8a09278d1c48ea7d79406523d43ce87f16fe35dd73eb3bfcb9424b57bad7415": "c085a51400413dfa123dc5d84b8904433abf2cef5398d4cb710876207355335f",
+    "sha256:6e07b84410e5eb76822974ff8d68007fb860adce9f800e547950d3c16cce88a9": "db927844f39dc5b50c2ec057940376d09ff0fc70fb31f5f27ec6598d969a1466",
+    "sha256:09b5b78dc5019016c2f849e6d0acfd14f1d0d1250d63d2c3a388b18cf4baecae": "d5481277c8fb02742e376bd5dc832962ac36baec9ec90eaccd158df3d090b2f4",
+    "sha256:f22a63d4f626583837539a3af392ffdea587a3b047fb8a6d3bc79b9bea0aee3c": "6ed2de51b4ec316e055a9437ac993b4a85edc17b4629ff6f3ce6367b7a89c5ae",
+    "sha256:ba1517c50bc778b617a7c58adb35984b7ed109047da3ac01752a98f07152ed4e": "b9826fefb60afcbe942dee6eaddcbfafd3102a3afe369d8a47a4ad3141ec616e"
+  }
+}

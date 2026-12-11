@@ -1,0 +1,60 @@
+{
+  "edition_date": "2026-11-24",
+  "content_validation": {
+    "status": "PASS",
+    "selected_records": 43,
+    "record_hashes_verified": 43,
+    "selected_messages": 8,
+    "complete_tool_pairs": 3,
+    "result_rows": 80,
+    "result_rows_by_arm": {
+      "L": 20,
+      "v0": 20,
+      "v1": 20,
+      "T": 20
+    },
+    "focused_and_regression_tests": {
+      "focused-junit": {
+        "cases": 30,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "regression-junit": {
+        "cases": 150,
+        "failures": 3,
+        "errors": 0,
+        "skipped": 1
+      }
+    },
+    "matched_18_call_spans_one_based": {
+      "l": [
+        13,
+        30
+      ],
+      "v1": [
+        53,
+        70
+      ]
+    },
+    "receipt_original_characters_exporter_verified": 468,
+    "receipt_sanitized_characters": 477,
+    "relationship_count": 14,
+    "authored_local_links": 422,
+    "checksummed_files": null,
+    "scope": "Checks delivered files and internal assertions only; does not authenticate withheld originals or re-execute historical tests."
+  },
+  "privacy_checks": {
+    "gitleaks_version": "8.30.1",
+    "findings": 0,
+    "scope": "All final record derivatives, viewers and authored guides before this non-source receipt; redacted raw scan retained privately",
+    "bounded_personal_path_check": "No owner-name, absolute drive/home paths or non-example email shapes in decoded delivered records",
+    "independent_review": "Existing archive-history worker performed bounded read-only record and guide review; see limitations in PRIVACY.md"
+  },
+  "verification_method": "VERIFY.py uses only files under its own folder, Python standard library and no network. Historical code/tests were not executed. Final complete checksum validation is reproducible with VERIFY.py.",
+  "limitations": [
+    "Original IDs are exporter-verified provenance; sanitized bytes cannot independently prove withheld original bytes.",
+    "No full sessions, private index or complete Git object graph supplied.",
+    "Automated privacy screening is bounded, not universal privacy or rights certification."
+  ]
+}

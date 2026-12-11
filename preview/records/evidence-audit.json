@@ -1,0 +1,9 @@
+{
+  "completed_attempts": 60,
+  "audited_cli_invocations": 737,
+  "problems": [],
+  "all_60_present": true,
+  "adapter_error_items": [],
+  "adapter_error_note": "Error items are not native tool execution. Their rejection remains a scoreable adapter software failure when inference completed; terminal provider failures are adjudicated separately.",
+  "native_tool_data_access": "T is preserved from original audit; no T execution in rerun."
+}

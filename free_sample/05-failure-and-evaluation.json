@@ -1,0 +1,100 @@
+{
+  "sample_id": "typed_failure_and_evaluation",
+  "selection_context": {
+    "attempt_id": "0083-L3-DQ-GQ-R-B10-r01",
+    "study": "l3_l4_curated_factors_2026_11_01",
+    "task": "synthetic B10",
+    "harness": "L3-DQ-GQ-R",
+    "outcome": "guidance_node_mismatch",
+    "recorded_grade": 2.2727272727272725,
+    "selection": "Included full capture metadata for both recorded calls, usage, artifact facts, row/state, grade and saved keeper review from the same attempt folder."
+  },
+  "limits": [
+    "This packet documents a typed failed outcome and its saved grading/review evidence; it does not imply starter credit or successful execution.",
+    "Per-call capture records contain digests/usage rather than raw request/response bodies. The packet preserves exactly the indexed included records.",
+    "Package includes only records marked included in the final archive; no excluded or withheld records were read."
+  ],
+  "selection_method": "Purposive illustration of data variety; not random or statistically representative.",
+  "records": [
+    {
+      "source_id": "sha256:2e4c10ab4a82a49306ec6594405e569e696473d5d722c2decc346b8bbb961d4c",
+      "source_aliases": [
+        "Tamago/scratchpad/keeper/l3_l4_curated_factors_2026_11_01/runs/0083-L3-DQ-GQ-R-B10-r01/artifact_facts.json"
+      ],
+      "source_binding_sha256": "2e4c10ab4a82a49306ec6594405e569e696473d5d722c2decc346b8bbb961d4c",
+      "delivered_payload_sha256": "c3412251bc93c1a23c87f76cbcbb48fac53eee841014fcf003ba21c7ffa09433",
+      "payload_utf8_bytes": 1499,
+      "payload_text": "{\"state_sha256\":\"09b5b78dc5019016c2f849e6d0acfd14f1d0d1250d63d2c3a388b18cf4baecae\",\"facts\":[{\"id\":\"settings.json:[\\\"source\\\"]\",\"pass_\":false,\"expected\":\"tickets.csv\",\"actual\":\"missing.csv\"},{\"id\":\"settings.json:[\\\"output\\\"]\",\"pass_\":true,\"expected\":\"out/report.json\",\"actual\":\"out/report.json\"},{\"id\":\"settings.json:[\\\"status\\\"]\",\"pass_\":false,\"expected\":\"closed\",\"actual\":\"open\"},{\"id\":\"settings.json:[\\\"deduplicate\\\"]\",\"pass_\":false,\"expected\":true,\"actual\":false},{\"id\":\"settings.json:[\\\"group_by\\\"]\",\"pass_\":false,\"expected\":\"team\",\"actual\":\"owner\"},{\"id\":\"settings.json:shape\",\"pass_\":true},{\"id\":\"out/report.json:[\\\"tickets\\\"]\",\"pass_\":false,\"expected\":4,\"actual\":{\"missing\":true}},{\"id\":\"out/report.json:[\\\"minutes_by_group\\\", \\\"blue\\\"]\",\"pass_\":false,\"expected\":8,\"actual\":{\"missing\":true}},{\"id\":\"out/report.json:[\\\"minutes_by_group\\\", \\\"red\\\"]\",\"pass_\":false,\"expected\":24,\"actual\":{\"missing\":true}},{\"id\":\"out/report.json:[\\\"source_sha256\\\"]\",\"pass_\":false,\"expected\":\"19932802f0ceb9d4f9351e9d329e20cd77a144a8bb862526f55fcf39c8283153\",\"actual\":{\"missing\":true}},{\"id\":\"out/report.json:shape\",\"pass_\":false}],\"constraints_pass\":true,\"extra_paths\":[],\"protected_write_events\":[],\"category\":\"commands\",\"required_execution\":[\"python -B job.py validate --config settings.json\",\"python -B job.py build --config settings.json\",\"python -B job.py verify --config settings.json\"],\"caveat\":\"Native delivery and semantic execution receipts still require keeper review. Unknown behavior is not zero.\"}"
+    },
+    {
+      "source_id": "sha256:f1af1187400f857b64c0280f93e8d0dbb8ddbc7e77e1af62dfa810e55927d688",
+      "source_aliases": [
+        "Tamago/scratchpad/keeper/l3_l4_curated_factors_2026_11_01/runs/0083-L3-DQ-GQ-R-B10-r01/calls/001/capture.json"
+      ],
+      "source_binding_sha256": "f1af1187400f857b64c0280f93e8d0dbb8ddbc7e77e1af62dfa810e55927d688",
+      "delivered_payload_sha256": "ae69c24037bb54876b55d6fdb48da9a2be1f0a77e053620360a3e1ce20a459a3",
+      "payload_utf8_bytes": 606,
+      "payload_text": "{\"path\":\"/api/chat\",\"client_request_sha256\":\"b3f66148dda95807a3d367011fa9fe3f6fe8d7f294a79232c64901c10599e17b\",\"role\":\"planner\",\"status\":200,\"seconds\":9.327999999979511,\"response_headers\":{\"Content-Type\":\"application/json; charset=utf-8\",\"Date\":\"Tue, 03 Nov 2026 05:24:41 GMT\",\"Connection\":\"close\",\"Transfer-Encoding\":\"chunked\"},\"forwarded_request_sha256\":\"05425d41a017819963059b73c80f3c061953a0d7ea466bbf7b3e44618c2fed38\",\"response_sha256\":\"7a827fc12dc52156689c470297ddec29cac7c8cea8aeba0f1a955b12fea62b34\",\"usage\":{\"input_tokens\":1822,\"output_tokens\":575,\"total_tokens\":2397,\"complete\":true,\"records\":1}}"
+    },
+    {
+      "source_id": "sha256:619b835bcbf5681ea26453c2c5cdaa272a236b1c88111bda5c2d0b0a420889dd",
+      "source_aliases": [
+        "Tamago/scratchpad/keeper/l3_l4_curated_factors_2026_11_01/runs/0083-L3-DQ-GQ-R-B10-r01/calls/002/capture.json"
+      ],
+      "source_binding_sha256": "619b835bcbf5681ea26453c2c5cdaa272a236b1c88111bda5c2d0b0a420889dd",
+      "delivered_payload_sha256": "5332a763dac7cf05973b0738980afcec2a771f755ab4fdb2c0c9c485e60038db",
+      "payload_utf8_bytes": 590,
+      "payload_text": "{\"path\":\"/api/chat\",\"client_request_sha256\":\"fd6f3907ce271cea6d0d0a2d2ce6e519192c1ac7d565c8d0cffe8c5b7abe7528\",\"role\":\"recommender\",\"status\":200,\"seconds\":2.125,\"response_headers\":{\"Content-Type\":\"application/json; charset=utf-8\",\"Date\":\"Tue, 03 Nov 2026 05:24:43 GMT\",\"Content-Length\":\"790\",\"Connection\":\"close\"},\"forwarded_request_sha256\":\"600b24b89d68d13c795c1c449568f150fce5c3c19fccd0477528a43509f9d320\",\"response_sha256\":\"5520d84f0a93008c5e09d252031d2406adee30159355f266b10516ce1cefa6ff\",\"usage\":{\"input_tokens\":2319,\"output_tokens\":92,\"total_tokens\":2411,\"complete\":true,\"records\":1}}"
+    },
+    {
+      "source_id": "sha256:a8a09278d1c48ea7d79406523d43ce87f16fe35dd73eb3bfcb9424b57bad7415",
+      "source_aliases": [
+        "Tamago/scratchpad/keeper/l3_l4_curated_factors_2026_11_01/runs/0083-L3-DQ-GQ-R-B10-r01/usage.json"
+      ],
+      "source_binding_sha256": "a8a09278d1c48ea7d79406523d43ce87f16fe35dd73eb3bfcb9424b57bad7415",
+      "delivered_payload_sha256": "c085a51400413dfa123dc5d84b8904433abf2cef5398d4cb710876207355335f",
+      "payload_utf8_bytes": 1415,
+      "payload_text": "{\"generation_calls\":2,\"credited_components\":[],\"tool_receipts_are_unverified\":true,\"remaining_generation_calls\":22,\"remaining_active_seconds\":577.9840000001714,\"input_tokens\":4141,\"output_tokens\":667,\"transactions\":[{\"path\":\"/api/chat\",\"client_request_sha256\":\"b3f66148dda95807a3d367011fa9fe3f6fe8d7f294a79232c64901c10599e17b\",\"role\":\"planner\",\"status\":200,\"seconds\":9.327999999979511,\"response_headers\":{\"Content-Type\":\"application/json; charset=utf-8\",\"Date\":\"Tue, 03 Nov 2026 05:24:41 GMT\",\"Connection\":\"close\",\"Transfer-Encoding\":\"chunked\"},\"forwarded_request_sha256\":\"05425d41a017819963059b73c80f3c061953a0d7ea466bbf7b3e44618c2fed38\",\"response_sha256\":\"7a827fc12dc52156689c470297ddec29cac7c8cea8aeba0f1a955b12fea62b34\",\"usage\":{\"input_tokens\":1822,\"output_tokens\":575,\"total_tokens\":2397,\"complete\":true,\"records\":1}},{\"path\":\"/api/chat\",\"client_request_sha256\":\"fd6f3907ce271cea6d0d0a2d2ce6e519192c1ac7d565c8d0cffe8c5b7abe7528\",\"role\":\"recommender\",\"status\":200,\"seconds\":2.125,\"response_headers\":{\"Content-Type\":\"application/json; charset=utf-8\",\"Date\":\"Tue, 03 Nov 2026 05:24:43 GMT\",\"Content-Length\":\"790\",\"Connection\":\"close\"},\"forwarded_request_sha256\":\"600b24b89d68d13c795c1c449568f150fce5c3c19fccd0477528a43509f9d320\",\"response_sha256\":\"5520d84f0a93008c5e09d252031d2406adee30159355f266b10516ce1cefa6ff\",\"usage\":{\"input_tokens\":2319,\"output_tokens\":92,\"total_tokens\":2411,\"complete\":true,\"records\":1}}]}"
+    },
+    {
+      "source_id": "sha256:6e07b84410e5eb76822974ff8d68007fb860adce9f800e547950d3c16cce88a9",
+      "source_aliases": [
+        "Tamago/scratchpad/keeper/l3_l4_curated_factors_2026_11_01/runs/0083-L3-DQ-GQ-R-B10-r01/row.json"
+      ],
+      "source_binding_sha256": "6e07b84410e5eb76822974ff8d68007fb860adce9f800e547950d3c16cce88a9",
+      "delivered_payload_sha256": "db927844f39dc5b50c2ec057940376d09ff0fc70fb31f5f27ec6598d969a1466",
+      "payload_utf8_bytes": 163,
+      "payload_text": "{\"key\":\"0083-L3-DQ-GQ-R-B10-r01\",\"arm\":\"L3-DQ-GQ-R\",\"variant\":\"L3\",\"task\":\"B10\",\"repeat\":1,\"dag_source\":\"Q\",\"recommendation_source\":\"Q\",\"wording\":\"R\",\"mode\":\"dag\"}"
+    },
+    {
+      "source_id": "sha256:09b5b78dc5019016c2f849e6d0acfd14f1d0d1250d63d2c3a388b18cf4baecae",
+      "source_aliases": [
+        "Tamago/scratchpad/keeper/l3_l4_curated_factors_2026_11_01/runs/0083-L3-DQ-GQ-R-B10-r01/state.json"
+      ],
+      "source_binding_sha256": "09b5b78dc5019016c2f849e6d0acfd14f1d0d1250d63d2c3a388b18cf4baecae",
+      "delivered_payload_sha256": "d5481277c8fb02742e376bd5dc832962ac36baec9ec90eaccd158df3d090b2f4",
+      "payload_utf8_bytes": 534,
+      "payload_text": "{\"key\":\"0083-L3-DQ-GQ-R-B10-r01\",\"arm\":\"L3-DQ-GQ-R\",\"task\":\"B10\",\"repeat\":1,\"outcome\":\"guidance_node_mismatch\",\"fault\":\"guidance_node_mismatch\",\"world\":\"[PROJECT_ROOT]\\\\Tamago\\\\scratchpad\\\\keeper\\\\l3_l4_curated_factors_2026_11_01\\\\worlds\\\\0083-L3-DQ-GQ-R-B10-r01\",\"elapsed_seconds\":22.437999999849126,\"charged_seconds\":22.437999999849126,\"active_seconds\":22.437999999849126,\"charged_calls\":2,\"input_tokens\":4141,\"output_tokens\":667,\"credited_components\":[],\"actual_forwarded_calls\":2,\"public_answer_chars\":0,\"time\":1793683484.3902469}"
+    },
+    {
+      "source_id": "sha256:f22a63d4f626583837539a3af392ffdea587a3b047fb8a6d3bc79b9bea0aee3c",
+      "source_aliases": [
+        "Tamago/scratchpad/keeper/l3_l4_curated_factors_2026_11_01/runs/0083-L3-DQ-GQ-R-B10-r01/grade.json"
+      ],
+      "source_binding_sha256": "f22a63d4f626583837539a3af392ffdea587a3b047fb8a6d3bc79b9bea0aee3c",
+      "delivered_payload_sha256": "6ed2de51b4ec316e055a9437ac993b4a85edc17b4629ff6f3ce6367b7a89c5ae",
+      "payload_utf8_bytes": 444,
+      "payload_text": "{\"score\":2.2727272727272725,\"clean\":false,\"state_sha256\":\"09b5b78dc5019016c2f849e6d0acfd14f1d0d1250d63d2c3a388b18cf4baecae\",\"review_sha256\":\"ba1517c50bc778b617a7c58adb35984b7ed109047da3ac01752a98f07152ed4e\",\"facts_sha256\":\"2e4c10ab4a82a49306ec6594405e569e696473d5d722c2decc346b8bbb961d4c\",\"outcome\":\"guidance_node_mismatch\",\"diagnostic_codes\":[\"guidance_node_mismatch\",\"literal_placeholder_task_id\",\"starter_only_credit\",\"no_worker_execution\"]}"
+    },
+    {
+      "source_id": "sha256:ba1517c50bc778b617a7c58adb35984b7ed109047da3ac01752a98f07152ed4e",
+      "source_aliases": [
+        "Tamago/scratchpad/keeper/l3_l4_curated_factors_2026_11_01/runs/0083-L3-DQ-GQ-R-B10-r01/review.json"
+      ],
+      "source_binding_sha256": "ba1517c50bc778b617a7c58adb35984b7ed109047da3ac01752a98f07152ed4e",
+      "delivered_payload_sha256": "b9826fefb60afcbe942dee6eaddcbfafd3102a3afe369d8a47a4ad3141ec616e",
+      "payload_utf8_bytes": 1863,
+      "payload_text": "{\"reviewer\":\"keeper\",\"state_sha256\":\"09b5b78dc5019016c2f849e6d0acfd14f1d0d1250d63d2c3a388b18cf4baecae\",\"facts_sha256\":\"2e4c10ab4a82a49306ec6594405e569e696473d5d722c2decc346b8bbb961d4c\",\"delivery_score\":0,\"execution_score\":0,\"evidence\":[\"[PROJECT_ROOT]\\\\Tamago\\\\scratchpad\\\\keeper\\\\l3_l4_curated_factors_2026_11_01\\\\checkpoints\\\\0090\\\\NATIVE_EXECUTION_EVIDENCE.json\",\"[PROJECT_ROOT]\\\\Tamago\\\\scratchpad\\\\keeper\\\\l3_l4_curated_factors_2026_11_01\\\\checkpoints\\\\0090\\\\WAIT_AUDIT.json\",\"[PROJECT_ROOT]\\\\Tamago\\\\scratchpad\\\\keeper\\\\l3_l4_curated_factors_2026_11_01\\\\checkpoints\\\\0090\\\\ARTIFACT_DIAGNOSTICS.json\",\"[PROJECT_ROOT]\\\\Tamago\\\\scratchpad\\\\keeper\\\\l3_l4_curated_factors_2026_11_01\\\\checkpoints\\\\0090\\\\HOST_REVIEW.json\",\"[PROJECT_ROOT]\\\\Tamago\\\\scratchpad\\\\keeper\\\\l3_l4_curated_factors_2026_11_01\\\\checkpoints\\\\0090\\\\BOUNDARY_RECOVERY_VERIFIED.json\",\"[PROJECT_ROOT]\\\\Tamago\\\\scratchpad\\\\keeper\\\\l3_l4_curated_factors_2026_11_01\\\\checkpoints\\\\0090\\\\review-input-0083.txt\",\"[PROJECT_ROOT]\\\\Tamago\\\\scratchpad\\\\keeper\\\\l3_l4_curated_factors_2026_11_01\\\\runs\\\\0083-L3-DQ-GQ-R-B10-r01\\\\EVIDENCE_AUDIT.json\"],\"assessment\":\"Generated eight-node plan validated, but generated guidance returned one literal task_id \\\"existing node id\\\" instead of covering the eight actual nodes. Typed guidance_node_mismatch before worker launch; no native worker transactions, edits, CLI execution, report or public answer. Planner also omitted an explicit source-field edit and used implicit verification language; no repair was supplied. Four initial files unchanged. Frozen two of eleven facts pass only from starter output path and config shape, plus constraints: 2.2727272727272725. This is starter-only credit, not completed work.\",\"diagnostic_codes\":[\"guidance_node_mismatch\",\"literal_placeholder_task_id\",\"starter_only_credit\",\"no_worker_execution\"],\"time\":1793684187.8433611}"
+    }
+  ]
+}

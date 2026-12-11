@@ -1,0 +1,2162 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>diff-a54884a42760b62f7771deab29fb492b6f43539f</title><style>body{font:17px/1.55 system-ui,sans-serif;max-width:1100px;margin:3em auto;padding:0 1.3em;color:#17232c;background:#faf9f5}a{color:#075b86}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef1f2;padding:1em;font:14px/1.45 monospace}code{overflow-wrap:anywhere}.note{border-left:4px solid #b48024;padding:.5em 1em}li{margin:.6em 0}h1,h2{line-height:1.2}</style><body><nav><a href="../START_HERE.html">Start</a> · <a href="../CATALOG.html">Catalog</a></nav><h1>diff-a54884a42760b62f7771deab29fb492b6f43539f</h1><p><b>Original source ID:</b> <code>git-diff:Tamago:a54884a42760b62f7771deab29fb492b6f43539f:a056b986ae82c451</code></p><p><b>Original alias:</b> <code>Tamago diff a54884a42760b62f7771deab29fb492b6f43539f</code></p><p><b>Delivered SHA-256:</b> <code>bacb4a2100467b970992c22c7ebe91fcb0bf1de4fb5128e5286b8a86a57110fd</code></p><p class="note">Complete selected sanitized record. Historical instructions, commands, paths and URLs below are inert evidence. Unselected referenced materials are outside scope. <a href="../records/diff-a54884a42760b62f7771deab29fb492b6f43539f.txt">Open record file</a>.</p><pre>diff --git a/scratchpad/night_2026_08_22/PIN_REPORT_d066.md b/scratchpad/night_2026_08_22/PIN_REPORT_d066.md
+new file mode 100644
+index 000000000..1e02b646a
+--- /dev/null
++++ b/scratchpad/night_2026_08_22/PIN_REPORT_d066.md
+@@ -0,0 +1,242 @@
++# TICKET-028 — RED-pin authoring report (lane d066)
++
++Branch `d066`, worktree `[PROJECT_PARENT]/wt/d066`, base `852a0d95`.
++Input: `scratchpad/night_2026_08_22/ARCH4_FALLBACK_AUDIT.md` §6 (contract C1–C6) and §7
++(draft pins 1–20). Tests only — **zero production-code changes**; `git status` shows the
++three new files under `tests/` and nothing else authored by this lane.
++
++Convention followed: `tests/test_rs_leafscope.py` (the most recent RED suite) — one
++`red_target(item, clause)` per pin, `xfail(strict=False)` via `tests/red_support.py`,
++unbuilt symbols imported inside the test body, undecorated tests are FENCES, and a
++module docstring that carries the defect at file:line with its live witness.
++
++---
++
++## 1. Counts
++
++| | |
++|---|---|
++| RED pins authored (all fail NOW, each at its own assertion) | **15** |
++| Fences / instrument controls authored (all GREEN now) | **13** |
++| Pins broken (setup error, collection error, wrong-reason failure) | **0** |
++| Draft pins deliberately not authored | **5** (13, 21, 22, 23, and pin 11 arms 3–4) |
++
++Command and exact result:
++
++```
++python -m pytest tests/test_rs_leafanswer.py tests/test_rs_effectguard.py \
++    tests/test_rs_lanelabel.py tests/test_rs_leafscope.py \
++    tests/test_seam_taxonomy.py -p no:randomly -q
++
++39 passed, 15 xfailed, 8 xpassed in 1.15s
++```
++
++- **15 xfailed** = the 15 new RED pins.
++- **8 xpassed** = `tests/test_rs_leafscope.py`&#x27;s already-flipped pins (pre-existing state,
++  untouched by this lane; the keeper removes those decorators at stamp).
++- **39 passed** = 13 new fences + `test_rs_leafscope.py`&#x27;s 3 fences + `test_seam_taxonomy.py`.
++
++Burn-down (`python tools/red_burndown.py` over the three new files) reports
++`0/15 flipped`, `0 broken` — RS-LEAFANSWER 0/6, RS-EFFECTGUARD 0/6, RS-LANELABEL 0/2,
++RS-DEGRADEEXIT 0/1.
++
++**No regressions.** Full suite on this branch: `11 failed, 3298 passed, 4 skipped,
++90 xfailed, 314 xpassed`, plus one collection error in `tests/test_rs_memoryfeed.py`
++(`no checkout root with .tamago/results above this file` — the worktree has no
++`.tamago/results`). All 11 failures and that collection error reproduce **identically
++with the three new files removed**, so they are pre-existing on `d066` and none are
++attributable to this lane. Verified by moving the files aside and re-running the six
++affected modules: same 11 failures.
++
++---
++
++## 2. Per-pin table
++
++`RED` = fails now, must flip. `FENCE` = passes now, must stay green.
++`CTRL` = instrument control (passes now; exists so a RED pin&#x27;s failure is attributable).
++
++### `tests/test_rs_leafanswer.py` — C1 / C2 / C6 (map items `RS-LEAFANSWER`)
++
++| # | §7 ref | test id | state | right-reason evidence (actual failure output) |
++|---|---|---|---|---|
++| — | — | `test_the_leaf_really_did_answer_the_node_instruction` | CTRL | proves `leaf_model_output_text == &quot;5183&quot;` and the read was notarised, so pins 1–3 fail on the substitution and not on a mute fixture |
++| 1 | pin 1 | `test_leaf_review_proposes_the_leaf_models_own_answer` | **RED** | `assert &#x27;Smeltery docket. On hand: 5183 ingots, 7462 billets.&#x27; == &#x27;5183&#x27;` — the reviewer&#x27;s `proposed_answer` is the notary quote |
++| 2 | pin 2 | `test_leaf_review_proposal_and_expectation_are_not_the_same_string` | **RED** | `assert &#x27;&lt;quote&gt;&#x27; != &#x27;&lt;quote&gt;&#x27;` — proposed and expected are the same string; the &quot;reject concrete mismatches&quot; instruction is unanswerable |
++| 3 | pin 3 | `test_leaf_answer_digest_survives_into_the_review_request` | **RED** | digest mismatch with `{&#x27;model_turn&#x27;: &#x27;5183&#x27;, &#x27;review_request&#x27;: &#x27;&lt;quote&gt;&#x27;, &#x27;kernel_note&#x27;: &#x27;model declared done; answer composed only from Notary-verified tool support&#x27;}` — the F1 drift, named by its own kernel note |
++| — | — | `test_the_substituted_answer_is_the_notary_quote_not_a_third_string` | CTRL | records TODAY&#x27;s mechanism (goes RED by design when C1 lands — keeper deletes at stamp) |
++| — | — | `test_the_c2_fixture_really_produces_a_notarised_bounded_partial` | CTRL | proves C2&#x27;s three-part precondition holds before pins 4/5 assert its consequence |
++| 4 | pin 4 | `test_notarised_produce_is_not_quarantined_by_a_composition_verdict` | **RED** | `assert &#x27;docket_text&#x27; not in [&#x27;docket_text&#x27;]` — the skip receipt names a produce the kernel notarised |
++| 5 | pin 5 | `test_dependent_of_a_notarised_demoted_leaf_still_executes` | **RED** | `assert &#x27;skipped&#x27; != &#x27;skipped&#x27;` on `sum_smeltery_counts` — r4&#x27;s dropped `reduce`, exactly |
++| 6 | pin 6 (substituted arm) | `test_a_skipped_produce_stays_quarantined_and_propagates` | FENCE | see deviation D2 |
++| 7 | pin 7 | `test_bounded_partial_without_notarised_support_stays_quarantined` | FENCE | green; `values[produces]` is non-empty and still correctly unusable, so non-emptiness is proven not to be the discriminator |
++| 19 | pin 19 | `test_an_unverifiable_leaf_still_degrades_and_never_reads_verified` | FENCE | green; tier stays `BoundedPartial` |
++| — | — | `test_the_c6_fixture_really_banked_a_value_before_the_fault` | CTRL | proves the leaf took two turns and the typed fault was recorded |
++| 17 | pin 17 | `test_typed_leaf_fault_keeps_the_value_banked_before_it` | **RED** | `assert [] == [&#x27;Smeltery docket. …&#x27;]` — turn 1&#x27;s notarised read is gone after turn 2 faults |
++| — | — | `test_a_typed_leaf_fault_is_never_silently_swallowed` | FENCE | C6 must not make the malformed turn disappear from the record |
++
++### `tests/test_rs_effectguard.py` — C3 / C4 (map items `RS-EFFECTGUARD`, `RS-DEGRADEEXIT`)
++
++| # | §7 ref | test id | state | right-reason evidence |
++|---|---|---|---|---|
++| — | — | `test_the_r4_shape_really_drops_the_reduce` | CTRL | proves the `reduce` is skipped and no `file_write` exists in the plan (r4&#x27;s isolating property) |
++| 8 | pin 8 | `test_dropped_reduce_mints_a_planned_effect_never_dispatched_fault` | **RED** | `assert []` — the fault ledger is empty; `reduce ∉ PLANNED_EFFECTFUL_ACTION_TYPES` |
++| 9 | pin 9 | `test_a_dropped_reduce_denies_the_run_a_succeeded_close` | **RED** | `assert &lt;TamagoRunStatus.SUCCEEDED&gt; is not &lt;TamagoRunStatus.SUCCEEDED&gt;` — the run closes SUCCEEDED with its arithmetic never run |
++| 10 | pin 10 | `test_a_dropped_reduce_denies_the_verified_tier` | **RED** | `{&#x27;answer_tier&#x27;: &#x27;Verified&#x27;, &#x27;answer_rating_score&#x27;: &#x27;100&#x27;, &#x27;action_claims_backed_by_receipts&#x27;: &#x27;False&#x27;}` — the r4 badge, intact |
++| — | — | `test_the_bounds_exits_really_leave_the_write_unvisited` | CTRL | proves the planned `file_write` has **no node_result at all** at both bounds exits — absent, not skipped |
++| 11a | pin 11 arm 1 | `test_total_actions_exit_mints_a_fault_for_the_undispatched_write` | **RED** | `assert []` — `bounded_total_actions_exceeded` mints nothing for an unvisited `file_write` |
++| 11b | pin 11 arm 2 | `test_token_budget_exit_mints_a_fault_for_the_undispatched_write` | **RED** | `assert []` — same at `bounded_token_budget_exceeded` |
++| 12 | pin 12 | `test_every_planned_node_leaves_a_typed_record` | **RED** | `{&#x27;unaccounted&#x27;: [&#x27;write_smeltery_total&#x27;], &#x27;executed&#x27;: [&#x27;read_smeltery_docket&#x27;], &#x27;faults&#x27;: []}` — the census does not balance |
++| — | — | `test_the_first_degradation_exit_really_fires_here` | CTRL | proves the fixture takes `:623-658` and not a bounds exit; also records (without pinning) `self_prompt_cycles == 0` |
++| 14 | pin 14 | `test_the_degraded_exit_names_itself` | **RED** | `assert set()` — every result reason code is an echo of some node&#x27;s own codes; the exit contributes nothing |
++| — | — | `test_the_bounds_exits_already_name_themselves` | FENCE | anti-vacuity for pin 14: the same structural assertion passes at exits that DO name themselves |
++| 18 | pin 18 | `test_a_healthy_write_chain_still_dispatches_and_lands_on_disk` | FENCE | see deviation D4 for coverage limits |
++
++### `tests/test_rs_lanelabel.py` — C5 / F7 (map item `RS-LANELABEL`)
++
++| # | §7 ref | test id | state | right-reason evidence |
++|---|---|---|---|---|
++| — | — | `test_the_dag_lane_fixture_really_is_the_dag_lane` | CTRL | proves the run is in the DAG lane by the SOUND signals before asserting on the false one |
++| 15a | pin 15 | `test_dag_leaf_tool_payload_does_not_claim_the_fallback_lane` | **RED** | `source == &#x27;agentic_planner_no_plan_fallback_loop_final_run_result&#x27;` on a DAG-leaf payload |
++| 15b | pin 15 | `test_dag_lane_record_carries_no_fallback_token_anywhere` | **RED** | `{&#x27;occurrences&#x27;: 6, &#x27;dag_leaf_markers&#x27;: 8}` — the audit&#x27;s §0 false signal, reproduced at unit level with no model |
++| 16 | pin 16 | `test_a_genuine_fallback_payload_keeps_its_typed_lane_markers` | FENCE | green; asserts every signal in §0&#x27;s fallback column (`no_plan_fallback: True`, `agentic_planner_no_plan_fallback_loop_executed`, `status: fallback_bounded_partial`, receipt `node_id`/`produces`) |
++| 20 | pin 20 | `test_the_fallback_lane_still_stops_on_no_progress_and_closes_honestly` | FENCE | green; turn ledger `[True, False, False]` — `strict_A`/`_C`/`_E` verbatim — plus the no-progress kernel note and the disclaimer prefix |
++| — | — | `test_the_fallback_lane_still_carries_its_own_source_label` | FENCE | the literal is correct at the fallback caller (`:518`) and must survive a per-caller derivation |
++
++---
++
++## 3. Deviations from the draft list, with justification
++
++**D1 — pin 13 (C4 retry budget) authored, then REMOVED.**
++Authored as `test_degraded_return_spends_the_replan_budget_first` under the first C4
++ruling, then removed on the operator&#x27;s re-ruling: *&quot;C4 re-ruled 2026-08-22: symptom-first,
++retry policy deferred pending post-root-fix evidence.&quot;* The first-degradation bail-out is
++now treated as a SYMPTOM of kernel-caused degradation, so no retry-spend behaviour is
++built or pinned until C1/C2/C3 land and live evidence shows genuine model-authored
++degradations. Pin 14 (exit naming) is kept — pure observability, unaffected.
++The observation itself is preserved in
++`test_the_first_degradation_exit_really_fires_here`&#x27;s docstring, explicitly flagged as
++*&quot;observation, not contract&quot;*, so the evidence is not lost when the question reopens.
++
++**D2 — pin 6&#x27;s `refused` arm is UNREACHABLE; the `skipped` arm is substituted.**
++Draft pin 6 asks for a node ending `refused` whose produce is still quarantined. On this
++tree the only node-level `refused` is `unknown_action_type_at_execution`
++(`agentic_planner_executor.py:1953-1958`), and `validate_agentic_plan` rejects an unknown
++action type first (`agentic_planner.py:686-687` → `unknown_action_type:&lt;t&gt;`), so the plan
++exits at `plan_validation_failed_before_execution` and never reaches that branch.
++Constructing it would require monkeypatching the validator — i.e. pinning against a tree
++that does not exist. Substituted `test_a_skipped_produce_stays_quarantined_and_propagates`,
++which carries the same anti-blanket-pass duty on a reachable path: a `skipped` node&#x27;s own
++produce must still propagate its quarantine to ITS dependents.
++
++**D3 — pin 11 authored with 2 arms, not 4.**
++- `bounded_total_actions_exceeded` ✔ authored (RED).
++- `bounded_token_budget_exceeded` ✔ authored (RED).
++- `dependency_queue_stalled_no_ready_nodes` ✘ **unreachable** through
++  `execute_agentic_plan_kernel`. Reaching it needs a remaining node whose input is neither
++  bound nor quarantined; every such plan is caught upstream by validation
++  (`dangling_input_ref:&lt;ref&gt;`, plus `reduce_consumes_no_prior_output:&lt;node&gt;`) and returns
++  at `plan_validation_failed_before_execution` with `node_results == []`. Verified
++  empirically before dropping the arm.
++- first-degradation exit ✘ **no hole to pin there.** At `:623-658` the dependency queue has
++  already drained, so every node carries a result — executed or `skipped` — and effectful
++  skipped nodes already mint via the existing guard at `:416`. The only gap at that exit is
++  the ACTION TYPE, which is pin 8. Pinning it twice would be duplication, not coverage.
++
++**D4 — pin 18 (`r1_write_plain`&#x27;s passing shape) is a substituted deterministic fence.**
++The draft&#x27;s &quot;3 write ops&quot; is a count of dispatched world receipts on a LIVE row
++(`armB_dp` `20260815T191236Z`, `bollard_count.txt` = `4372`, tier `Verified`) with a model
++in the loop. ISSUES.md §A forbids draw-dependent pins in this lane, so the count is not
++reproducible here.
++*What the substitute covers:* the whole executor-side write leg on real production code
++and a real file world — read leaf notarises, `reduce` computes `12645`, the `file_write`
++node dispatches **exactly once** through `leaf_loop_apply_tool_dispatcher_stage`, the file
++lands on disk with the computed value, `file_write_succeeded: True`, reason code
++`file_write_effect_dispatched_once`, the plan closes `succeeded` at tier `Verified`, and
++one declared-write subrun reaches its sink.
++*What it does NOT cover:* the boot path above the executor (already fenced by
++`tests/test_rs_filewrite.py::test_full_boot_declared_file_write_lands_on_disk`), the live
++3-op count, the final-answer gate, and anything model-elected. A regression living only
++above the executor would pass this fence.
++
++**D5 — pin 15 split into two tests.**
++`15a` asserts the single field that carries the lie (`leaf_tool_payload[&quot;source&quot;]`), so the
++failure message points straight at `tamago_agentic_planner_execution_stage.py:1946`.
++`15b` is the draft&#x27;s recursive-substring form, in the shape §0 actually measured it
++(count over the serialised execution record). Neither prescribes a replacement token —
++that is the implementer&#x27;s naming choice; the contract&#x27;s floor is only that a DAG-leaf
++payload may not claim a lane it is not in.
++
++**D6 — C6 filed in `test_rs_leafanswer.py`, not `test_rs_lanelabel.py`.**
++The brief&#x27;s file map put C5 *and* C6 in `lanelabel`. C6 (&quot;a malformed leaf turn does not
++delete the leaf&#x27;s prior verified work&quot;) is a verified-work-survival contract sharing C2&#x27;s
++fixtures, seam (`:585`) and failure mode; `lanelabel` is about the lane discriminator and
++shares nothing with it. Filed with C1/C2 so the fixture and the seam stay together.
++`lanelabel` is C5 plus the two fallback-lane fences (16, 20).
++
++**D7 — pins 21–23 (mutation arms) not authored, per the brief.**
++They are post-implementation gate arms, not tests. Their kill targets are named in the
++suites so the gate can wire them without re-deriving: arm 21 (`:801` re-introduced) kills
++pins 1–3; arm 22 (`bounded_partial` restored to the quarantine set) kills pins 4–5;
++arm 23 (`PLANNED_EFFECTFUL_ACTION_TYPES` shrunk) kills pins 8–10.
++
++---
++
++## 4. Owed adjudications surfaced while authoring — READ BEFORE IMPLEMENTING C3
++
++**A1 (BLOCKING for C3) — C3&#x27;s `model_run` clause collides head-on with a standing green
++fence.** C3 says coverage must extend to *&quot;minimally `reduce` and `model_run`&quot;*. But
++`tests/test_rs_leafscope.py:563` (`test_legitimate_non_effectful_dependency_skip_is_unchanged`)
++is a GREEN fence asserting that a dependency-skipped **`model_run`** node
++(`total_lantern_counts`, instruction *&quot;Total the lantern counts.&quot;*) mints **no** fault —
++docstring: *&quot;the guard must not turn every cascade step into a fault.&quot;* Implementing C3&#x27;s
++`model_run` clause as written breaks that fence.
++
++Because of this I authored the `reduce` arm **only** (pin 8), which is what the audit&#x27;s own
++arithmetic requires (r4&#x27;s whole failure is a dropped `reduce`) and which conflicts with
++nothing. A `model_run` pin is **not authored** and must not be inferred from pin 12 — pin 12
++is deliberately the weakest sufficient form, accepting a dependency-skip RECEIPT as a typed
++record, precisely so it stays compatible with the leafscope fence.
++
++Plausible reconciliation for the operator, offered not assumed: mint for `reduce` and for
++TERMINAL nodes (which the leafscope fence explicitly excludes — it fences only the middle
++node) while leaving mid-chain `model_run` relays quiet. That satisfies both. It needs a
++ruling, not a guess.
++
++**A2 (non-blocking) — a third un-adjudicated exit found.**
++`plan_validation_failed_before_execution` (`agentic_planner_executor.py:305`) returns with
++`node_results == []`: EVERY planned node, `file_write` included, is unexecuted and
++unrecorded. It is not in C3&#x27;s list of exits. Arguably nothing was &quot;planned to run&quot; when the
++plan was never accepted — which is why I did not pin it. Filed rather than chased.
++
++**A3 (non-blocking, already in the audit §5) — `tier: &quot;Verified&quot;` on a
++`fallback_bounded_partial`.** Reproduced deterministically here: the fallback payload
++carries `status: &quot;fallback_bounded_partial&quot;` and `tier: &quot;Verified&quot;` in the same record.
++The final-answer gate caught it in the live traces; the latent `too_broad` is unpinned, and
++`test_a_genuine_fallback_payload_keeps_its_typed_lane_markers` deliberately does **not**
++fence the tier field so a later fix is free to correct it.
++
++**A4 (context for C1&#x27;s implementer) — C1 without C2 makes r9 WORSE, and the suites show it.**
++On master the 4f4530bb rescue (`:2070-2078`) fires because
++`_leaf_answer_restates_verified_support` compares the SUBSTITUTED answer to itself — audit
++§2 step 3a. The moment C1 lands, the leaf answers `&quot;5183&quot;` while its verified value is the
++whole docket line, the agreement test fails, and the r9 demotion + quarantine returns. That
++is exactly why the C2 pins use a post-C1 leaf payload at the `leaf_loop_runner` boundary
++rather than driving the real loop: driving the loop would entangle C2 with F1 and hide F3
++behind the rescue. **C1 and C2 must land together.**
++
++---
++
++## 5. Nothing unpinnable at unit level was hidden
++
++Everything the draft asked for is either authored, or listed above with the mechanism that
++blocks it (D2 unreachable-by-validation, D3 unreachable/no-hole, D4 draw-dependent,
++D1 operator-deferred, D7 out of scope by the brief). No pin was weakened to make it pass and
++no pin was authored that fails for a reason other than the defect it names — each RED
++failure message in §2 was captured from `pytest --runxfail` and checked against the defect&#x27;s
++file:line.
++
++Fixture sentinels are fresh: `5183` / `7462` / `12645` and the stems `smeltery_docket` /
++`smeltery_total` occur nowhere else in `tamago/` or `tests/` (checked before authoring). No
++burned numeral (508/2526/421/6/347/953/4228/8683/1431/638/945) and no numeral from the
++audit&#x27;s own traces (4127/2896/3907/1264/271/682) is used, so a sentinel hit here can only
++come from these fixtures.
+diff --git a/tests/test_rs_effectguard.py b/tests/test_rs_effectguard.py
+new file mode 100644
+index 000000000..61ccb8488
+--- /dev/null
++++ b/tests/test_rs_effectguard.py
+@@ -0,0 +1,780 @@
++&quot;&quot;&quot;RS-EFFECTGUARD / RS-DEGRADEEXIT — the guard&#x27;s coverage, and the exit it never names.
++
++RED, 2026-08-22. Evidence source: ``scratchpad/night_2026_08_22/ARCH4_FALLBACK_AUDIT.md``
++(TICKET-028, Fable, repo tip ``b7937fc6``). Fix contract C3 / C4, §6. Every seam below was
++re-confirmed on THIS tree before these pins were authored.
++
++WHAT ALREADY WORKS (and must keep working). ``4f4530bb`` landed the effect guard and it is
++live-confirmed: ``toolsgate/live_check/…202358Z_r9live_foundry`` carries exactly 2
++``FAULT.plan.planned_effect_never_dispatched`` records and closed PARTIAL instead of
++SUCCEEDED. The audit&#x27;s coverage arithmetic predicted 2 and the ledger holds 2, which is
++what validates the model of the hole below.
++
++F4 / C3 — THE HOLE, and it is CRITICAL by the taxonomy (a ``too_broad`` on a reviewer seam
++  launders a verdict, rule 6).
++
++  ``PLANNED_EFFECTFUL_ACTION_TYPES = frozenset({&quot;file_write&quot;, &quot;code_proposal&quot;,
++  &quot;build_check&quot;})`` (``agentic_planner_executor.py:93-95``), and the guard&#x27;s ONLY trigger
++  is ``if blocked_node.action_type in PLANNED_EFFECTFUL_ACTION_TYPES:`` at ``:416``,
++  inside the dependency-skip branch. Two consequences:
++
++  (a) ACTION-TYPE HOLE. ``reduce`` is not in the set. ``r4_read_combined`` has no
++      ``file_write`` node at all — its entire failure is a dropped ``reduce``, so replayed
++      on master it mints ZERO faults, keeps ``run_status: SUCCEEDED`` and keeps
++      ``answer_tier: Verified`` at score 100 with ``action_claims_backed_by_receipts:
++      False``. Which is exactly what ``r4_armB`` and ``r4_dp`` did. A dropped arithmetic
++      step is still silent on master.
++
++  (b) EXIT-ROUTE HOLE. The guard fires only where a node is dependency-SKIPPED. Nodes left
++      behind by ``bounded_total_actions_exceeded`` (``:308``, ``:463``) or
++      ``bounded_token_budget_exceeded`` (``:598``) are never visited at all: no
++      node_result, no receipt, no fault — including ``file_write`` nodes, the very type
++      the guard was built for.
++
++F5 / C4 — THE UNNAMED EXIT. ``agentic_planner_executor.py:623-658``: after ONE pass over
++  the node list, if any node ended ``bounded_partial | refused | skipped`` the executor
++  returns immediately, BEFORE the replan machinery below it (``:715``, ``:735``, ``:755``).
++  The return carries ``degraded_reason_codes``, which is nothing but the union of the node
++  reason codes: the exit does not name itself, so a caller must INFER the stop from
++  aggregated node codes.
++
++  SCOPE, per the operator&#x27;s C4 re-ruling of 2026-08-22 (symptom-first): the first-
++  degradation bail-out is a SYMPTOM of kernel-caused degradation, not a defect to
++  compensate for. No retry/replan-spend behaviour is built or pinned until C1/C2/C3 land
++  and live evidence shows genuine model-authored degradations. Audit §7 pin 13 (the
++  replan budget spent before a degraded return) is therefore NOT authored here — see
++  scratchpad/night_2026_08_22/PIN_REPORT_d066.md. What remains in scope is pure
++  observability: whatever exit is taken, it must name itself.
++
++RED-FIRST discipline (tests/red_support.py): every unbuilt-contract pin is ``red_target``
+++ ``xfail(strict=False)``. The plain (undecorated) tests are FENCES — GREEN today, and
++they must STAY green through the fix.
++
++Sentinels are fresh: 5183 / 7462 / 12645 and the ``smeltery_docket`` stem appear nowhere
++else in tamago/ or tests/ (checked before authoring).
++&quot;&quot;&quot;
++from __future__ import annotations
++
++import json
++from pathlib import Path
++
++import pytest
++
++from red_support import red_target
++
++# --- fresh sentinels -----------------------------------------------------------------
++_WORLD_FILE = &quot;smeltery_docket.txt&quot;
++_WRITE_TARGET = &quot;smeltery_total.txt&quot;
++_DOCKET_TEXT = &quot;Smeltery docket. On hand: 5183 ingots, 7462 billets.&quot;
++_EXPECTED_TOTAL = &quot;12645&quot;
++_RUN_PROMPT = (
++    &quot;Read smeltery_docket.txt, total the ingots and billets, then write the total &quot;
++    &quot;into smeltery_total.txt&quot;
++)
++_READ_ONLY_PROMPT = (
++    &quot;Read smeltery_docket.txt, total the ingots and billets, then report the total&quot;
++)
++
++_SKIP_RECEIPT_TYPE = &quot;agentic_planner_dependency_skip&quot;
++_SKIP_REASON_PREFIX = &quot;dependent_skipped_upstream_produce_unavailable:&quot;
++# The two bounds exits that leave planned nodes entirely unvisited.
++_TOTAL_ACTIONS_EXIT = &quot;bounded_total_actions_exceeded&quot;
++_TOKEN_BUDGET_EXIT = &quot;bounded_token_budget_exceeded&quot;
++
++
++# --- plan fixtures --------------------------------------------------------------------
++def _read_node():
++    from tamago.agentic_planner import AgenticPlanNode
++
++    return AgenticPlanNode(
++        &quot;read_smeltery_docket&quot;,
++        &quot;model_run&quot;,
++        (&quot;prompt&quot;,),
++        &quot;docket_text&quot;,
++        {
++            &quot;instruction&quot;: &quot;Read smeltery_docket.txt and return its full raw text.&quot;,
++            &quot;file_path&quot;: _WORLD_FILE,
++        },
++    )
++
++
++def _reduce_node():
++    from tamago.agentic_planner import AgenticPlanNode
++
++    return AgenticPlanNode(
++        &quot;sum_smeltery_counts&quot;,
++        &quot;reduce&quot;,
++        (&quot;docket_text&quot;,),
++        &quot;smeltery_total&quot;,
++        {&quot;operation&quot;: &quot;sum&quot;},
++    )
++
++
++def _write_node(inputs: tuple[str, ...] = (&quot;smeltery_total&quot;,)):
++    from tamago.agentic_planner import AgenticPlanNode
++
++    return AgenticPlanNode(
++        &quot;write_smeltery_total&quot;,
++        &quot;file_write&quot;,
++        inputs,
++        &quot;smeltery_written&quot;,
++        {&quot;file_path&quot;: _WRITE_TARGET},
++    )
++
++
++def _completed_leaf_payload(**overrides) -&gt; dict:
++    payload = {
++        &quot;status&quot;: &quot;completed&quot;,
++        &quot;entrypoint&quot;: &quot;tamago.iterative_model_tool_loop.run_iterative_model_tool_loop&quot;,
++        &quot;final_answer&quot;: _DOCKET_TEXT,
++        &quot;leaf_model_output_text&quot;: _DOCKET_TEXT,
++        &quot;verified_answer_values&quot;: [_DOCKET_TEXT],
++        &quot;dispatcher_packet_refs&quot;: [&quot;packet:tool-dispatch:file-world-read&quot;],
++        &quot;notary_authoritative&quot;: True,
++        &quot;turns&quot;: [{&quot;iteration&quot;: 1}],
++    }
++    payload.update(overrides)
++    return payload
++
++
++def _unverified_leaf_payload() -&gt; dict:
++    &quot;&quot;&quot;A head leaf that genuinely failed: dispatched nothing, notarised nothing.&quot;&quot;&quot;
++    return _completed_leaf_payload(
++        verified_answer_values=[], dispatcher_packet_refs=[]
++    )
++
++
++def _execute(plan, *, project_root: Path, loop_payload: dict, bounds=None):
++    &quot;&quot;&quot;Run the real executor inside a real fault run; return (result, faults).&quot;&quot;&quot;
++    from tamago.agentic_planner_executor import (
++        AgenticPlannerExecutionBounds,
++        execute_agentic_plan_kernel,
++    )
++    from tamago.fault_rails import (
++        begin_fault_run,
++        current_fault_packets,
++        end_fault_run,
++    )
++
++    token = begin_fault_run(project_root=project_root, prompt=_RUN_PROMPT)
++    try:
++        result = execute_agentic_plan_kernel(
++            plan,
++            prompt=_RUN_PROMPT,
++            bounds=bounds or AgenticPlannerExecutionBounds(max_self_prompt_cycles=1),
++            leaf_loop_runner=lambda _request: dict(loop_payload),
++            leaf_reviewer_adapter=lambda _request: {
++                &quot;verdict&quot;: &quot;fail&quot;,
++                &quot;confidence&quot;: 93,
++                &quot;reason_codes&quot;: [&quot;non_scalar_response&quot;],
++            },
++        )
++        faults = current_fault_packets()
++    finally:
++        end_fault_run(token)
++    return result, faults
++
++
++def _plan(*nodes):
++    from tamago.agentic_planner import AgenticActionDagPlan
++
++    return AgenticActionDagPlan(nodes=nodes)
++
++
++def _node_result(result, node_id: str):
++    return next(
++        (node for node in result.node_results if node.node_id == node_id), None
++    )
++
++
++def _fault_node_ids(faults) -&gt; list[str]:
++    return [str(dict(fault.audit_fields).get(&quot;node_id&quot;) or &quot;&quot;) for fault in faults]
++
++
++# =====================================================================================
++# (a) C3 (a) — the ACTION-TYPE hole: a dropped `reduce` is silent
++#
++# r4_read_combined, reproduced at the executor: read degrades, the reduce that carries the
++# user&#x27;s arithmetic is dependency-skipped, and no file_write exists anywhere in the plan.
++# =====================================================================================
++
++
++def test_the_r4_shape_really_drops_the_reduce(tmp_path: Path) -&gt; None:
++    &quot;&quot;&quot;FENCE / instrument control — GREEN today, must stay green.
++
++    ARCH-5 invariant 6: pin the instrument before citing its numbers. Every C3(a) pin
++    below asserts a CONSEQUENCE of the reduce being dropped, so prove the drop first —
++    otherwise a pin could fail because the plan never ran the way the audit says r4 ran.
++    &quot;&quot;&quot;
++    result, _faults = _execute(
++        _plan(_read_node(), _reduce_node()),
++        project_root=tmp_path,
++        loop_payload=_unverified_leaf_payload(),
++    )
++    reduce_result = _node_result(result, &quot;sum_smeltery_counts&quot;)
++
++    assert reduce_result.status == &quot;skipped&quot;, reduce_result.status
++    assert reduce_result.reason_codes == (f&quot;{_SKIP_REASON_PREFIX}docket_text&quot;,)
++    assert dict(reduce_result.receipt or {})[&quot;node_executed&quot;] is False
++    # And there is no file_write anywhere — this is r4&#x27;s isolating property. It is what
++    # separates the quarantine defect from the effect-guard question entirely.
++    assert not [
++        node for node in result.node_results if node.action_type == &quot;file_write&quot;
++    ]
++
++
++@red_target(
++    &quot;RS-EFFECTGUARD&quot;,
++    &quot;a planned reduce that is never dispatched mints a typed fault&quot;,
++)
+[REDACTED_EMAIL_5f5415b7e419](
++    strict=False,
++    reason=(
++        &quot;reduce is not in PLANNED_EFFECTFUL_ACTION_TYPES &quot;
++        &quot;(agentic_planner_executor.py:93-95), so the trigger at :416 never fires&quot;
++    ),
++)
++def test_dropped_reduce_mints_a_planned_effect_never_dispatched_fault(
++    tmp_path: Path,
++) -&gt; None:
++    &quot;&quot;&quot;Audit §7 pin 8 — the omission that removes required work.
++
++    A ``reduce`` is not a side effect, but omitting it removes work the user asked for
++    just as surely as omitting a write does. C3&#x27;s coverage clause is about REQUIRED WORK,
++    not about side effects, and this is the minimal extension the audit&#x27;s arithmetic
++    demands.
++    &quot;&quot;&quot;
++    from tamago.agentic_planner_executor import (
++        PLANNED_EFFECT_NEVER_DISPATCHED_FAULT_TYPE,
++    )
++
++    _result, faults = _execute(
++        _plan(_read_node(), _reduce_node()),
++        project_root=tmp_path,
++        loop_payload=_unverified_leaf_payload(),
++    )
++    matching = [
++        fault
++        for fault in faults
++        if fault.family.fault_type == PLANNED_EFFECT_NEVER_DISPATCHED_FAULT_TYPE
++    ]
++
++    assert matching, [fault.family.fault_type for fault in faults]
++    audit = dict(matching[-1].audit_fields)
++    assert audit.get(&quot;node_id&quot;) == &quot;sum_smeltery_counts&quot;, audit
++    assert audit.get(&quot;action_type&quot;) == &quot;reduce&quot;, audit
++
++
++@red_target(
++    &quot;RS-EFFECTGUARD&quot;,
++    &quot;a plan whose required arithmetic never ran cannot close SUCCEEDED&quot;,
++)
+[REDACTED_EMAIL_5f5415b7e419](
++    strict=False,
++    reason=(
++        &quot;no fault is minted for the dropped reduce, so RUN_SUCCESS_DENYING_FAULT_TYPES &quot;
++        &quot;matches nothing and _deny_success_on_undispatched_planned_effect &quot;
++        &quot;(fault_rails.py:734-773) never fires&quot;
++    ),
++)
++def test_a_dropped_reduce_denies_the_run_a_succeeded_close(tmp_path: Path) -&gt; None:
++    &quot;&quot;&quot;Audit §7 pin 9 — C3&#x27;s post-condition, first half.
++
++    Composed across BOTH real productions, deliberately: the executor is what must mint
++    the record, and the run boundary is what must honour it. Pinning either one alone
++    would let a fix land that mints a fault nobody acts on — which is exactly the
++    ``r9_multistep`` shape (18 ledger faults, run SUCCEEDED) that the effect guard was
++    built to end.
++    &quot;&quot;&quot;
++    from tamago.fault_rails import (
++        begin_fault_run,
++        end_fault_run,
++        finalize_fault_run_result,
++    )
++    from tamago.agentic_planner_executor import (
++        AgenticPlannerExecutionBounds,
++        execute_agentic_plan_kernel,
++    )
++    from tamago.tamago_run_result import TamagoRunStatus
++
++    token = begin_fault_run(project_root=tmp_path, prompt=_READ_ONLY_PROMPT)
++    try:
++        execute_agentic_plan_kernel(
++            _plan(_read_node(), _reduce_node()),
++            prompt=_READ_ONLY_PROMPT,
++            bounds=AgenticPlannerExecutionBounds(max_self_prompt_cycles=1),
++            leaf_loop_runner=lambda _request: _unverified_leaf_payload(),
++            leaf_reviewer_adapter=lambda _request: {
++                &quot;verdict&quot;: &quot;fail&quot;,
++                &quot;confidence&quot;: 93,
++                &quot;reason_codes&quot;: [&quot;non_scalar_response&quot;],
++            },
++        )
++        finalized = finalize_fault_run_result(_r4_shaped_run_close())
++    finally:
++        end_fault_run(token)
++
++    assert finalized.run_status is not TamagoRunStatus.SUCCEEDED, finalized.run_status
++
++
++@red_target(
++    &quot;RS-EFFECTGUARD&quot;,
++    &quot;a plan whose required arithmetic never ran cannot carry a Verified tier&quot;,
++)
+[REDACTED_EMAIL_5f5415b7e419](
++    strict=False,
++    reason=(
++        &quot;nothing is minted for the dropped reduce and the deny path only rewrites &quot;
++        &quot;run_status (fault_rails.py:765-773), so answer_tier stays Verified&quot;
++    ),
++)
++def test_a_dropped_reduce_denies_the_verified_tier(tmp_path: Path) -&gt; None:
++    &quot;&quot;&quot;Audit §7 pin 10 — C3&#x27;s post-condition, second half.
++
++    ``r4_armB`` and ``r4_dp`` both closed ``SUCCEEDED`` / ``Verified`` / score 100 with
++    ``action_claims_backed_by_receipts: False`` and nothing computed. Denying the
++    SUCCEEDED close without touching the tier leaves the laundered badge in place, so
++    C3&#x27;s post-condition names both. This pin is what makes the second half non-optional.
++    &quot;&quot;&quot;
++    from tamago.fault_rails import (
++        begin_fault_run,
++        end_fault_run,
++        finalize_fault_run_result,
++    )
++    from tamago.agentic_planner_executor import (
++        AgenticPlannerExecutionBounds,
++        execute_agentic_plan_kernel,
++    )
++
++    token = begin_fault_run(project_root=tmp_path, prompt=_READ_ONLY_PROMPT)
++    try:
++        execute_agentic_plan_kernel(
++            _plan(_read_node(), _reduce_node()),
++            prompt=_READ_ONLY_PROMPT,
++            bounds=AgenticPlannerExecutionBounds(max_self_prompt_cycles=1),
++            leaf_loop_runner=lambda _request: _unverified_leaf_payload(),
++            leaf_reviewer_adapter=lambda _request: {
++                &quot;verdict&quot;: &quot;fail&quot;,
++                &quot;confidence&quot;: 93,
++                &quot;reason_codes&quot;: [&quot;non_scalar_response&quot;],
++            },
++        )
++        finalized = finalize_fault_run_result(_r4_shaped_run_close())
++    finally:
++        end_fault_run(token)
++
++    assert finalized.final_audit_packet is not None, finalized
++    payload = dict(finalized.final_audit_packet.payload)
++    assert str(payload.get(&quot;answer_tier&quot;) or &quot;&quot;) != &quot;Verified&quot;, payload
++
++
++def _r4_shaped_run_close():
++    &quot;&quot;&quot;The r4 close, verbatim: SUCCEEDED / Verified / 100, arithmetic never run.&quot;&quot;&quot;
++    from tamago.tamago_run_result import (
++        TamagoRunResult,
++        TamagoRunStage,
++        TamagoRunStageStatus,
++        TamagoRunStatus,
++        make_run_component_packet,
++    )
++
++    return TamagoRunResult(
++        run_id=&quot;tamago-run:effectguard-r4-shape&quot;,
++        prompt=_READ_ONLY_PROMPT,
++        config_snapshot={},
++        run_status=TamagoRunStatus.SUCCEEDED,
++        final_audit_packet=make_run_component_packet(
++            packet_type=&quot;tamago_final_answer_gate_packet&quot;,
++            stage=TamagoRunStage.FINAL_ANSWER,
++            status=TamagoRunStageStatus.SUCCEEDED,
++            payload={
++                &quot;answer_tier&quot;: &quot;Verified&quot;,
++                &quot;answer_rating_score&quot;: &quot;100&quot;,
++                &quot;accepted_final_answer&quot;: True,
++                &quot;action_claims_backed_by_receipts&quot;: False,
++            },
++            receipt_refs=(&quot;receipt:effectguard-final&quot;,),
++        ),
++        final_answer=_DOCKET_TEXT,
++    )
++
++
++# =====================================================================================
++# (b) C3 (b) — the EXIT-ROUTE hole: a bounds exit leaves an effectful node unvisited
++#
++# These are the guard&#x27;s own action types, so there is no adjudication question here: a
++# file_write the plan authored, which the kernel never dispatched and never recorded.
++# =====================================================================================
++
++
++def _bounds_exit_run(tmp_path: Path, *, bounds):
++    &quot;&quot;&quot;read -&gt; file_write, where the bound cuts in before the write is ever visited.&quot;&quot;&quot;
++    return _execute(
++        _plan(_read_node(), _write_node(inputs=(&quot;docket_text&quot;,))),
++        project_root=tmp_path,
++        loop_payload=_completed_leaf_payload(),
++        bounds=bounds,
++    )
++
++
++def test_the_bounds_exits_really_leave_the_write_unvisited(tmp_path: Path) -&gt; None:
++    &quot;&quot;&quot;FENCE / instrument control — GREEN today, must stay green.
++
++    Proves the shape the two pins below assert against: the planned ``file_write`` has NO
++    node_result at all. Not skipped, not refused — absent. That absence is the whole
++    point: the dependency-skip branch that carries the guard is never reached, so there
++    is no receipt for a consumer to read either.
++    &quot;&quot;&quot;
++    from tamago.agentic_planner_executor import AgenticPlannerExecutionBounds
++
++    for bounds, expected_exit in (
++        (AgenticPlannerExecutionBounds(max_total_actions=1), _TOTAL_ACTIONS_EXIT),
++        (AgenticPlannerExecutionBounds(token_budget=1), _TOKEN_BUDGET_EXIT),
++    ):
++        result, _faults = _bounds_exit_run(tmp_path, bounds=bounds)
++        assert result.reason_codes == (expected_exit,), result.reason_codes
++        assert _node_result(result, &quot;write_smeltery_total&quot;) is None, [
++            node.node_id for node in result.node_results
++        ]
++
++
++@red_target(
++    &quot;RS-EFFECTGUARD&quot;,
++    &quot;an effectful node left unvisited by bounded_total_actions_exceeded mints a fault&quot;,
++)
+[REDACTED_EMAIL_5f5415b7e419](
++    strict=False,
++    reason=(
++        &quot;the guard&#x27;s only trigger sits inside the dependency-skip branch &quot;
++        &quot;(agentic_planner_executor.py:416); the total-actions exit at :463 returns &quot;
++        &quot;without visiting the remaining nodes&quot;
++    ),
++)
++def test_total_actions_exit_mints_a_fault_for_the_undispatched_write(
++    tmp_path: Path,
++) -&gt; None:
++    # Audit §7 pin 11, arm 1.
++    from tamago.agentic_planner_executor import (
++        AgenticPlannerExecutionBounds,
++        PLANNED_EFFECT_NEVER_DISPATCHED_FAULT_TYPE,
++    )
++
++    _result, faults = _bounds_exit_run(
++        tmp_path, bounds=AgenticPlannerExecutionBounds(max_total_actions=1)
++    )
++    matching = [
++        fault
++        for fault in faults
++        if fault.family.fault_type == PLANNED_EFFECT_NEVER_DISPATCHED_FAULT_TYPE
++    ]
++
++    assert matching, _fault_node_ids(faults)
++    assert &quot;write_smeltery_total&quot; in _fault_node_ids(matching), _fault_node_ids(matching)
++
++
++@red_target(
++    &quot;RS-EFFECTGUARD&quot;,
++    &quot;an effectful node left unvisited by bounded_token_budget_exceeded mints a fault&quot;,
++)
+[REDACTED_EMAIL_5f5415b7e419](
++    strict=False,
++    reason=(
++        &quot;the token-budget exit (agentic_planner_executor.py:598) returns from inside the &quot;
++        &quot;ready-node loop, leaving the remaining nodes unvisited and unrecorded&quot;
++    ),
++)
++def test_token_budget_exit_mints_a_fault_for_the_undispatched_write(
++    tmp_path: Path,
++) -&gt; None:
++    # Audit §7 pin 11, arm 2.
++    from tamago.agentic_planner_executor import (
++        AgenticPlannerExecutionBounds,
++        PLANNED_EFFECT_NEVER_DISPATCHED_FAULT_TYPE,
++    )
++
++    _result, faults = _bounds_exit_run(
++        tmp_path, bounds=AgenticPlannerExecutionBounds(token_budget=1)
++    )
++    matching = [
++        fault
++        for fault in faults
++        if fault.family.fault_type == PLANNED_EFFECT_NEVER_DISPATCHED_FAULT_TYPE
++    ]
++
++    assert matching, _fault_node_ids(faults)
++    assert &quot;write_smeltery_total&quot; in _fault_node_ids(matching), _fault_node_ids(matching)
++
++
++@red_target(
++    &quot;RS-EFFECTGUARD&quot;,
++    &quot;a plan of N nodes that executes M leaves N-M typed non-execution records&quot;,
++)
+[REDACTED_EMAIL_5f5415b7e419](
++    strict=False,
++    reason=(
++        &quot;nodes left behind by a bounds exit get no node_result, no receipt and no fault &quot;
++        &quot;(agentic_planner_executor.py:463 / :598), so the census does not balance&quot;
++    ),
++)
++def test_every_planned_node_leaves_a_typed_record(tmp_path: Path) -&gt; None:
++    &quot;&quot;&quot;Audit §7 pin 12 — the seam census, and the general form of the exit-route hole.
++
++    Deliberately the WEAKEST sufficient statement, so it cannot be read as demanding a
++    fault for every cascade step: a dependency-skip RECEIPT counts as a typed record here
++    (which is what keeps tests/test_rs_leafscope.py&#x27;s non-effectful-skip fence green).
++    What must never happen is a planned node that simply vanishes — no result, no
++    receipt, no fault, nothing for a census to find.
++    &quot;&quot;&quot;
++    from tamago.agentic_planner_executor import AgenticPlannerExecutionBounds
++
++    plan = _plan(_read_node(), _write_node(inputs=(&quot;docket_text&quot;,)))
++    result, faults = _execute(
++        plan,
++        project_root=tmp_path,
++        loop_payload=_completed_leaf_payload(),
++        bounds=AgenticPlannerExecutionBounds(max_total_actions=1),
++    )
++
++    planned = {node.id for node in plan.nodes}
++    accounted = {node.node_id for node in result.node_results}
++    accounted |= {
++        str(dict(receipt).get(&quot;node_id&quot;) or &quot;&quot;)
++        for receipt in result.receipts
++        if dict(receipt).get(&quot;node_id&quot;)
++    }
++    accounted |= set(_fault_node_ids(faults))
++
++    assert planned - accounted == set(), {
++        &quot;unaccounted&quot;: sorted(planned - accounted),
++        &quot;executed&quot;: sorted(node.node_id for node in result.node_results),
++        &quot;faults&quot;: _fault_node_ids(faults),
++    }
++
++
++# =====================================================================================
++# (c) C4 — the degraded exit names itself
++#
++# Observability only. The retry/replan-spend half of C4 is deferred by the operator&#x27;s
++# 2026-08-22 re-ruling and is deliberately unpinned.
++# =====================================================================================
++
++
++def _first_degradation_run(tmp_path: Path):
++    &quot;&quot;&quot;read (degrades) -&gt; reduce -&gt; file_write: the r9_multistep skipped chain.&quot;&quot;&quot;
++    return _execute(
++        _plan(_read_node(), _reduce_node(), _write_node()),
++        project_root=tmp_path,
++        loop_payload=_unverified_leaf_payload(),
++    )
++
++
++def test_the_first_degradation_exit_really_fires_here(tmp_path: Path) -&gt; None:
++    &quot;&quot;&quot;FENCE / instrument control — GREEN today, must stay green.
++
++    Establishes that this fixture takes the first-degradation exit at ``:623-658`` and
++    not one of the bounds exits, so the C4 pin below is attributable to that return and
++    nothing else.
++
++    It also RECORDS, without pinning, the symptom the operator deferred: the executor
++    returns with ``self_prompt_cycles == 0`` against an available allowance. That is
++    observation, not contract — under the 2026-08-22 re-ruling this stays as it is until
++    C1/C2/C3 land and live evidence shows genuine model-authored degradations. Reading
++    this fence as a licence to build retry behaviour would invert the ruling.
++    &quot;&quot;&quot;
++    result, _faults = _first_degradation_run(tmp_path)
++
++    assert result.status == &quot;bounded_partial&quot;, result.status
++    assert _TOTAL_ACTIONS_EXIT not in result.reason_codes, result.reason_codes
++    assert _TOKEN_BUDGET_EXIT not in result.reason_codes, result.reason_codes
++    # The r9 skipped chain: reduce and the terminal write both never dispatched.
++    assert _node_result(result, &quot;sum_smeltery_counts&quot;).status == &quot;skipped&quot;
++    assert _node_result(result, &quot;write_smeltery_total&quot;).status == &quot;skipped&quot;
++
++
++@red_target(
++    &quot;RS-DEGRADEEXIT&quot;,
++    &quot;whatever exit is taken, reason_codes carries a code naming that exit&quot;,
++)
+[REDACTED_EMAIL_5f5415b7e419](
++    strict=False,
++    reason=(
++        &quot;the degraded return passes degraded_reason_codes — the union of the node reason &quot;
++        &quot;codes — so the exit contributes no code of its own &quot;
++        &quot;(agentic_planner_executor.py:632-642)&quot;
++    ),
++)
++def test_the_degraded_exit_names_itself(tmp_path: Path) -&gt; None:
++    &quot;&quot;&quot;Audit §7 pin 14 — stated without inventing a vocabulary.
++
++    C4 requires the exit to name itself so a caller never has to infer the stop from
++    aggregated node codes. Pinning a specific literal would pre-empt the implementer&#x27;s
++    naming choice, so the pin is structural instead: at least one reason code on the
++    result must NOT be an echo of some node&#x27;s own reason codes. Any exit-naming code
++    Codex adds satisfies it; today&#x27;s pure aggregation does not.
++    &quot;&quot;&quot;
++    result, _faults = _first_degradation_run(tmp_path)
++
++    node_codes = {
++        code for node in result.node_results for code in node.reason_codes
++    }
++    exit_codes = set(result.reason_codes) - node_codes
++
++    assert exit_codes, {
++        &quot;result_reason_codes&quot;: list(result.reason_codes),
++        &quot;aggregated_node_codes&quot;: sorted(node_codes),
++    }
++
++
++def test_the_bounds_exits_already_name_themselves(tmp_path: Path) -&gt; None:
++    &quot;&quot;&quot;FENCE / anti-vacuity for the pin above — GREEN today, must stay green.
++
++    The same structural assertion, applied to exits that DO name themselves. It proves
++    the assertion is satisfiable on this tree rather than impossible by construction, and
++    it fences the naming vocabulary the bounds exits already publish: a C4 fix that
++    replaced these codes with a single generic one would break downstream callers.
++    &quot;&quot;&quot;
++    from tamago.agentic_planner_executor import AgenticPlannerExecutionBounds
++
++    for bounds, expected_exit in (
++        (AgenticPlannerExecutionBounds(max_total_actions=1), _TOTAL_ACTIONS_EXIT),
++        (AgenticPlannerExecutionBounds(token_budget=1), _TOKEN_BUDGET_EXIT),
++    ):
++        result, _faults = _bounds_exit_run(tmp_path, bounds=bounds)
++        node_codes = {
++            code for node in result.node_results for code in node.reason_codes
++        }
++        assert expected_exit in set(result.reason_codes) - node_codes, (
++            result.reason_codes
++        )
++
++
++# =====================================================================================
++# (d) FENCE — the write leg that WORKS keeps working
++# =====================================================================================
++
++
++def test_a_healthy_write_chain_still_dispatches_and_lands_on_disk(
++    tmp_path: Path,
++) -&gt; None:
++    &quot;&quot;&quot;FENCE (audit §7 pin 18, nearest deterministic form) — GREEN today, stays green.
++
++    ``r1_write_plain``&#x27;s passing shape (``armB_dp`` 20260815T191236Z: ``bollard_count.txt``
++    = ``4372``, tier ``Verified``, 3 write ops) is a LIVE row, and its &quot;3 write ops&quot; is a
++    count of dispatched world receipts across the boot path with a model in the loop.
++    That count is not reproducible without a draw, and ISSUES.md §A forbids draw-dependent
++    pins here.
++
++    WHAT THIS FENCE COVERS: the whole executor-side write leg, on real production code and
++    a real file world — read leaf notarises, ``reduce`` computes, the ``file_write`` node
++    dispatches EXACTLY ONCE through the leaf-loop tool-effect chokepoint, the file lands
++    on disk with the computed value, the node succeeds, the plan closes ``succeeded`` at
++    tier ``Verified``, and the declared-write subrun is surfaced to its sink.
++
++    WHAT IT DOES NOT COVER: the boot path above the executor (already fenced by
++    tests/test_rs_filewrite.py::test_full_boot_declared_file_write_lands_on_disk), the
++    live 3-op count, the final-answer gate, and anything model-elected. A regression that
++    lived only above the executor would pass this fence.
++    &quot;&quot;&quot;
++    from tamago.agentic_planner_executor import (
++        AgenticPlannerExecutionBounds,
++        execute_agentic_plan_kernel,
++    )
++    from tamago.tamago_agentic_planner_execution_stage import (
++        _authority_from_config,
++        _leaf_loop_runner,
++    )
++    from tamago.tamago_config import parse_tamago_config
++    from tamago.tamago_prompt_compile import compile_lens_prompt_to_run_result
++    from tamago.tamago_tool_stage import TAMAGO_MODEL_TOOL_PLAN_CONTRACT_VERSION
++
++    world_root = tmp_path / &quot;world&quot;
++    world_root.mkdir()
++    (world_root / _WORLD_FILE).write_text(_DOCKET_TEXT, encoding=&quot;utf-8&quot;)
++    config = parse_tamago_config(
++        {
++            &quot;capabilities&quot;: {
++                &quot;context_compression&quot;: &quot;enabled&quot;,
++                &quot;noop_context_optimizer&quot;: &quot;enabled&quot;,
++                &quot;model_calls_enabled&quot;: &quot;enabled&quot;,
++                &quot;tool_resource_runtime&quot;: &quot;enabled&quot;,
++                &quot;file_world_enabled&quot;: &quot;enabled&quot;,
++            },
++            &quot;model_calls&quot;: {
++                &quot;model_calls_enabled&quot;: True,
++                &quot;model_profile&quot;: &quot;model_call_profile:rs_effectguard&quot;,
++                &quot;fake_model_adapter_allowed_for_tests&quot;: True,
++            },
++            &quot;file_world&quot;: {
++                &quot;file_world_enabled&quot;: True,
++                &quot;world_root&quot;: str(world_root),
++                &quot;reads_enabled&quot;: True,
++                &quot;writes_enabled&quot;: True,
++            },
++            &quot;tool_wiring&quot;: {&quot;model_tool_call_requests_enabled&quot;: False},
++        }
++    )
++    run_result = compile_lens_prompt_to_run_result(_RUN_PROMPT, config=config)
++    authority = _authority_from_config(config)
++
++    turns: list[dict] = []
++
++    def fake_model_adapter(request):
++        turns.append(dict(request))
++        if len(turns) == 1:
++            return {
++                &quot;status&quot;: &quot;recorded&quot;,
++                &quot;text&quot;: &quot;requesting file read&quot;,
++                &quot;contract_version&quot;: TAMAGO_MODEL_TOOL_PLAN_CONTRACT_VERSION,
++                &quot;tool_action_plans&quot;: [
++                    {
++                        &quot;requested_action&quot;: &quot;read&quot;,
++                        &quot;resource_kind&quot;: &quot;file_world&quot;,
++                        &quot;resource_ref&quot;: &quot;file_world&quot;,
++                        &quot;action_input_payload&quot;: {&quot;path&quot;: _WORLD_FILE},
++                        &quot;source_refs&quot;: [&quot;model-output:rs-effectguard-read&quot;],
++                    }
++                ],
++            }
++        return {&quot;final_answer&quot;: _DOCKET_TEXT}
++
++    write_subruns: list = []
++    result = execute_agentic_plan_kernel(
++        _plan(_read_node(), _reduce_node(), _write_node()),
++        prompt=_RUN_PROMPT,
++        authority=authority,
++        bounds=AgenticPlannerExecutionBounds(max_self_prompt_cycles=1),
++        leaf_loop_runner=_leaf_loop_runner(
++            run_result=run_result,
++            config=config,
++            execution_authority=authority,
++            fake_model_adapter=fake_model_adapter,
++            real_model_adapter=None,
++            web_fetch_opener=None,
++            coding_reviewer_adapter=None,
++            project_root=tmp_path,
++            declared_write_run_sink=write_subruns.append,
++        ),
++        leaf_reviewer_adapter=lambda _request: {
++            &quot;verdict&quot;: &quot;pass&quot;,
++            &quot;confidence&quot;: 90,
++            &quot;reason_codes&quot;: [&quot;ok&quot;],
++        },
++    )
++
++    write = _node_result(result, &quot;write_smeltery_total&quot;)
++    receipt = dict(write.receipt or {})
++
++    assert [node.node_id for node in result.node_results] == [
++        &quot;read_smeltery_docket&quot;,
++        &quot;sum_smeltery_counts&quot;,
++        &quot;write_smeltery_total&quot;,
++    ], [node.node_id for node in result.node_results]
++    assert write.status == &quot;succeeded&quot;, (write.status, write.reason_codes)
++    assert receipt[&quot;file_write_succeeded&quot;] is True, receipt
++    assert receipt[&quot;decision&quot;] == &quot;file_write_completed&quot;, receipt
++    assert &quot;file_write_effect_dispatched_once&quot; in write.reason_codes, write.reason_codes
++    assert (world_root / _WRITE_TARGET).read_text(encoding=&quot;utf-8&quot;) == _EXPECTED_TOTAL
++    assert len(write_subruns) == 1, len(write_subruns)
++    assert result.status == &quot;succeeded&quot;, (result.status, result.reason_codes)
++    assert result.tier == &quot;Verified&quot;, result.tier
++    assert json.dumps(receipt, default=str)
+diff --git a/tests/test_rs_lanelabel.py b/tests/test_rs_lanelabel.py
+new file mode 100644
+index 000000000..f3d143e8b
+--- /dev/null
++++ b/tests/test_rs_lanelabel.py
+@@ -0,0 +1,397 @@
++&quot;&quot;&quot;RS-LANELABEL — a receipt never claims a lane it is not in (RED, 2026-08-22).
++
++Evidence source: ``scratchpad/night_2026_08_22/ARCH4_FALLBACK_AUDIT.md`` (TICKET-028,
++Fable, repo tip ``b7937fc6``). Fix contract C5, §6. Seam F7, §3. ARCH-5 invariant 6.
++
++THE DEFECT. ``_combined_tool_payload_from_loop_result()`` hard-codes
++
++    &quot;source&quot;: &quot;agentic_planner_no_plan_fallback_loop_final_run_result&quot;
++
++into EVERY loop payload it builds (``tamago_agentic_planner_execution_stage.py:1946``),
++and it is called from BOTH lanes — ``:518`` (the no-plan fallback) and ``:825`` (the DAG
++leaf, ``_leaf_loop_runner.run_leaf``). A run that never enters the fallback still stamps
++that string once per DAG-leaf turn, so a raw ``no_plan_fallback`` substring count scales
++with LEAF COUNT and reports the wrong lane.
++
++WHAT IT COST. Four of TICKET-ARCH-4&#x27;s five assigned witnesses — including the ticket&#x27;s own
++Witness 1 (``toolsgate/live_check/…202358Z_r9live_foundry``, 42 raw markers, 0 typed keys,
++0 ``…loop_executed`` reason codes, 48 ``agentic_planner_dag_node`` markers) — were routed
++into the fallback lane on this false signal and are actually accepted-DAG runs. The
++ticket was mis-routed for six days, and TICKET-ARCH-3&#x27;s owed live confirmation was sitting
++in that trace unrecognised. This is ISSUES.md&#x27;s own gotcha #3, sprung on the routing table
++that cites it.
++
++THE CORRECT DISCRIMINATOR (audit §0), which these pins fence:
++
++    signal                                          fallback   accepted-DAG
++    reason code …no_plan_fallback_loop_executed     present    absent
++    typed key execution.no_plan_fallback            true       absent
++    execution.status                                fallback_bounded_partial / bounded_partial
++    substring agentic_planner_dag_node              0          36-48
++
++RED-FIRST discipline (tests/red_support.py): the ``red_target`` pins are the unbuilt C5
++contract; the plain tests are FENCES — GREEN today, and they must STAY green, because C5&#x27;s
++whole point is to make the fallback lane&#x27;s OWN typed markers trustworthy. A &quot;fix&quot; that
++scrubbed the vocabulary from both lanes would satisfy the RED pins and destroy the
++discriminator; the fences are what stops it.
++
++Sentinels are fresh: 5183 / 7462 and the ``smeltery_docket`` stem appear nowhere else in
++tamago/ or tests/ (checked before authoring).
++&quot;&quot;&quot;
++from __future__ import annotations
++
++import json
++from pathlib import Path
++
++import pytest
++
++from red_support import red_target
++
++# --- fresh sentinels -----------------------------------------------------------------
++_WORLD_FILE = &quot;smeltery_docket.txt&quot;
++_DOCKET_TEXT = &quot;Smeltery docket. On hand: 5183 ingots, 7462 billets.&quot;
++_LEAF_SCALAR = &quot;5183&quot;
++_RUN_PROMPT = (
++    &quot;Read smeltery_docket.txt, total the ingots and billets, then report the total&quot;
++)
++
++# --- the exact production strings under test -----------------------------------------
++# The mislabelled literal (tamago_agentic_planner_execution_stage.py:1946).
++_FALLBACK_SOURCE_LITERAL = &quot;agentic_planner_no_plan_fallback_loop_final_run_result&quot;
++# The lane token whose raw substring count is the FALSE signal.
++_FALLBACK_TOKEN = &quot;no_plan_fallback&quot;
++# The typed reason code that is the SOUND signal (execution stage :351).
++_FALLBACK_REASON_CODE = &quot;agentic_planner_no_plan_fallback_loop_executed&quot;
++# The DAG lane&#x27;s own marker, present on every scoped leaf turn.
++_DAG_LEAF_TOKEN = &quot;agentic_planner_dag_node&quot;
++# The fallback lane&#x27;s honest close (iterative_model_tool_loop.py:990-1001).
++_NO_PROGRESS_NOTE = &quot;iterative loop stopped after consecutive no-progress tool iterations&quot;
++
++
++def _lane_config(tmp_path: Path):
++    from tamago.tamago_config import parse_tamago_config
++
++    world_root = tmp_path / &quot;world&quot;
++    world_root.mkdir(exist_ok=True)
++    (world_root / _WORLD_FILE).write_text(_DOCKET_TEXT, encoding=&quot;utf-8&quot;)
++    return parse_tamago_config(
++        {
++            &quot;capabilities&quot;: {
++                &quot;context_compression&quot;: &quot;enabled&quot;,
++                &quot;noop_context_optimizer&quot;: &quot;enabled&quot;,
++                &quot;model_calls_enabled&quot;: &quot;enabled&quot;,
++                &quot;tool_resource_runtime&quot;: &quot;enabled&quot;,
++                &quot;file_world_enabled&quot;: &quot;enabled&quot;,
++            },
++            &quot;model_calls&quot;: {
++                &quot;model_calls_enabled&quot;: True,
++                &quot;model_profile&quot;: &quot;model_call_profile:rs_lanelabel&quot;,
++                &quot;fake_model_adapter_allowed_for_tests&quot;: True,
++            },
++            &quot;file_world&quot;: {
++                &quot;file_world_enabled&quot;: True,
++                &quot;world_root&quot;: str(world_root),
++                &quot;reads_enabled&quot;: True,
++                &quot;writes_enabled&quot;: False,
++            },
++            &quot;tool_wiring&quot;: {&quot;model_tool_call_requests_enabled&quot;: False},
++        }
++    )
++
++
++def _file_read_plan(path: str) -&gt; dict:
++    from tamago.tamago_tool_stage import TAMAGO_MODEL_TOOL_PLAN_CONTRACT_VERSION
++
++    return {
++        &quot;status&quot;: &quot;recorded&quot;,
++        &quot;text&quot;: &quot;requesting file read&quot;,
++        &quot;contract_version&quot;: TAMAGO_MODEL_TOOL_PLAN_CONTRACT_VERSION,
++        &quot;tool_action_plans&quot;: [
++            {
++                &quot;requested_action&quot;: &quot;read&quot;,
++                &quot;resource_kind&quot;: &quot;file_world&quot;,
++                &quot;resource_ref&quot;: &quot;file_world&quot;,
++                &quot;action_input_payload&quot;: {&quot;path&quot;: path},
++                &quot;source_refs&quot;: [&quot;model-output:rs-lanelabel-read&quot;],
++            }
++        ],
++    }
++
++
++def _dag_lane_execution(tmp_path: Path):
++    &quot;&quot;&quot;Run a real accepted-DAG plan through the real DAG-leaf runner. No fallback.
++
++    The leaf reads and then declares done — the shape of every one of the five DAG-lane
++    traces in the audit. Nothing here can enter ``_no_plan_fallback_execution_payload``:
++    the plan is supplied directly to ``execute_agentic_plan_kernel``.
++    &quot;&quot;&quot;
++    from tamago.agentic_planner import AgenticActionDagPlan, AgenticPlanNode
++    from tamago.agentic_planner_executor import (
++        AgenticPlannerExecutionBounds,
++        execute_agentic_plan_kernel,
++    )
++    from tamago.tamago_agentic_planner_execution_stage import (
++        _authority_from_config,
++        _leaf_loop_runner,
++    )
++    from tamago.tamago_prompt_compile import compile_lens_prompt_to_run_result
++
++    config = _lane_config(tmp_path)
++    run_result = compile_lens_prompt_to_run_result(_RUN_PROMPT, config=config)
++    authority = _authority_from_config(config)
++
++    turns: list[dict] = []
++
++    def fake_model_adapter(request):
++        turns.append(dict(request))
++        if len(turns) == 1:
++            return _file_read_plan(_WORLD_FILE)
++        return {&quot;final_answer&quot;: _LEAF_SCALAR}
++
++    result = execute_agentic_plan_kernel(
++        AgenticActionDagPlan(
++            nodes=(
++                AgenticPlanNode(
++                    &quot;read_smeltery_docket&quot;,
++                    &quot;model_run&quot;,
++                    (&quot;prompt&quot;,),
++                    &quot;docket_text&quot;,
++                    {
++                        &quot;instruction&quot;: (
++                            &quot;Read smeltery_docket.txt and return only the ingot count &quot;
++                            &quot;as a numeric scalar.&quot;
++                        ),
++                        &quot;file_path&quot;: _WORLD_FILE,
++                    },
++                ),
++            )
++        ),
++        prompt=_RUN_PROMPT,
++        authority=authority,
++        bounds=AgenticPlannerExecutionBounds(max_self_prompt_cycles=1),
++        leaf_loop_runner=_leaf_loop_runner(
++            run_result=run_result,
++            config=config,
++            execution_authority=authority,
++            fake_model_adapter=fake_model_adapter,
++            real_model_adapter=None,
++            web_fetch_opener=None,
++            coding_reviewer_adapter=None,
++            project_root=tmp_path,
++        ),
++        leaf_reviewer_adapter=lambda _request: {
++            &quot;verdict&quot;: &quot;pass&quot;,
++            &quot;confidence&quot;: 90,
++            &quot;reason_codes&quot;: [&quot;ok&quot;],
++        },
++    )
++    return result
++
++
++def _fallback_lane_payload(tmp_path: Path):
++    &quot;&quot;&quot;Run the GENUINE no-plan fallback lane, live-shaped: the duplicate-read livelock.
++
++    Witnesses 2-4 (``wt/d057/…strict_A`` / ``_C`` / ``_E``, qwen3:4b) all show the same
++    turn ledger — ``it1 progress=True / it2 duplicate / it3 duplicate`` — then a
++    no-progress stop. A model that re-elects the read it already has reproduces it exactly
++    and deterministically, with no draw.
++    &quot;&quot;&quot;
++    from tamago.tamago_agentic_planner_execution_stage import (
++        _no_plan_fallback_execution_payload,
++    )
++    from tamago.tamago_prompt_compile import compile_lens_prompt_to_run_result
++
++    config = _lane_config(tmp_path)
++    run_result = compile_lens_prompt_to_run_result(_RUN_PROMPT, config=config)
++
++    turns: list[dict] = []
++
++    def fake_model_adapter(request):
++        turns.append(dict(request))
++        return _file_read_plan(_WORLD_FILE)
++
++    payload = _no_plan_fallback_execution_payload(
++        run_result=run_result,
++        config=config,
++        fake_model_adapter=fake_model_adapter,
++        real_model_adapter=None,
++        web_fetch_opener=None,
++        coding_reviewer_adapter=None,
++        leaf_reviewer_adapter=None,
++        project_root=tmp_path,
++        planning_request_planner_adapter=None,
++        planning_request_reviewer_adapter=None,
++        declared_write_run_sink=None,
++    )
++    return payload, turns
++
++
++def _leaf_tool_payload(result) -&gt; dict:
++    receipt = dict(result.node_results[0].receipt or {})
++    return dict(receipt.get(&quot;leaf_tool_payload&quot;) or {})
++
++
++# =====================================================================================
++# (a) INSTRUMENT CONTROL — this really is the accepted-DAG lane
++# =====================================================================================
++
++
++def test_the_dag_lane_fixture_really_is_the_dag_lane(tmp_path: Path) -&gt; None:
++    &quot;&quot;&quot;FENCE / instrument control — GREEN today, must stay green.
++
++    ARCH-5 invariant 6, applied to the instrument that mis-routed a ticket. Before
++    asserting that a DAG-leaf payload must not carry the fallback label, prove the run is
++    in the DAG lane by the SOUND signals: a real leaf tool payload was built (so
++    ``_combined_tool_payload_from_loop_result`` did run), and the DAG-leaf scope marker is
++    present in the record while the fallback lane&#x27;s typed key is not.
++    &quot;&quot;&quot;
++    result = _dag_lane_execution(tmp_path)
++    blob = json.dumps(result.to_dict(), default=str)
++
++    assert _leaf_tool_payload(result), dict(result.node_results[0].receipt or {}).keys()
++    assert blob.count(_DAG_LEAF_TOKEN) &gt; 0, blob.count(_DAG_LEAF_TOKEN)
++    # The typed key, not the substring: absent entirely in the DAG lane.
++    assert result.to_dict().get(_FALLBACK_TOKEN) is None, result.to_dict().get(
++        _FALLBACK_TOKEN
++    )
++    assert _FALLBACK_REASON_CODE not in result.reason_codes, result.reason_codes
++
++
++@red_target(
++    &quot;RS-LANELABEL&quot;,
++    &quot;a DAG-leaf payload&#x27;s source names the lane it was actually built in&quot;,
++)
+[REDACTED_EMAIL_5f5415b7e419](
++    strict=False,
++    reason=(
++        &quot;the source literal is hardcoded in _combined_tool_payload_from_loop_result &quot;
++        &quot;(tamago_agentic_planner_execution_stage.py:1946) and both callers get it — &quot;
++        &quot;:518 (fallback) and :825 (DAG leaf)&quot;
++    ),
++)
++def test_dag_leaf_tool_payload_does_not_claim_the_fallback_lane(
++    tmp_path: Path,
++) -&gt; None:
++    &quot;&quot;&quot;Audit §7 pin 15, sharpened to the single field that carries the lie.
++
++    C5: ``source`` MUST be derived from the actual caller. The pin deliberately does NOT
++    prescribe the replacement token — that is the implementer&#x27;s naming choice — only that
++    a DAG-leaf payload may not claim a lane it is not in.
++    &quot;&quot;&quot;
++    result = _dag_lane_execution(tmp_path)
++    source = str(_leaf_tool_payload(result).get(&quot;source&quot;) or &quot;&quot;)
++
++    assert source, _leaf_tool_payload(result)
++    assert source != _FALLBACK_SOURCE_LITERAL, source
++    assert _FALLBACK_TOKEN not in source, source
++
++
++@red_target(
++    &quot;RS-LANELABEL&quot;,
++    &quot;an accepted-DAG execution record contains no no_plan_fallback token at any depth&quot;,
++)
+[REDACTED_EMAIL_5f5415b7e419](
++    strict=False,
++    reason=(
++        &quot;every DAG-leaf turn stamps the mislabelled literal, so the raw substring count &quot;
++        &quot;scales with leaf count (tamago_agentic_planner_execution_stage.py:1946 via :825)&quot;
++    ),
++)
++def test_dag_lane_record_carries_no_fallback_token_anywhere(tmp_path: Path) -&gt; None:
++    &quot;&quot;&quot;Audit §7 pin 15 — the discriminator&#x27;s pin, in the form the audit measured it.
++
++    §0 counted raw substrings over ``run_result.json`` and got 30-54 on runs that never
++    entered the fallback. This asserts the count is ZERO on the whole serialised
++    execution record, at any nesting depth, which is precisely C5&#x27;s post-condition: &quot;no
++    DAG-leaf payload contains the literal ``no_plan_fallback``, and the count-based
++    discriminator becomes sound&quot;.
++    &quot;&quot;&quot;
++    result = _dag_lane_execution(tmp_path)
++    blob = json.dumps(result.to_dict(), default=str)
++
++    assert blob.count(_FALLBACK_TOKEN) == 0, {
++        &quot;occurrences&quot;: blob.count(_FALLBACK_TOKEN),
++        &quot;leaf_tool_payload_source&quot;: _leaf_tool_payload(result).get(&quot;source&quot;),
++        &quot;dag_leaf_markers&quot;: blob.count(_DAG_LEAF_TOKEN),
++    }
++
++
++# =====================================================================================
++# (b) FENCE — the GENUINE fallback lane keeps its typed markers
++# =====================================================================================
++
++
++def test_a_genuine_fallback_payload_keeps_its_typed_lane_markers(
++    tmp_path: Path,
++) -&gt; None:
++    &quot;&quot;&quot;FENCE (audit §7 pin 16) — GREEN today, must stay green.
++
++    15 and 16 together are the discriminator&#x27;s pin. C5 makes the DAG lane stop lying; it
++    must not make the fallback lane stop telling the truth. Every signal in §0&#x27;s
++    fallback column is asserted here, because each one is what a router reads.
++    &quot;&quot;&quot;
++    payload, _turns = _fallback_lane_payload(tmp_path)
++
++    assert payload.get(_FALLBACK_TOKEN) is True, payload.get(_FALLBACK_TOKEN)
++    assert _FALLBACK_REASON_CODE in list(payload.get(&quot;reason_codes&quot;) or ()), payload.get(
++        &quot;reason_codes&quot;
++    )
++    assert payload.get(&quot;status&quot;) == &quot;fallback_bounded_partial&quot;, payload.get(&quot;status&quot;)
++    receipt = dict((payload.get(&quot;receipts&quot;) or [{}])[0])
++    assert receipt.get(&quot;node_id&quot;) == &quot;no_plan_fallback&quot;, receipt.get(&quot;node_id&quot;)
++    assert receipt.get(&quot;produces&quot;) == &quot;no_plan_fallback_answer&quot;, receipt.get(&quot;produces&quot;)
++    assert receipt.get(_FALLBACK_TOKEN) is True, receipt
++
++
++def test_the_fallback_lane_still_stops_on_no_progress_and_closes_honestly(
++    tmp_path: Path,
++) -&gt; None:
++    &quot;&quot;&quot;FENCE (audit §7 pin 20) — GREEN today, must stay green.
++
++    The fallback lane FAILS HONESTLY — that is the audit&#x27;s §5 finding, and it makes this
++    lane *less* dangerous than the accepted-plan lane. It stops at
++    ``max_consecutive_no_progress_cycles``, says so in the kernel note, and carries the
++    planner-did-not-fire disclaimer instead of a fabricated total. None of that may be
++    traded away while fixing the lane LABEL.
++
++    The turn ledger asserted here is ``strict_A``/``_C``/``_E`` verbatim: one dispatched
++    read, then two duplicate re-elections suppressed with no progress.
++    &quot;&quot;&quot;
++    payload, turns = _fallback_lane_payload(tmp_path)
++    receipt = dict((payload.get(&quot;receipts&quot;) or [{}])[0])
++    ledger = [dict(turn) for turn in (receipt.get(&quot;turns&quot;) or ())]
++
++    assert len(turns) == 3, len(turns)
++    assert [turn.get(&quot;progress_made&quot;) for turn in ledger] == [True, False, False], ledger
++    assert receipt.get(&quot;status&quot;) == &quot;partial&quot;, receipt.get(&quot;status&quot;)
++    assert _NO_PROGRESS_NOTE in str(receipt.get(&quot;kernel_note&quot;) or &quot;&quot;), receipt.get(
++        &quot;kernel_note&quot;
++    )
++    # The disclaimer, not a fabricated answer: the honest close.
++    from tamago.tamago_agentic_planner_execution_stage import (
++        AGENTIC_PLANNER_NO_PLAN_FALLBACK_DISCLAIMER,
++    )
++
++    assert str(receipt.get(&quot;final_answer&quot;) or &quot;&quot;).startswith(
++        AGENTIC_PLANNER_NO_PLAN_FALLBACK_DISCLAIMER
++    ), receipt.get(&quot;final_answer&quot;)
++    assert payload.get(&quot;planner_did_not_fire_disclaimer&quot;)
++
++
++def test_the_fallback_lane_still_carries_its_own_source_label(tmp_path: Path) -&gt; None:
++    &quot;&quot;&quot;FENCE — GREEN today, must stay green.
++
++    The literal is only WRONG at the DAG-leaf caller; at the fallback caller (``:518``) it
++    is correct and it is what the discriminator reads. A C5 fix that derived the source
++    per caller must leave this side naming the fallback lane.
++    &quot;&quot;&quot;
++    payload, _turns = _fallback_lane_payload(tmp_path)
++    fallback_tool_payload = dict(payload.get(&quot;fallback_tool_payload&quot;) or {})
++    if not fallback_tool_payload:
++        receipt = dict((payload.get(&quot;receipts&quot;) or [{}])[0])
++        fallback_tool_payload = dict(receipt.get(&quot;fallback_tool_payload&quot;) or {})
++
++    assert fallback_tool_payload, payload.keys()
++    assert _FALLBACK_TOKEN in str(fallback_tool_payload.get(&quot;source&quot;) or &quot;&quot;), (
++        fallback_tool_payload.get(&quot;source&quot;)
++    )
+diff --git a/tests/test_rs_leafanswer.py b/tests/test_rs_leafanswer.py
+new file mode 100644
+index 000000000..ba4478a5a
+--- /dev/null
++++ b/tests/test_rs_leafanswer.py
+@@ -0,0 +1,718 @@
++&quot;&quot;&quot;RS-LEAFANSWER — the leaf&#x27;s own answer, and the produce it earned (RED, 2026-08-22).
++
++Evidence source: ``scratchpad/night_2026_08_22/ARCH4_FALLBACK_AUDIT.md`` (TICKET-028,
++Fable, repo tip ``b7937fc6``). Fix contract C1 / C2 / C6, §6. Every seam below was
++re-confirmed byte-for-byte on THIS tree before these pins were authored, and every
++fixture here reproduces a live trace shape rather than asserting on a hand-built record.
++
++THE DEFECT, in three linked parts.
++
++F1 / C1 — THE ROOT. ``iterative_model_tool_loop.py:795-830``: on the ``model declared
++  done`` branch, if any ``verified_values`` exist the loop throws the model&#x27;s text away
++  and returns ``final_answer=_grounded_answer(verified_values)`` (the substitution is at
++  ``:801``; ``_grounded_answer`` is ``&quot;; &quot;.join(values)`` at ``:3731``). The executor then
++  builds the leaf reviewer&#x27;s request from that substituted string
++  (``agentic_planner_executor.py:2513-2514``: ``proposed_answer = final_answer`` and
++  ``expected_answer = &quot;\\n&quot;.join(verified_values)``), so ``proposed_answer`` and
++  ``expected_answer`` are two renderings of ONE string while the reviewer&#x27;s own
++  instruction is *&quot;Reject concrete mismatches between the leaf answer and verified tool
++  results&quot;*. A mismatch is structurally impossible; the judge can only grade format,
++  against text that can never satisfy the node instruction.
++  Live witness: ``toolsgate/live_check/…202358Z_r9live_foundry`` — leaf said ``&quot;4127&quot;``
++  at inv 0006, reviewer was shown ``&quot;Foundry ledger.\\r\\nIn stock: 4127 ingots, 2896
++  billets.&quot;`` as BOTH proposal and expectation.
++
++F3 / C2 — the status-based quarantine. ``agentic_planner_executor.py:576-587`` binds the
++  produce into ``values`` and then, at ``:585``, quarantines it whenever the node status
++  is ``bounded_partial | refused | skipped``. ``bounded_partial`` is not ``refused``: a
++  leaf carrying ``notary_verified_substep_support_recorded`` has a KERNEL-VERIFIED value
++  in ``values``, and it is discarded over a composition-quality verdict. ARCH-5 invariant
++  3, violated verbatim; the ISSUES entry names ``r9 manifest_text`` as its witness.
++
++F-C6 — a malformed leaf turn deletes the leaf&#x27;s banked work.
++  ``agentic_planner_executor.py:2283-2298`` absorbs a ``TamagoTypedFault`` from the leaf
++  runner into ``{&quot;status&quot;:&quot;blocked&quot;, …, &quot;verified_answer_values&quot;:()}`` — turn 1&#x27;s
++  notarised read is gone, the node degrades, and C2&#x27;s quarantine finishes the job.
++  Live witness: ``live_check`` pkt 4 ``read_billet_count`` (216 bytes of unterminated
++  JSON on one turn deleted the remaining half of the run).
++
++RED-FIRST discipline (tests/red_support.py): every unbuilt-contract pin is ``red_target``
+++ ``xfail(strict=False)``. The plain (undecorated) tests in this file are FENCES — GREEN
++on current production, and they must STAY green through the fix. They are what catches a
++&quot;fix&quot; that trades this defect for a regression, and specifically what stops C2 from
++becoming a blanket &quot;never quarantine&quot;.
++
++Sentinels are fresh: 5183 / 7462 / 12645 and the ``smeltery_docket`` stem appear nowhere
++else in tamago/ or tests/ (checked before authoring). No burned numeral
++(508/2526/421/6/347/953/4228/8683/1431/638/945) and no numeral from the audit&#x27;s own
++traces (4127/2896/3907/1264/271/682) is used.
++&quot;&quot;&quot;
++from __future__ import annotations
++
++import json
++from hashlib import sha256
++from pathlib import Path
++
++import pytest
++
++from red_support import red_target
++
++# --- fresh sentinels -----------------------------------------------------------------
++_WORLD_FILE = &quot;smeltery_docket.txt&quot;
++# Deliberately ONE line: Path.write_text newline-translates on Windows, and these pins
++# compare exact bytes. A multi-line docket would make the fixture platform-dependent.
++_DOCKET_TEXT = &quot;Smeltery docket. On hand: 5183 ingots, 7462 billets.&quot;
++# The compliant answer the leaf actually produces — the numeric scalar it was asked for.
++_LEAF_SCALAR = &quot;5183&quot;
++_NODE_INSTRUCTION = (
++    &quot;Read smeltery_docket.txt and return only the ingot count as a numeric scalar.&quot;
++)
++_RUN_PROMPT = (
++    &quot;Read smeltery_docket.txt, total the ingots and billets, then report the total&quot;
++)
++
++# The kernel note the substitution branch stamps (iterative_model_tool_loop.py:802-804).
++# Quoted verbatim from live_check inv 0006&#x27;s review_request, so a fixture that stops
++# reproducing the defect stops matching this string too.
++_SUBSTITUTION_KERNEL_NOTE = (
++    &quot;model declared done; answer composed only from Notary-verified tool support&quot;
++)
++
++# The reason code that marks a node as carrying kernel-verified support
++# (agentic_planner_executor.py:2201). C2 keys off exactly this.
++_NOTARY_SUPPORT_REASON = &quot;notary_verified_substep_support_recorded&quot;
++_NO_NOTARY_SUPPORT_REASON = &quot;no_notary_verified_substep_support&quot;
++_SKIP_RECEIPT_TYPE = &quot;agentic_planner_dependency_skip&quot;
++_SKIP_REASON_PREFIX = &quot;dependent_skipped_upstream_produce_unavailable:&quot;
++_TYPED_LEAF_FAULT_REASON = &quot;typed_leaf_invocation_fault&quot;
++
++
++def _digest(text: str) -&gt; str:
++    return sha256(str(text).encode(&quot;utf-8&quot;)).hexdigest()
++
++
++# --- world + config ------------------------------------------------------------------
++def _leaf_world(tmp_path: Path):
++    &quot;&quot;&quot;Write the docket into a real file world and return the production config.
++
++    Read-enabled, write-disabled: these pins exercise the READ leg only, and a
++    write-enabled world would let a stray election change the outcome.
++    &quot;&quot;&quot;
++    from tamago.tamago_config import parse_tamago_config
++
++    world_root = tmp_path / &quot;world&quot;
++    world_root.mkdir(exist_ok=True)
++    (world_root / _WORLD_FILE).write_text(_DOCKET_TEXT, encoding=&quot;utf-8&quot;)
++    return parse_tamago_config(
++        {
++            &quot;capabilities&quot;: {
++                &quot;context_compression&quot;: &quot;enabled&quot;,
++                &quot;noop_context_optimizer&quot;: &quot;enabled&quot;,
++                &quot;model_calls_enabled&quot;: &quot;enabled&quot;,
++                &quot;tool_resource_runtime&quot;: &quot;enabled&quot;,
++                &quot;file_world_enabled&quot;: &quot;enabled&quot;,
++            },
++            &quot;model_calls&quot;: {
++                &quot;model_calls_enabled&quot;: True,
++                &quot;model_profile&quot;: &quot;model_call_profile:rs_leafanswer&quot;,
++                &quot;fake_model_adapter_allowed_for_tests&quot;: True,
++            },
++            &quot;file_world&quot;: {
++                &quot;file_world_enabled&quot;: True,
++                &quot;world_root&quot;: str(world_root),
++                &quot;reads_enabled&quot;: True,
++                &quot;writes_enabled&quot;: False,
++            },
++            &quot;tool_wiring&quot;: {&quot;model_tool_call_requests_enabled&quot;: False},
++        }
++    )
++
++
++def _file_read_plan(path: str) -&gt; dict:
++    from tamago.tamago_tool_stage import TAMAGO_MODEL_TOOL_PLAN_CONTRACT_VERSION
++
++    return {
++        &quot;status&quot;: &quot;recorded&quot;,
++        &quot;text&quot;: &quot;requesting file read&quot;,
++        &quot;contract_version&quot;: TAMAGO_MODEL_TOOL_PLAN_CONTRACT_VERSION,
++        &quot;tool_action_plans&quot;: [
++            {
++                &quot;requested_action&quot;: &quot;read&quot;,
++                &quot;resource_kind&quot;: &quot;file_world&quot;,
++                &quot;resource_ref&quot;: &quot;file_world&quot;,
++                &quot;action_input_payload&quot;: {&quot;path&quot;: path},
++                &quot;source_refs&quot;: [&quot;model-output:rs-leafanswer-read&quot;],
++            }
++        ],
++    }
++
++
++def _read_node(instruction: str = _NODE_INSTRUCTION):
++    from tamago.agentic_planner import AgenticPlanNode
++
++    return AgenticPlanNode(
++        &quot;read_smeltery_docket&quot;,
++        &quot;model_run&quot;,
++        (&quot;prompt&quot;,),
++        &quot;docket_text&quot;,
++        {&quot;instruction&quot;: instruction, &quot;file_path&quot;: _WORLD_FILE},
++    )
++
++
++def _reduce_node():
++    from tamago.agentic_planner import AgenticPlanNode
++
++    return AgenticPlanNode(
++        &quot;sum_smeltery_counts&quot;,
++        &quot;reduce&quot;,
++        (&quot;docket_text&quot;,),
++        &quot;smeltery_total&quot;,
++        {&quot;operation&quot;: &quot;sum&quot;},
++    )
++
++
++def _compose_node():
++    from tamago.agentic_planner import AgenticPlanNode
++
++    return AgenticPlanNode(
++        &quot;compose_smeltery_answer&quot;,
++        &quot;model_run&quot;,
++        (&quot;smeltery_total&quot;,),
++        &quot;smeltery_answer&quot;,
++        {&quot;instruction&quot;: &quot;Report the smeltery total.&quot;},
++    )
++
++
++def _node_result(result, node_id: str):
++    return next(node for node in result.node_results if node.node_id == node_id)
++
++
++# =====================================================================================
++# (a) C1 — the leaf&#x27;s own answer must survive to its reviewer
++#
++# These pins drive the REAL production chain, top to bottom, with no model:
++#   real run_iterative_model_tool_loop  -&gt;  real _leaf_loop_runner.run_leaf
++#   -&gt;  real execute_agentic_plan_kernel  -&gt;  real _review_leaf_loop_output
++# The only doubles are the model adapter (a fake adapter, the sanctioned test seam) and
++# the reviewer adapter (a capture closure). Nothing about the substitution is simulated.
++# =====================================================================================
++
++
++def _dag_leaf_review_capture(tmp_path: Path, *, verdict: str = &quot;fail&quot;):
++    &quot;&quot;&quot;Run a single-leaf DAG for real; return (execution result, review requests).
++
++    Turn 1 elects the file_world read (dispatched, notarised). Turn 2 declares done with
++    the compliant numeric scalar the node instruction asked for. This is live_check inv
++    0006&#x27;s shape exactly: a leaf that got it RIGHT.
++    &quot;&quot;&quot;
++    from tamago.agentic_planner import AgenticActionDagPlan
++    from tamago.agentic_planner_executor import (
++        AgenticPlannerExecutionBounds,
++        execute_agentic_plan_kernel,
++    )
++    from tamago.tamago_agentic_planner_execution_stage import (
++        _authority_from_config,
++        _leaf_loop_runner,
++    )
++    from tamago.tamago_prompt_compile import compile_lens_prompt_to_run_result
++
++    config = _leaf_world(tmp_path)
++    run_result = compile_lens_prompt_to_run_result(_RUN_PROMPT, config=config)
++    authority = _authority_from_config(config)
++
++    turns: list[dict] = []
++
++    def fake_model_adapter(request):
++        turns.append(dict(request))
++        if len(turns) == 1:
++            return _file_read_plan(_WORLD_FILE)
++        return {&quot;final_answer&quot;: _LEAF_SCALAR}
++
++    reviews: list[dict] = []
++
++    def reviewer_adapter(request):
++        reviews.append(dict(request))
++        return {
++            &quot;verdict&quot;: verdict,
++            &quot;confidence&quot;: 93,
++            &quot;reason_codes&quot;: (
++                [&quot;non_scalar_response&quot;, &quot;extra_text_included&quot;]
++                if verdict == &quot;fail&quot;
++                else [&quot;ok&quot;]
++            ),
++        }
++
++    result = execute_agentic_plan_kernel(
++        AgenticActionDagPlan(nodes=(_read_node(),)),
++        prompt=_RUN_PROMPT,
++        authority=authority,
++        bounds=AgenticPlannerExecutionBounds(max_self_prompt_cycles=1),
++        leaf_loop_runner=_leaf_loop_runner(
++            run_result=run_result,
++            config=config,
++            execution_authority=authority,
++            fake_model_adapter=fake_model_adapter,
++            real_model_adapter=None,
++            web_fetch_opener=None,
++            coding_reviewer_adapter=None,
++            project_root=tmp_path,
++        ),
++        leaf_reviewer_adapter=reviewer_adapter,
++    )
++    assert reviews, &quot;the executor must invoke the leaf reviewer for a completed leaf&quot;
++    return result, reviews
++
++
++def test_the_leaf_really_did_answer_the_node_instruction(tmp_path: Path) -&gt; None:
++    &quot;&quot;&quot;FENCE / instrument control — GREEN today, must stay green.
++
++    ARCH-5 invariant 6: pin the instrument before citing a number from it. Every C1 pin
++    below is worthless if the leaf never produced its own text, so prove first that the
++    model DID emit the compliant scalar and that the kernel captured it. This is also
++    what makes each C1 failure attributable: the leaf&#x27;s answer exists, and something
++    downstream chose not to use it.
++    &quot;&quot;&quot;
++    result, _reviews = _dag_leaf_review_capture(tmp_path)
++    receipt = dict(_node_result(result, &quot;read_smeltery_docket&quot;).receipt or {})
++
++    assert receipt[&quot;leaf_model_output_text&quot;] == _LEAF_SCALAR, receipt.get(
++        &quot;leaf_model_output_text&quot;
++    )
++    # And the read really was dispatched and notarised — so verified_values is non-empty
++    # and the substitution branch at :799 is the branch under test.
++    assert receipt[&quot;verified_answer_values&quot;] == [_DOCKET_TEXT], receipt.get(
++        &quot;verified_answer_values&quot;
++    )
++    assert receipt[&quot;dispatcher_packet_refs&quot;], receipt
++
++
++@red_target(
++    &quot;RS-LEAFANSWER&quot;,
++    &quot;the leaf reviewer&#x27;s proposed_answer is the text the leaf model produced&quot;,
++)
+[REDACTED_EMAIL_5f5415b7e419](
++    strict=False,
++    reason=(
++        &quot;the loop replaces final_answer with _grounded_answer(verified_values) &quot;
++        &quot;(iterative_model_tool_loop.py:801) before the executor builds the review &quot;
++        &quot;request (agentic_planner_executor.py:2513)&quot;
++    ),
++)
++def test_leaf_review_proposes_the_leaf_models_own_answer(tmp_path: Path) -&gt; None:
++    # Audit §7 pin 1, verbatim: leaf returns &quot;5183&quot; with the raw docket as its verified
++    # support; the reviewer must be shown &quot;5183&quot;.
++    _result, reviews = _dag_leaf_review_capture(tmp_path)
++    assert reviews[0][&quot;proposed_answer&quot;] == _LEAF_SCALAR, reviews[0][&quot;proposed_answer&quot;]
++
++
++@red_target(
++    &quot;RS-LEAFANSWER&quot;,
++    &quot;a leaf that produced text makes the reviewer&#x27;s mismatch question answerable&quot;,
++)
+[REDACTED_EMAIL_5f5415b7e419](
++    strict=False,
++    reason=(
++        &quot;proposed_answer and expected_answer are two renderings of the same substituted &quot;
++        &quot;string (agentic_planner_executor.py:2513-2514)&quot;
++    ),
++)
++def test_leaf_review_proposal_and_expectation_are_not_the_same_string(
++    tmp_path: Path,
++) -&gt; None:
++    &quot;&quot;&quot;Audit §7 pin 2 — the self-defeat, stated as a contract.
++
++    The reviewer&#x27;s own instruction is &quot;Reject concrete mismatches between the leaf answer
++    and verified tool results&quot; (executor :2540). If the two fields are built from one
++    string a mismatch cannot exist, so the reviewer has nothing to adjudicate and can
++    only grade format. C1&#x27;s post-condition is exactly this inequality.
++    &quot;&quot;&quot;
++    _result, reviews = _dag_leaf_review_capture(tmp_path)
++    request = reviews[0]
++    assert request[&quot;proposed_answer&quot;] != request[&quot;expected_answer&quot;], request[
++        &quot;proposed_answer&quot;
++    ]
++    # Anti-vacuity: the inequality must not be won by emptying the expectation. The
++    # verified support still has to be in front of the judge.
++    assert request[&quot;expected_answer&quot;].strip(), request
++    assert request[&quot;verified_answer_values&quot;] == [_DOCKET_TEXT], request
++
++
++@red_target(
++    &quot;RS-LEAFANSWER&quot;,
++    &quot;no content drift between the leaf&#x27;s model turn and the reviewer&#x27;s proposal&quot;,
++)
+[REDACTED_EMAIL_5f5415b7e419](
++    strict=False,
++    reason=(
++        &quot;the answer&#x27;s content digest changes between the model turn and the review &quot;
++        &quot;request with no rewrite event — the F1 drift (iterative_model_tool_loop.py:801)&quot;
++    ),
++)
++def test_leaf_answer_digest_survives_into_the_review_request(tmp_path: Path) -&gt; None:
++    &quot;&quot;&quot;Audit §7 pin 3 — the drift assertion, and the mutation arm&#x27;s kill switch.
++
++    F1&#x27;s seam address calls this DRIFT by the doctrine&#x27;s predicate: the content digest of
++    the answer changes between the model turn and the reviewer request with no rewrite or
++    control event. A digest comparison is the narrowest statement of that, and it is what
++    a mutation arm re-introducing ``:801`` must fail. Deliberately digest-based rather
++    than string-based so the pin survives any legal re-wording of the surface answer.
++    &quot;&quot;&quot;
++    result, reviews = _dag_leaf_review_capture(tmp_path)
++    receipt = dict(_node_result(result, &quot;read_smeltery_docket&quot;).receipt or {})
++    model_text = str(receipt[&quot;leaf_model_output_text&quot;])
++
++    assert _digest(model_text) == _digest(str(reviews[0][&quot;proposed_answer&quot;])), {
++        &quot;model_turn&quot;: model_text,
++        &quot;review_request&quot;: reviews[0][&quot;proposed_answer&quot;],
++        &quot;kernel_note&quot;: reviews[0].get(&quot;kernel_note&quot;),
++    }
++
++
++def test_the_substituted_answer_is_the_notary_quote_not_a_third_string(
++    tmp_path: Path,
++) -&gt; None:
++    &quot;&quot;&quot;FENCE / attribution control — GREEN today; it goes RED when C1 lands, by design.
++
++    This is NOT a contract the fix must preserve. It records TODAY&#x27;s mechanism so the C1
++    pins above are attributable: they fail because the reviewer was handed the notary
++    quote under the substitution branch&#x27;s own kernel note — not because the fixture
++    produced junk, and not because the reviewer adapter misfired. The keeper deletes this
++    control at stamp, when the three pins above flip.
++    &quot;&quot;&quot;
++    _result, reviews = _dag_leaf_review_capture(tmp_path)
++    request = reviews[0]
++
++    assert request[&quot;proposed_answer&quot;] == _DOCKET_TEXT
++    assert request[&quot;expected_answer&quot;] == _DOCKET_TEXT
++    assert request[&quot;kernel_note&quot;] == _SUBSTITUTION_KERNEL_NOTE
++    assert request[&quot;node_instruction&quot;] == _NODE_INSTRUCTION
++
++
++# =====================================================================================
++# (b) C2 — a notarised produce is never quarantined by a composition verdict
++#
++# These pins use a synthetic leaf loop payload at the executor&#x27;s own leaf_loop_runner
++# boundary — the same surface tests/test_rs_leafscope.py pins. That is deliberate and it
++# is the narrowest honest surface: F3 lives at executor :585 and keys off the node&#x27;s
++# STATUS and reason codes, so the loop&#x27;s internals are not part of the contract. Driving
++# the real loop here would also entangle these pins with F1 — on master the 4f4530bb
++# rescue (executor :2070-2078) tests the SUBSTITUTED answer against itself and always
++# fires, hiding F3 behind F1 exactly as audit §2 step 3a describes.
++#
++# The payload below is therefore the POST-C1 leaf: a leaf that answered the scalar it was
++# asked for, carrying the raw docket as its notarised support. That is r9_multistep&#x27;s
++# shape on the pinned tree, and it is the shape master lands in the moment C1 ships.
++# =====================================================================================
++
++
++def _post_c1_leaf_payload(**overrides) -&gt; dict:
++    payload = {
++        &quot;status&quot;: &quot;completed&quot;,
++        &quot;entrypoint&quot;: &quot;tamago.iterative_model_tool_loop.run_iterative_model_tool_loop&quot;,
++        &quot;final_answer&quot;: _LEAF_SCALAR,
++        &quot;leaf_model_output_text&quot;: _LEAF_SCALAR,
++        &quot;verified_answer_values&quot;: [_DOCKET_TEXT],
++        &quot;dispatcher_packet_refs&quot;: [&quot;packet:tool-dispatch:file-world-read&quot;],
++        &quot;notary_authoritative&quot;: True,
++        &quot;turns&quot;: [{&quot;iteration&quot;: 1}, {&quot;iteration&quot;: 2}],
++    }
++    payload.update(overrides)
++    return payload
++
++
++def _run_chain_with_leaf_payload(loop_payload: dict, *, verdict: str = &quot;fail&quot;):
++    &quot;&quot;&quot;read -&gt; reduce -&gt; compose, with the head leaf&#x27;s loop payload supplied.&quot;&quot;&quot;
++    from tamago.agentic_planner import AgenticActionDagPlan
++    from tamago.agentic_planner_executor import (
++        AgenticPlannerExecutionBounds,
++        execute_agentic_plan_kernel,
++    )
++
++    return execute_agentic_plan_kernel(
++        AgenticActionDagPlan(nodes=(_read_node(), _reduce_node(), _compose_node())),
++        prompt=_RUN_PROMPT,
++        bounds=AgenticPlannerExecutionBounds(max_self_prompt_cycles=1),
++        leaf_loop_runner=lambda _request: dict(loop_payload),
++        leaf_reviewer_adapter=lambda _request: {
++            &quot;verdict&quot;: verdict,
++            &quot;confidence&quot;: 93,
++            &quot;reason_codes&quot;: (
++                [&quot;non_scalar_response&quot;] if verdict == &quot;fail&quot; else [&quot;ok&quot;]
++            ),
++        },
++    )
++
++
++def test_the_c2_fixture_really_produces_a_notarised_bounded_partial(
++    tmp_path: Path,
++) -&gt; None:
++    &quot;&quot;&quot;FENCE / instrument control — GREEN today, must stay green.
++
++    C2&#x27;s precondition is a THREE-part conjunction, and a pin that quietly loses one of
++    them would pass for the wrong reason after the fix. Prove the conjunction holds:
++    status ``bounded_partial``, reason code ``notary_verified_substep_support_recorded``,
++    and a non-empty ``values[produces]``.
++    &quot;&quot;&quot;
++    result = _run_chain_with_leaf_payload(_post_c1_leaf_payload())
++    head = _node_result(result, &quot;read_smeltery_docket&quot;)
++
++    assert head.status == &quot;bounded_partial&quot;, head.status
++    assert _NOTARY_SUPPORT_REASON in head.reason_codes, head.reason_codes
++    assert str(result.values.get(&quot;docket_text&quot;) or &quot;&quot;).strip(), result.values
++
++
++@red_target(
++    &quot;RS-LEAFANSWER&quot;,
++    &quot;a notarised produce stays available to dependents when the leaf is demoted&quot;,
++)
+[REDACTED_EMAIL_5f5415b7e419](
++    strict=False,
++    reason=(
++        &quot;quarantine is driven by the node&#x27;s status label, not by whether the produce is &quot;
++        &quot;usable (agentic_planner_executor.py:576-587, quarantine at :585)&quot;
++    ),
++)
++def test_notarised_produce_is_not_quarantined_by_a_composition_verdict(
++    tmp_path: Path,
++) -&gt; None:
++    &quot;&quot;&quot;Audit §7 pin 4 — ARCH-5 invariant 3, at its file:line.
++
++    ``quarantined_refs`` is executor-local and deliberately not on the result, so the
++    contract is asserted where a caller can see it: the dependent must not be told its
++    input was unavailable. That is also the durable statement — it survives any
++    reimplementation of the quarantine set.
++    &quot;&quot;&quot;
++    result = _run_chain_with_leaf_payload(_post_c1_leaf_payload())
++    dependent = _node_result(result, &quot;sum_smeltery_counts&quot;)
++    receipt = dict(dependent.receipt or {})
++
++    assert &quot;docket_text&quot; not in list(receipt.get(&quot;unavailable_refs&quot;) or ()), receipt
++    assert f&quot;{_SKIP_REASON_PREFIX}docket_text&quot; not in dependent.reason_codes, (
++        dependent.reason_codes
++    )
++
++
++@red_target(
++    &quot;RS-LEAFANSWER&quot;,
++    &quot;a dependent of a notarised demoted leaf executes instead of being skipped&quot;,
++)
+[REDACTED_EMAIL_5f5415b7e419](
++    strict=False,
++    reason=(
++        &quot;the ready-set predicate excludes quarantined refs (executor :348-354) so the &quot;
++        &quot;reduce is dependency-skipped at :361-441&quot;
++    ),
++)
++def test_dependent_of_a_notarised_demoted_leaf_still_executes(tmp_path: Path) -&gt; None:
++    &quot;&quot;&quot;Audit §7 pin 5 — the r4_read_combined failure, in one assertion.
++
++    r4&#x27;s whole failure is a dropped ``reduce``: the arithmetic the user asked for never
++    ran because its input was quarantined over a composition verdict. Whether the reduce
++    then succeeds is its own question; being SKIPPED is the defect.
++    &quot;&quot;&quot;
++    result = _run_chain_with_leaf_payload(_post_c1_leaf_payload())
++    dependent = _node_result(result, &quot;sum_smeltery_counts&quot;)
++
++    assert dependent.status != &quot;skipped&quot;, dependent.status
++    assert dict(dependent.receipt or {}).get(&quot;receipt_type&quot;) != _SKIP_RECEIPT_TYPE, dict(
++        dependent.receipt or {}
++    )
++
++
++def test_a_skipped_produce_stays_quarantined_and_propagates(tmp_path: Path) -&gt; None:
++    &quot;&quot;&quot;FENCE (audit §7 pin 6, substituted arm) — GREEN today, must stay green.
++
++    C2 keeps today&#x27;s behaviour for ``refused`` and ``skipped``. The literal ``refused``
++    arm of the draft pin is not reachable through ``execute_agentic_plan_kernel`` on this
++    tree — the only node-level ``refused`` is ``unknown_action_type_at_execution``
++    (executor :1953-1958), and ``validate_agentic_plan`` rejects an unknown action type
++    first (agentic_planner.py:686-687), so the plan never reaches execution. The
++    ``skipped`` arm is reachable and carries the same anti-blanket-pass duty: a genuinely
++    unavailable produce must STILL propagate its quarantine down the chain. A C2 that
++    turned quarantine off wholesale would break this.
++    &quot;&quot;&quot;
++    result = _run_chain_with_leaf_payload(
++        _post_c1_leaf_payload(verified_answer_values=[], dispatcher_packet_refs=[])
++    )
++    tail = _node_result(result, &quot;compose_smeltery_answer&quot;)
++    receipt = dict(tail.receipt or {})
++
++    # sum_smeltery_counts was skipped; its OWN produce must be quarantined in turn, or
++    # compose_smeltery_answer would run on a value that was never computed.
++    assert tail.status == &quot;skipped&quot;, tail.status
++    assert receipt[&quot;receipt_type&quot;] == _SKIP_RECEIPT_TYPE
++    assert receipt[&quot;unavailable_refs&quot;] == [&quot;smeltery_total&quot;]
++    assert tail.reason_codes == (f&quot;{_SKIP_REASON_PREFIX}smeltery_total&quot;,)
++
++
++def test_bounded_partial_without_notarised_support_stays_quarantined(
++    tmp_path: Path,
++) -&gt; None:
++    &quot;&quot;&quot;FENCE (audit §7 pin 7) — GREEN today, must stay green.
++
++    The other half of the anti-blanket-pass duty. A leaf that dispatched nothing and had
++    nothing notarised has no verified value to protect; its produce carries only the
++    reviewer-exhaustion note. C2 keys off ``notary_verified_substep_support_recorded``,
++    NOT off ``bounded_partial``, and this fence is what proves the distinction is real
++    rather than a relabelling.
++    &quot;&quot;&quot;
++    result = _run_chain_with_leaf_payload(
++        _post_c1_leaf_payload(verified_answer_values=[], dispatcher_packet_refs=[])
++    )
++    head = _node_result(result, &quot;read_smeltery_docket&quot;)
++    dependent = _node_result(result, &quot;sum_smeltery_counts&quot;)
++
++    assert head.status == &quot;bounded_partial&quot;, head.status
++    assert _NO_NOTARY_SUPPORT_REASON in head.reason_codes, head.reason_codes
++    # The produce IS bound in values — non-emptiness is not the discriminator, notarised
++    # support is — and it is still, correctly, unusable.
++    assert str(result.values.get(&quot;docket_text&quot;) or &quot;&quot;).strip(), result.values
++    assert dependent.status == &quot;skipped&quot;, dependent.status
++    assert dict(dependent.receipt or {})[&quot;unavailable_refs&quot;] == [&quot;docket_text&quot;]
++
++
++def test_an_unverifiable_leaf_still_degrades_and_never_reads_verified(
++    tmp_path: Path,
++) -&gt; None:
++    &quot;&quot;&quot;FENCE (audit §7 pin 19) — GREEN today, must stay green.
++
++    C2 must not manufacture a ``Verified``. A leaf with no notarised support degrades the
++    whole execution and the tier stays ``BoundedPartial``; a fix that rescued produces by
++    relaxing the tier test instead of the quarantine test would show up right here.
++    &quot;&quot;&quot;
++    result = _run_chain_with_leaf_payload(
++        _post_c1_leaf_payload(verified_answer_values=[], dispatcher_packet_refs=[])
++    )
++
++    assert result.status == &quot;bounded_partial&quot;, result.status
++    assert result.tier == &quot;BoundedPartial&quot;, result.tier
++    assert result.tier != &quot;Verified&quot;
++
++
++# =====================================================================================
++# (c) C6 — a malformed leaf turn does not delete the leaf&#x27;s prior verified work
++# =====================================================================================
++
++
++def _leaf_faults_on_second_turn(tmp_path: Path):
++    &quot;&quot;&quot;Turn 1 reads and banks a notarised value; turn 2 raises a typed fault.
++
++    live_check ``read_billet_count``, reproduced without a model: inv 0014 returned 216
++    bytes of unterminated JSON, the kernel absorbed the parse failure and synthesised a
++    ``blocked`` payload with EMPTY verified values, and half the run vanished.
++    &quot;&quot;&quot;
++    from tamago.agentic_planner import AgenticActionDagPlan
++    from tamago.agentic_planner_executor import (
++        AgenticPlannerExecutionBounds,
++        execute_agentic_plan_kernel,
++    )
++    from tamago.fault_rails import TamagoTypedFault
++    from tamago.tamago_agentic_planner_execution_stage import (
++        _authority_from_config,
++        _leaf_loop_runner,
++    )
++    from tamago.tamago_prompt_compile import compile_lens_prompt_to_run_result
++
++    config = _leaf_world(tmp_path)
++    run_result = compile_lens_prompt_to_run_result(_RUN_PROMPT, config=config)
++    authority = _authority_from_config(config)
++
++    turns: list[dict] = []
++
++    def fake_model_adapter(request):
++        turns.append(dict(request))
++        if len(turns) % 2 == 1:
++            return _file_read_plan(_WORLD_FILE)
++        raise TamagoTypedFault(
++            component=&quot;rs_leafanswer_probe&quot;,
++            stage=&quot;leaf_turn_2&quot;,
++            fault_type=&quot;leaf_turn_malformed_model_output&quot;,
++            severity=&quot;error&quot;,
++            audit_fields={&quot;turn&quot;: len(turns)},
++            display_message=&quot;malformed leaf turn (unterminated JSON), by construction&quot;,
++        )
++
++    result = execute_agentic_plan_kernel(
++        AgenticActionDagPlan(nodes=(_read_node(), _reduce_node())),
++        prompt=_RUN_PROMPT,
++        authority=authority,
++        bounds=AgenticPlannerExecutionBounds(max_self_prompt_cycles=1),
++        leaf_loop_runner=_leaf_loop_runner(
++            run_result=run_result,
++            config=config,
++            execution_authority=authority,
++            fake_model_adapter=fake_model_adapter,
++            real_model_adapter=None,
++            web_fetch_opener=None,
++            coding_reviewer_adapter=None,
++            project_root=tmp_path,
++        ),
++        leaf_reviewer_adapter=lambda _request: {
++            &quot;verdict&quot;: &quot;pass&quot;,
++            &quot;confidence&quot;: 90,
++            &quot;reason_codes&quot;: [&quot;ok&quot;],
++        },
++    )
++    return result, turns
++
++
++def test_the_c6_fixture_really_banked_a_value_before_the_fault(tmp_path: Path) -&gt; None:
++    &quot;&quot;&quot;FENCE / instrument control — GREEN today, must stay green.
++
++    The C6 pin only means something if turn 1&#x27;s read genuinely happened. Prove the leaf
++    took two turns and that the node recorded the typed fault, so the pin below fails on
++    the DISCARD and not on a fixture that never banked anything.
++    &quot;&quot;&quot;
++    result, turns = _leaf_faults_on_second_turn(tmp_path)
++    head = _node_result(result, &quot;read_smeltery_docket&quot;)
++
++    assert len(turns) == 2, len(turns)
++    assert _TYPED_LEAF_FAULT_REASON in head.reason_codes, head.reason_codes
++
++
++@red_target(
++    &quot;RS-LEAFANSWER&quot;,
++    &quot;a typed fault on turn N keeps the values banked on turns 1..N-1&quot;,
++)
+[REDACTED_EMAIL_5f5415b7e419](
++    strict=False,
++    reason=(
++        &quot;the typed-fault absorber replaces the whole payload with &quot;
++        &quot;verified_answer_values=() (agentic_planner_executor.py:2283-2298), so turn 1&#x27;s &quot;
++        &quot;notarised read is discarded and the produce is quarantined at :585&quot;
++    ),
++)
++def test_typed_leaf_fault_keeps_the_value_banked_before_it(tmp_path: Path) -&gt; None:
++    &quot;&quot;&quot;Audit §7 pin 17 — the route 4f4530bb left open.
++
++    The node may degrade; that is not in dispute. What must not happen is that one
++    malformed turn deletes a value the kernel already notarised on an earlier turn and,
++    through C2&#x27;s quarantine, deletes every downstream node with it.
++    &quot;&quot;&quot;
++    result, _turns = _leaf_faults_on_second_turn(tmp_path)
++    head = _node_result(result, &quot;read_smeltery_docket&quot;)
++    dependent = _node_result(result, &quot;sum_smeltery_counts&quot;)
++    receipt = dict(head.receipt or {})
++
++    assert receipt.get(&quot;verified_answer_values&quot;) == [_DOCKET_TEXT], receipt.get(
++        &quot;verified_answer_values&quot;
++    )
++    assert dependent.status != &quot;skipped&quot;, dependent.status
++    assert f&quot;{_SKIP_REASON_PREFIX}docket_text&quot; not in dependent.reason_codes, (
++        dependent.reason_codes
++    )
++
++
++def test_a_typed_leaf_fault_is_never_silently_swallowed(tmp_path: Path) -&gt; None:
++    &quot;&quot;&quot;FENCE — GREEN today, must stay green.
++
++    C6 preserves the leaf&#x27;s banked work; it does not make the malformed turn disappear.
++    The typed reason code must survive the fix, or a caller loses the only signal that a
++    leaf turn was malformed at all.
++    &quot;&quot;&quot;
++    result, _turns = _leaf_faults_on_second_turn(tmp_path)
++    head = _node_result(result, &quot;read_smeltery_docket&quot;)
++
++    assert _TYPED_LEAF_FAULT_REASON in head.reason_codes, head.reason_codes
++    assert _TYPED_LEAF_FAULT_REASON in result.reason_codes, result.reason_codes
++    assert json.dumps(dict(head.receipt or {}), default=str)
+</pre></body></html>

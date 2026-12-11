@@ -1,0 +1,915 @@
+diff --git a/scratchpad/night_2026_08_22/PIN_REPORT_d066.md b/scratchpad/night_2026_08_22/PIN_REPORT_d066.md
+index 1e02b646a..39a1665dd 100644
+--- a/scratchpad/night_2026_08_22/PIN_REPORT_d066.md
++++ b/scratchpad/night_2026_08_22/PIN_REPORT_d066.md
+@@ -2,8 +2,10 @@
+ 
+ Branch `d066`, worktree `[PROJECT_PARENT]/wt/d066`, base `852a0d95`.
+ Input: `scratchpad/night_2026_08_22/ARCH4_FALLBACK_AUDIT.md` §6 (contract C1–C6) and §7
+-(draft pins 1–20). Tests only — **zero production-code changes**; `git status` shows the
+-three new files under `tests/` and nothing else authored by this lane.
++(draft pins 1–20), plus the keeper's late scope addition **C7 / C8** (TICKET-027's
++mechanism, keeper-verified — §6 of this report). Tests only — **zero production-code
++changes**; `git status` shows the four new files under `tests/` and nothing else authored
++by this lane.
+ 
+ Convention followed: `tests/test_rs_leafscope.py` (the most recent RED suite) — one
+ `red_target(item, clause)` per pin, `xfail(strict=False)` via `tests/red_support.py`,
+@@ -16,8 +18,8 @@ module docstring that carries the defect at file:line with its live witness.
+ 
+ | | |
+ |---|---|
+-| RED pins authored (all fail NOW, each at its own assertion) | **15** |
+-| Fences / instrument controls authored (all GREEN now) | **13** |
++| RED pins authored (all fail NOW, each at its own assertion) | **19** |
++| Fences / instrument controls authored (all GREEN now) | **19** |
+ | Pins broken (setup error, collection error, wrong-reason failure) | **0** |
+ | Draft pins deliberately not authored | **5** (13, 21, 22, 23, and pin 11 arms 3–4) |
+ 
+@@ -25,28 +27,29 @@ Command and exact result:
+ 
+ ```
+ python -m pytest tests/test_rs_leafanswer.py tests/test_rs_effectguard.py \
+-    tests/test_rs_lanelabel.py tests/test_rs_leafscope.py \
+-    tests/test_seam_taxonomy.py -p no:randomly -q
++    tests/test_rs_lanelabel.py tests/test_rs_arbitrationnames.py \
++    tests/test_rs_leafscope.py tests/test_seam_taxonomy.py -p no:randomly -q
+ 
+-39 passed, 15 xfailed, 8 xpassed in 1.15s
++45 passed, 19 xfailed, 8 xpassed in 1.20s
+ ```
+ 
+-- **15 xfailed** = the 15 new RED pins.
++- **19 xfailed** = the 19 new RED pins (15 for C1–C6, 4 for C7/C8).
+ - **8 xpassed** = `tests/test_rs_leafscope.py`'s already-flipped pins (pre-existing state,
+   untouched by this lane; the keeper removes those decorators at stamp).
+-- **39 passed** = 13 new fences + `test_rs_leafscope.py`'s 3 fences + `test_seam_taxonomy.py`.
++- **45 passed** = 19 new fences + `test_rs_leafscope.py`'s 3 fences + `test_seam_taxonomy.py`.
+ 
+-Burn-down (`python tools/red_burndown.py` over the three new files) reports
+-`0/15 flipped`, `0 broken` — RS-LEAFANSWER 0/6, RS-EFFECTGUARD 0/6, RS-LANELABEL 0/2,
+-RS-DEGRADEEXIT 0/1.
++Burn-down (`python tools/red_burndown.py` over the four new files) reports
++`0/19 flipped`, `0 broken` — RS-LEAFANSWER 0/6, RS-EFFECTGUARD 0/8, RS-LANELABEL 0/2,
++RS-ARBITRATIONNAMES 0/2, RS-DEGRADEEXIT 0/1.
+ 
+-**No regressions.** Full suite on this branch: `11 failed, 3298 passed, 4 skipped,
+-90 xfailed, 314 xpassed`, plus one collection error in `tests/test_rs_memoryfeed.py`
++**No regressions.** Full suite on this branch: `11 failed, 3304 passed, 4 skipped,
++94 xfailed, 314 xpassed`, plus one collection error in `tests/test_rs_memoryfeed.py`
+ (`no checkout root with .tamago/results above this file` — the worktree has no
+ `.tamago/results`). All 11 failures and that collection error reproduce **identically
+-with the three new files removed**, so they are pre-existing on `d066` and none are
+-attributable to this lane. Verified by moving the files aside and re-running the six
+-affected modules: same 11 failures.
++with the new files removed**, so they are pre-existing on `d066` and none are attributable
++to this lane. Verified by moving the files aside and re-running the six affected modules:
++same 11 failures. (Pre-C7/C8 baseline was `3298 passed / 90 xfailed`; the deltas are
++exactly the 6 new fences and 4 new RED pins.)
+ 
+ ---
+ 
+@@ -74,7 +77,7 @@ affected modules: same 11 failures.
+ | 17 | pin 17 | `test_typed_leaf_fault_keeps_the_value_banked_before_it` | **RED** | `assert [] == ['Smeltery docket. …']` — turn 1's notarised read is gone after turn 2 faults |
+ | — | — | `test_a_typed_leaf_fault_is_never_silently_swallowed` | FENCE | C6 must not make the malformed turn disappear from the record |
+ 
+-### `tests/test_rs_effectguard.py` — C3 / C4 (map items `RS-EFFECTGUARD`, `RS-DEGRADEEXIT`)
++### `tests/test_rs_effectguard.py` — C3 / C4 / C7 (map items `RS-EFFECTGUARD`, `RS-DEGRADEEXIT`)
+ 
+ | # | §7 ref | test id | state | right-reason evidence |
+ |---|---|---|---|---|
+@@ -89,6 +92,10 @@ affected modules: same 11 failures.
+ | — | — | `test_the_first_degradation_exit_really_fires_here` | CTRL | proves the fixture takes `:623-658` and not a bounds exit; also records (without pinning) `self_prompt_cycles == 0` |
+ | 14 | pin 14 | `test_the_degraded_exit_names_itself` | **RED** | `assert set()` — every result reason code is an echo of some node's own codes; the exit contributes nothing |
+ | — | — | `test_the_bounds_exits_already_name_themselves` | FENCE | anti-vacuity for pin 14: the same structural assertion passes at exits that DO name themselves |
++| — | C7 | `test_the_supersession_exit_really_discards_the_write` | CTRL | proves `node_results == []` and `superseded_node_ids == ['write_smeltery_total']` on a receipt no code reads |
++| C7a | C7 (a) | `test_supersession_mints_a_fault_for_the_discarded_write` | **RED** | `assert []` — the discarded `file_write` mints nothing |
++| C7b | C7 (b) | `test_supersession_with_unexecuted_required_nodes_cannot_close_succeeded` | **RED** | `assert <SUCCEEDED> is not <SUCCEEDED>` — the run closes SUCCEEDED over a write that vanished |
++| — | C7 | `test_a_supersession_that_discards_nothing_stays_lawful` | FENCE | `superseded_node_ids == []` with the head leaf `completed` and zero faults — route commit stays usable |
+ | 18 | pin 18 | `test_a_healthy_write_chain_still_dispatches_and_lands_on_disk` | FENCE | see deviation D4 for coverage limits |
+ 
+ ### `tests/test_rs_lanelabel.py` — C5 / F7 (map item `RS-LANELABEL`)
+@@ -102,6 +109,17 @@ affected modules: same 11 failures.
+ | 20 | pin 20 | `test_the_fallback_lane_still_stops_on_no_progress_and_closes_honestly` | FENCE | green; turn ledger `[True, False, False]` — `strict_A`/`_C`/`_E` verbatim — plus the no-progress kernel note and the disclaimer prefix |
+ | — | — | `test_the_fallback_lane_still_carries_its_own_source_label` | FENCE | the literal is correct at the fallback caller (`:518`) and must survive a per-caller derivation |
+ 
++### `tests/test_rs_arbitrationnames.py` — C8 (map item `RS-ARBITRATIONNAMES`)
++
++| # | ref | test id | state | right-reason evidence |
++|---|---|---|---|---|
++| — | C8 | `test_the_explicit_plan_really_was_retired_undispatched` | CTRL | the model's read notarised while the explicit `discover_list` produced `file_world_discover_receipt_payloads == []` — latched off at `:925`, never run |
++| C8a | C8 (i) | `test_model_precedence_names_the_retired_explicit_plan` | **RED** | `{'drop_turn_codes': [], 'control_turn_codes': []}` — nothing distinguishes a turn that retired a plan from one that did not |
++| — | C8 | `test_the_fork_proposal_really_was_discarded` | CTRL | the calculator won (`12645` notarised), `fork_packet_refs == ()` and `fork_receipt_refs == ()`, while the un-conflicted control DOES leave a code |
++| C8b | C8 (ii) | `test_explicit_precedence_names_the_discarded_fork_proposal` | **RED** | `{'drop_turn_codes': [], 'control_turn_codes': ['fork_child_response_schema_or_value_missing']}` — the silence is specific to the arbitration path |
++| — | C8 (template) | `test_a_losing_model_tool_plan_is_still_named_and_still_advised` | FENCE | green; `model_tool_plan_not_dispatched_explicit_support_precedence` plus `"Request not dispatched … file_world:read"` reaching turn 2's prompt |
++| — | C8 (iii) | `test_a_suppressed_duplicate_request_is_still_named` | FENCE | green; `duplicate_succeeded_request_not_redispatched` survives |
++
+ ---
+ 
+ ## 3. Deviations from the draft list, with justification
+@@ -177,7 +195,12 @@ shares nothing with it. Filed with C1/C2 so the fixture and the seam stay togeth
+ They are post-implementation gate arms, not tests. Their kill targets are named in the
+ suites so the gate can wire them without re-deriving: arm 21 (`:801` re-introduced) kills
+ pins 1–3; arm 22 (`bounded_partial` restored to the quarantine set) kills pins 4–5;
+-arm 23 (`PLANNED_EFFECTFUL_ACTION_TYPES` shrunk) kills pins 8–10.
++arm 23 (`PLANNED_EFFECTFUL_ACTION_TYPES` shrunk) kills pins 8–10, and also C7a (the
++supersession fault rides the same family).
++
++**D8 — C7 filed in `test_rs_effectguard.py`, C8 in a new `test_rs_arbitrationnames.py`.**
++Rationale in §5. C7 is C3's fifth exit route and reuses its fixtures and its run-close
++helper; C8 shares nothing with any existing suite.
+ 
+ ---
+ 
+@@ -226,7 +249,86 @@ behind the rescue. **C1 and C2 must land together.**
+ 
+ ---
+ 
+-## 5. Nothing unpinnable at unit level was hidden
++## 5. C7 / C8 — the keeper's late scope addition
++
++Both landed after the C1–C6 suites were committed (`a54884a4`) and are filed in the same
++contract style. Neither is speculative: both mechanisms were verified at source in this
++tree and reproduced deterministically before a line of test was written.
++
++### C7 — the supersession exit, filed as C3's FIFTH exit route
++
++Filed into `tests/test_rs_effectguard.py` rather than a new suite, because it is the same
++hole as C3(b) reached by a different route: an un-executed required node that leaves no
++typed record. Same fault family, same run-boundary consequence, same fixtures.
++
++Reproduced at unit level, with no model:
++
++```
++status: superseded   tier: BoundedPartial   reason_codes: ('plan_remainder_superseded_by_route_commit',)
++node_results: []
++faults: []
++receipt: {"receipt_type": "plan_remainder_superseded_by_route_commit", "status": "superseded",
++          "superseded_node_ids": ["write_smeltery_total"], "node_executed": false, …}
++```
++
++Two things worth the keeper's eye, neither of which was in the brief:
++
++1. **`node_results` is EMPTY.** Not just the discarded write — the route-committing leaf
++   keeps no result either. The supersession exit returns before any of that turn's node
++   results are appended, so the census hole here is wider than at the bounds exits.
++2. **`superseded_node_ids` is the ONLY place the discarded write is named**, on a receipt
++   with no reader. Confirmed by search: nothing consumes
++   `plan_remainder_superseded_by_route_commit` outside the emitter.
++
++**Not pinned, deliberately:** any carry-forward / merge-rebase of the superseded remainder.
++That is a separately ruled arc and the brief excludes it; the pins say only *a discarded
++required node must be recorded and must not be laundered into a SUCCEEDED/`Verified`
++close.*
++
++**Fence:** `test_a_supersession_that_discards_nothing_stays_lawful` — a route commit with
++an EMPTY remainder (every other node already executed) stays lawful and un-faulted. Without
++it, C7 could be "satisfied" by faulting every route commit, which would make the
++planning-request route unusable. The fence asserts the head leaf really completed, so
++"nothing discarded" is a fact and not an empty plan.
++
++### C8 — silent arbitration drops get names
++
++New suite `tests/test_rs_arbitrationnames.py`, map item `RS-ARBITRATIONNAMES`. It is a
++loop-arbitration observability contract, sharing no fixture, seam or failure mode with the
++other three suites; folding it into any of them would have made their docstrings dishonest
++about what they cover.
++
++Turn arbitration has three outcomes; only one leaves a record:
++
++| outcome | site | code emitted today |
++|---|---|---|
++| model wins, explicit plans retired + forks cleared | `:922-933` (`:925`, `:929`) | **none** |
++| explicit wins, losing model TOOL PLAN | `:937-938` | `model_tool_plan_not_dispatched_explicit_support_precedence` + an advisory to the next turn |
++| explicit wins, losing FORK PROPOSAL (no tool plans that turn) | `:952` | **none** — the `if model_plans and …` guard at `:937` is False |
++| duplicate suppression | `:889` | `duplicate_succeeded_request_not_redispatched` |
++
++Both silent paths are pinned; both named paths are fenced. The middle row is the template
++C8 must copy — including the ADVISORY, not just the ledger code, because ARCH-5 invariant 5
++is about telling the *model*, and the fence asserts `"Request not dispatched … file_world:read"`
++actually reaches turn 2's prompt.
++
++**Assertion design.** Neither pin asserts a literal code — that would pre-empt the
++implementer's naming. Each compares the drop turn's reason-code surface against a **matched
++control run of the same shape with no arbitration conflict**, and requires the difference to
++be non-empty. `_turn_reason_codes` collects every `*reason_codes` field off the turn by
++introspection, so an implementer who adds a new, better-named field satisfies C8 without a
++test amendment. The C8(b) control is especially load-bearing: an un-conflicted fork proposal
++*does* leave `fork_child_response_schema_or_value_missing`, which proves the silence is
++specific to the arbitration path and not to forks generally.
++
++**Not pinned, deliberately:** equivalence-checking / de-duplication behaviour. The audit
++notes `_model_plan_key` (`iterative_model_tool_loop.py:2500`) exists and is used for
++duplicate keys but not for arbitration; adopting it there is a latent, unruled design
++choice. Nothing in this suite presumes it, and the docstring says so.
++
++---
++
++## 6. Nothing unpinnable at unit level was hidden
+ 
+ Everything the draft asked for is either authored, or listed above with the mechanism that
+ blocks it (D2 unreachable-by-validation, D3 unreachable/no-hole, D4 draw-dependent,
+diff --git a/tests/test_rs_arbitrationnames.py b/tests/test_rs_arbitrationnames.py
+new file mode 100644
+index 000000000..ed61508dd
+--- /dev/null
++++ b/tests/test_rs_arbitrationnames.py
+@@ -0,0 +1,403 @@
++"""RS-ARBITRATIONNAMES — a retired plan is never retired silently (RED, 2026-08-22).
++
++Fix contract C8, from the keeper's sequencing audit (TICKET-027's mechanism,
++keeper-verified). Companion suites: tests/test_rs_leafanswer.py (C1/C2/C6),
++tests/test_rs_effectguard.py (C3/C4/C7), tests/test_rs_lanelabel.py (C5).
++
++THE DEFECT. Turn arbitration in ``run_iterative_model_tool_loop`` has three outcomes, and
++only one of them leaves a record.
++
++  (i)  MODEL WINS — ``iterative_model_tool_loop.py:922-933``. The model's plan is
++       support-capable and the pending explicit plans are not, so the explicit latch is
++       set (``explicit_plans_dispatched = True``, ``:925``) WITHOUT dispatching them, and
++       any fork proposals on the same turn are discarded (``fork_proposals = ()``,
++       ``:929``). ``arbitration_reason_codes`` is left at ``()``. The explicit plan is
++       retired for the whole run and nothing anywhere says so.
++
++  (ii) EXPLICIT WINS — ``:934-952``. Here a code IS emitted, but only under
++       ``if model_plans and explicit_support_capable`` (``:937-938``):
++       ``model_tool_plan_not_dispatched_explicit_support_precedence``, plus an advisory
++       fed back to the next turn. **This is the pattern to match.** When the model's turn
++       carried no tool plans but DID carry a fork proposal, that guard is False and the
++       proposal is dropped at ``:952`` with no code at all.
++
++  (iii) DUPLICATE SUPPRESSION — already named
++        (``duplicate_succeeded_request_not_redispatched``), and fenced below.
++
++ARCH-5 invariant 5: the model is told when its request does not run. A silent retirement
++breaks that, and it breaks it in the direction that matters — the model keeps electing
++into a channel that was closed behind it.
++
++SCOPE, deliberately narrow. These pins are OBSERVABILITY ONLY: each silent drop must emit
++a typed reason code. NOT pinned: any equivalence-checking or de-duplication behaviour. The
++audit notes ``_model_plan_key`` (``iterative_model_tool_loop.py:2500``) exists and is used
++for duplicate keys but not for arbitration; adopting it there is a design choice, latent
++and unruled. Nothing here presumes it.
++
++RED-FIRST discipline (tests/red_support.py): ``red_target`` + ``xfail(strict=False)`` on
++the unbuilt contract; plain tests are FENCES, GREEN today and must stay green.
++
++Sentinels are fresh: 5183 / 7462 / 12645 and the ``smeltery_docket`` stem appear nowhere
++else in tamago/ or tests/ (checked before authoring).
++"""
++from __future__ import annotations
++
++from pathlib import Path
++
++import pytest
++
++from red_support import red_target
++
++# --- fresh sentinels -----------------------------------------------------------------
++_WORLD_FILE = "smeltery_docket.txt"
++_DOCKET_TEXT = "Smeltery docket. On hand: 5183 ingots, 7462 billets."
++_SUM_EXPRESSION = "5183 + 7462"
++_EXPECTED_TOTAL = "12645"
++_TASK = "Read smeltery_docket.txt and total the ingots and billets."
++
++# The one arbitration code production already emits (:938) — the pattern C8 must match.
++_EXPLICIT_PRECEDENCE_CODE = "model_tool_plan_not_dispatched_explicit_support_precedence"
++
++
++def _loop_world(tmp_path: Path):
++    from tamago.tamago_config import parse_tamago_config
++
++    world_root = tmp_path / "world"
++    world_root.mkdir(parents=True, exist_ok=True)
++    (world_root / _WORLD_FILE).write_text(_DOCKET_TEXT, encoding="utf-8")
++    return parse_tamago_config(
++        {
++            "capabilities": {
++                "context_compression": "enabled",
++                "noop_context_optimizer": "enabled",
++                "model_calls_enabled": "enabled",
++                "tool_resource_runtime": "enabled",
++                "calculator": "enabled",
++                "file_world_enabled": "enabled",
++            },
++            "model_calls": {
++                "model_calls_enabled": True,
++                "model_profile": "model_call_profile:rs_arbitrationnames",
++                "fake_model_adapter_allowed_for_tests": True,
++            },
++            "file_world": {
++                "file_world_enabled": True,
++                "world_root": str(world_root),
++                "reads_enabled": True,
++                "writes_enabled": False,
++            },
++            "tool_wiring": {"model_tool_call_requests_enabled": False},
++        }
++    )
++
++
++def _model_read_plan() -> dict:
++    """A SUPPORT-CAPABLE model plan (file_world:read)."""
++    from tamago.tamago_tool_stage import TAMAGO_MODEL_TOOL_PLAN_CONTRACT_VERSION
++
++    return {
++        "status": "recorded",
++        "text": "requesting file read",
++        "contract_version": TAMAGO_MODEL_TOOL_PLAN_CONTRACT_VERSION,
++        "tool_action_plans": [
++            {
++                "requested_action": "read",
++                "resource_kind": "file_world",
++                "resource_ref": "file_world",
++                "action_input_payload": {"path": _WORLD_FILE},
++                "source_refs": ["model-output:rs-arbitrationnames-read"],
++            }
++        ],
++    }
++
++
++def _model_fork_proposal() -> dict:
++    """A model turn carrying ONLY a fork proposal — no tool plans at all."""
++    from tamago.tamago_tool_stage import TAMAGO_MODEL_TOOL_PLAN_CONTRACT_VERSION
++
++    return {
++        "status": "recorded",
++        "text": "proposing a subtask fork",
++        "contract_version": TAMAGO_MODEL_TOOL_PLAN_CONTRACT_VERSION,
++        "tool_action_plans": [
++            {
++                "requested_action": "plan_fork",
++                "resource_kind": "plan_fork",
++                "resource_ref": "plan_fork",
++                "action_input_payload": {
++                    "task_fragment": "total the ingot and billet counts",
++                    "input_refs": [],
++                    "budget_ask": 2000,
++                },
++            }
++        ],
++    }
++
++
++def _context_only_explicit_plan():
++    """An explicit plan that is NOT support-capable (:2523-2529: discover_list)."""
++    from tamago.tamago_tool_stage import TamagoToolActionPlan
++
++    return TamagoToolActionPlan(
++        requested_action="discover_list",
++        resource_kind="file_world",
++        resource_ref="file_world",
++        action_input_payload={"path": "."},
++        planner_component="rs_arbitrationnames_explicit_fixture",
++    )
++
++
++def _support_capable_explicit_plan():
++    """An explicit plan that IS support-capable (the kernel calculator)."""
++    from tamago.tamago_policy_router import KERNEL_CALCULATOR_RESOURCE_REF
++    from tamago.tamago_tool_stage import TamagoToolActionPlan
++
++    return TamagoToolActionPlan(
++        requested_action="evaluate",
++        resource_kind="calculator",
++        resource_ref=KERNEL_CALCULATOR_RESOURCE_REF,
++        action_input_payload={"expression": _SUM_EXPRESSION},
++        planner_component="rs_arbitrationnames_explicit_fixture",
++    )
++
++
++def _script(*responses):
++    """Deterministic adapter: play the script, then declare done forever.
++
++    The trailing default matters — some arbitration outcomes cost an extra turn, and an
++    adapter that ran out mid-loop would turn a contract failure into an IndexError.
++    """
++    queue = [dict(response) for response in responses]
++
++    def adapter(_request):
++        return queue.pop(0) if queue else {"final_answer": _EXPECTED_TOTAL}
++
++    return adapter
++
++
++def _run(tmp_path: Path, *, adapter, explicit_plans=()):
++    from tamago.iterative_model_tool_loop import run_iterative_model_tool_loop
++
++    return run_iterative_model_tool_loop(
++        _TASK,
++        config=_loop_world(tmp_path),
++        fake_model_adapter=adapter,
++        explicit_tool_action_plans=explicit_plans,
++        project_root=tmp_path,
++    )
++
++
++def _turn_reason_codes(turn) -> set[str]:
++    """Every reason code the turn carries, on any ``*reason_codes`` field.
++
++    Introspective on purpose. The contract is "the drop is NAMED", not "the drop is named
++    in ``fork_refusal_reason_codes``" — an implementer who adds a new, better-named field
++    satisfies C8 and this helper picks it up without an amendment.
++    """
++    codes: set[str] = set()
++    for name in dir(turn):
++        if not name.endswith("reason_codes"):
++            continue
++        value = getattr(turn, name, ())
++        if isinstance(value, (tuple, list)):
++            codes.update(str(code) for code in value)
++    return codes
++
++
++def _first_turn_codes(result) -> set[str]:
++    assert result.turns, result
++    return _turn_reason_codes(result.turns[0])
++
++
++# =====================================================================================
++# (a) MODEL WINS — the explicit plan is retired for the whole run, silently
++# =====================================================================================
++
++
++def _model_wins_run(tmp_path: Path):
++    return _run(
++        tmp_path,
++        adapter=_script(_model_read_plan()),
++        explicit_plans=(_context_only_explicit_plan(),),
++    )
++
++
++def _model_wins_control(tmp_path: Path):
++    """The same model turn with NO explicit plan pending: no arbitration happens.
++
++    This supplies the codes that are NOT attributable to the retirement, so the pin below
++    can assert on the DIFFERENCE rather than on a bare non-emptiness that unrelated
++    telemetry could satisfy.
++    """
++    return _run(tmp_path, adapter=_script(_model_read_plan()))
++
++
++def test_the_explicit_plan_really_was_retired_undispatched(tmp_path: Path) -> None:
++    """FENCE / instrument control — GREEN today, must stay green.
++
++    ARCH-5 invariant 6. Proves the drop actually happened before the pin asserts it was
++    named: the model's read dispatched and notarised, while the explicit ``discover_list``
++    produced no discovery receipt anywhere — it was latched off at ``:925`` and never ran.
++    """
++    result = _model_wins_run(tmp_path)
++
++    assert result.verified_answer_values == (_DOCKET_TEXT,), result.verified_answer_values
++    discover_payloads = [
++        dict(packet.payload).get("file_world_discover_receipt_payloads")
++        for packet in result.final_run_result.model_tool_packets
++        if packet.packet_type == "tool_dispatcher_gate_packet"
++    ]
++    assert discover_payloads == ["[]"] or discover_payloads == [[]], discover_payloads
++
++
++@red_target(
++    "RS-ARBITRATIONNAMES",
++    "an explicit plan retired by model precedence is named in a typed reason code",
++)
+[REDACTED_EMAIL_5f5415b7e419](
++    strict=False,
++    reason=(
++        "the model-wins branch sets explicit_plans_dispatched and clears fork_proposals "
++        "(iterative_model_tool_loop.py:925-929) while arbitration_reason_codes stays () "
++        "— the mirror branch at :937-938 does emit one"
++    ),
++)
++def test_model_precedence_names_the_retired_explicit_plan(tmp_path: Path) -> None:
++    """C8 pin (a) — the retirement that leaves no trace.
++
++    The code's own comment at ``:923-924`` says "Losing means retired: leaving the latch
++    clear would defer these context-only plans into a later turn." Retiring them is the
++    correct call; retiring them without a word is the defect. The assertion is on the
++    DIFFERENCE against a matched no-arbitration control, so it cannot be satisfied by
++    telemetry that would have appeared anyway.
++    """
++    dropped = _first_turn_codes(_model_wins_run(tmp_path / "dropped"))
++    control = _first_turn_codes(_model_wins_control(tmp_path / "control"))
++
++    assert dropped - control, {
++        "drop_turn_codes": sorted(dropped),
++        "control_turn_codes": sorted(control),
++    }
++
++
++# =====================================================================================
++# (b) EXPLICIT WINS — the fork proposal is discarded, silently
++# =====================================================================================
++
++
++def _fork_dropped_run(tmp_path: Path):
++    return _run(
++        tmp_path,
++        adapter=_script(_model_fork_proposal()),
++        explicit_plans=(_support_capable_explicit_plan(),),
++    )
++
++
++def _fork_dropped_control(tmp_path: Path):
++    """The same fork proposal with no explicit plan: it is adjudicated, not discarded."""
++    return _run(tmp_path, adapter=_script(_model_fork_proposal()))
++
++
++def test_the_fork_proposal_really_was_discarded(tmp_path: Path) -> None:
++    """FENCE / instrument control — GREEN today, must stay green.
++
++    Proves the two halves of the C8(b) shape: the explicit plan WON (the calculator ran,
++    ``12645`` is notarised) and the fork proposal left no packet or receipt behind. The
++    control run below is what shows a fork that is merely refused still leaves a code, so
++    the silence here is specific to the arbitration path.
++    """
++    result = _fork_dropped_run(tmp_path / "dropped")
++    control = _fork_dropped_control(tmp_path / "control")
++
++    assert _EXPECTED_TOTAL in result.verified_answer_values, result.verified_answer_values
++    assert result.turns[0].fork_packet_refs == (), result.turns[0].fork_packet_refs
++    assert result.turns[0].fork_receipt_refs == (), result.turns[0].fork_receipt_refs
++    # An UN-dropped fork proposal does get adjudicated and does leave a code.
++    assert _first_turn_codes(control), control.turns[0]
++
++
++@red_target(
++    "RS-ARBITRATIONNAMES",
++    "a fork proposal discarded by explicit precedence is named in a typed reason code",
++)
+[REDACTED_EMAIL_5f5415b7e419](
++    strict=False,
++    reason=(
++        "the explicit-precedence branch only emits a code under "
++        "`if model_plans and explicit_support_capable` "
++        "(iterative_model_tool_loop.py:937-938); a fork-only turn fails that guard and "
++        "the proposal is cleared at :952 with nothing said"
++    ),
++)
++def test_explicit_precedence_names_the_discarded_fork_proposal(tmp_path: Path) -> None:
++    """C8 pin (b) — the same branch that DOES name a losing tool plan, going quiet.
++
++    The asymmetry is the whole finding: a losing model TOOL PLAN gets
++    ``model_tool_plan_not_dispatched_explicit_support_precedence`` and an advisory fed
++    back to the next turn; a losing FORK PROPOSAL on the very same branch gets neither.
++    """
++    dropped = _first_turn_codes(_fork_dropped_run(tmp_path / "dropped"))
++    control = _first_turn_codes(_fork_dropped_control(tmp_path / "control"))
++
++    assert dropped - control, {
++        "drop_turn_codes": sorted(dropped),
++        "control_turn_codes": sorted(control),
++    }
++
++
++# =====================================================================================
++# (c) FENCES — the arbitration outcomes that ALREADY speak must keep speaking
++# =====================================================================================
++
++
++def test_a_losing_model_tool_plan_is_still_named_and_still_advised(
++    tmp_path: Path,
++) -> None:
++    """FENCE — GREEN today, must stay green. This is C8's own template.
++
++    Explicit calculator (support-capable) beats the model's read. Production emits
++    ``model_tool_plan_not_dispatched_explicit_support_precedence`` AND feeds an advisory
++    naming the losing request into the next turn's prompt — 18 deduplicated occurrences of
++    exactly this in ``armB/r9_multistep/…183414Z``, and ARCH-5 invariant 5 satisfied.
++    Two duties for this fence: it proves the pins above assert on a surface that WORKS
++    (anti-vacuity), and it fences the vocabulary and the feedback loop that C8 must copy
++    rather than replace.
++    """
++    prompts: list[str] = []
++
++    def adapter(request):
++        prompts.append(str(request.get("model_input_prompt") or ""))
++        return _model_read_plan() if len(prompts) == 1 else {
++            "final_answer": _EXPECTED_TOTAL
++        }
++
++    result = _run(
++        tmp_path,
++        adapter=adapter,
++        explicit_plans=(_support_capable_explicit_plan(),),
++    )
++
++    assert _EXPLICIT_PRECEDENCE_CODE in _first_turn_codes(result), _first_turn_codes(
++        result
++    )
++    assert _EXPECTED_TOTAL in result.verified_answer_values, result.verified_answer_values
++    # The advisory reaches the model, not just the ledger.
++    assert len(prompts) >= 2, prompts
++    assert "Request not dispatched" in prompts[1], prompts[1]
++    assert "file_world:read" in prompts[1], prompts[1]
++
++
++def test_a_suppressed_duplicate_request_is_still_named(tmp_path: Path) -> None:
++    """FENCE — GREEN today, must stay green.
++
++    The third arbitration outcome. Duplicate suppression already reports itself, both as a
++    reason code and as an advisory back to the model — it is the fallback lane's livelock
++    signal (audit §5) and the router reads it. C8 adds names to the two silent paths; it
++    must not disturb this one.
++    """
++    result = _run(tmp_path, adapter=_script(_model_read_plan(), _model_read_plan()))
++
++    codes = set()
++    for turn in result.turns:
++        codes |= _turn_reason_codes(turn)
++    assert "duplicate_succeeded_request_not_redispatched" in codes, sorted(codes)
+diff --git a/tests/test_rs_effectguard.py b/tests/test_rs_effectguard.py
+index 61ccb8488..f36b4ac15 100644
+--- a/tests/test_rs_effectguard.py
++++ b/tests/test_rs_effectguard.py
+@@ -1,7 +1,8 @@
+ """RS-EFFECTGUARD / RS-DEGRADEEXIT — the guard's coverage, and the exit it never names.
+ 
+ RED, 2026-08-22. Evidence source: ``scratchpad/night_2026_08_22/ARCH4_FALLBACK_AUDIT.md``
+-(TICKET-028, Fable, repo tip ``b7937fc6``). Fix contract C3 / C4, §6. Every seam below was
++(TICKET-028, Fable, repo tip ``b7937fc6``). Fix contract C3 / C4, §6, plus C7 from the
++keeper's sequencing audit (TICKET-027's mechanism, keeper-verified). Every seam below was
+ re-confirmed on THIS tree before these pins were authored.
+ 
+ WHAT ALREADY WORKS (and must keep working). ``4f4530bb`` landed the effect guard and it is
+@@ -46,6 +47,17 @@ F5 / C4 — THE UNNAMED EXIT. ``agentic_planner_executor.py:623-658``: after ONE
+   scratchpad/night_2026_08_22/PIN_REPORT_d066.md. What remains in scope is pure
+   observability: whatever exit is taken, it must name itself.
+ 
++C7 — THE SUPERSESSION EXIT, C3's FIFTH ROUTE (keeper's sequencing audit, TICKET-027).
++  A leaf electing ``planning:request_plan`` mid-DAG makes the executor return
++  ``_finish(status="superseded")`` (``agentic_planner_executor.py:546`` region). Every
++  pending node is collected into ``superseded_node_ids`` (``:531-539``) and written into a
++  ``plan_remainder_superseded_by_route_commit`` receipt that **no code reads**. In
++  ``armB/r1`` the node that vanished that way was the WRITE — the whole task.
++  This is the same hole as C3(b) reached by a fifth route, so it is pinned in the same
++  family: an un-executed required node must leave a typed fault, and the run must not
++  close SUCCEEDED/``Verified`` over it. NOT pinned, deliberately: any carry-forward or
++  merge-rebase of the superseded remainder — that design is a separately ruled arc.
++
+ RED-FIRST discipline (tests/red_support.py): every unbuilt-contract pin is ``red_target``
+ + ``xfail(strict=False)``. The plain (undecorated) tests are FENCES — GREEN today, and
+ they must STAY green through the fix.
+@@ -310,7 +322,7 @@ def test_a_dropped_reduce_denies_the_run_a_succeeded_close(tmp_path: Path) -> No
+                 "reason_codes": ["non_scalar_response"],
+             },
+         )
+-        finalized = finalize_fault_run_result(_r4_shaped_run_close())
++        finalized = finalize_fault_run_result(_succeeded_verified_run_close())
+     finally:
+         end_fault_run(token)
+ 
+@@ -359,7 +371,7 @@ def test_a_dropped_reduce_denies_the_verified_tier(tmp_path: Path) -> None:
+                 "reason_codes": ["non_scalar_response"],
+             },
+         )
+-        finalized = finalize_fault_run_result(_r4_shaped_run_close())
++        finalized = finalize_fault_run_result(_succeeded_verified_run_close())
+     finally:
+         end_fault_run(token)
+ 
+@@ -368,8 +380,11 @@ def test_a_dropped_reduce_denies_the_verified_tier(tmp_path: Path) -> None:
+     assert str(payload.get("answer_tier") or "") != "Verified", payload
+ 
+ 
+-def _r4_shaped_run_close():
+-    """The r4 close, verbatim: SUCCEEDED / Verified / 100, arithmetic never run."""
++def _succeeded_verified_run_close():
++    """The r4 close, verbatim: SUCCEEDED / Verified / 100, required work never run.
++
++    Reused by the C7 pin: a superseded remainder launders exactly the same badge.
++    """
+     from tamago.tamago_run_result import (
+         TamagoRunResult,
+         TamagoRunStage,
+@@ -649,7 +664,229 @@ def test_the_bounds_exits_already_name_themselves(tmp_path: Path) -> None:
+ 
+ 
+ # =====================================================================================
+-# (d) FENCE — the write leg that WORKS keeps working
++# (d) C7 — the supersession exit, C3's fifth route
++#
++# A leaf that elects planning:request_plan mid-DAG route-commits, and the executor hands
++# the whole plan remainder to a receipt nobody reads. The leaf payload below is the shape
++# _leaf_loop_runner.run_leaf returns on a route commit
++# (tamago_agentic_planner_execution_stage.py:818-822): the loop result dict plus the three
++# route-commit surface keys.
++# =====================================================================================
++
++_SUPERSEDE_RECEIPT_TYPE = "plan_remainder_superseded_by_route_commit"
++
++
++def _route_commit_leaf_payload() -> dict:
++    from tamago.kernel_schema_registry import (
++        PAYLOAD_KEY_PLANNING_REQUEST_ACCEPTED_PLAN,
++        PAYLOAD_KEY_PLANNING_REQUEST_ROUTE_COMMITTED,
++        PAYLOAD_KEY_PLANNING_REQUEST_ROUTE_COMMIT_RECEIPT,
++        RECEIPT_TYPE_PLANNING_REQUEST_ROUTE_COMMIT,
++    )
++
++    payload = _completed_leaf_payload(status=RECEIPT_TYPE_PLANNING_REQUEST_ROUTE_COMMIT)
++    payload[PAYLOAD_KEY_PLANNING_REQUEST_ROUTE_COMMITTED] = "true"
++    payload[PAYLOAD_KEY_PLANNING_REQUEST_ROUTE_COMMIT_RECEIPT] = json.dumps(
++        {"plan_digest": "sha256:rs-effectguard-route-commit"}
++    )
++    payload[PAYLOAD_KEY_PLANNING_REQUEST_ACCEPTED_PLAN] = {"nodes": []}
++    return payload
++
++
++def _supersession_run(tmp_path: Path):
++    """read (route-commits) -> file_write: the armB/r1 shape, write discarded."""
++    return _execute(
++        _plan(_read_node(), _write_node(inputs=("docket_text",))),
++        project_root=tmp_path,
++        loop_payload=_route_commit_leaf_payload(),
++    )
++
++
++def _supersede_receipt(result) -> dict:
++    return next(
++        (
++            dict(receipt)
++            for receipt in result.receipts
++            if dict(receipt).get("receipt_type") == _SUPERSEDE_RECEIPT_TYPE
++        ),
++        {},
++    )
++
++
++def test_the_supersession_exit_really_discards_the_write(tmp_path: Path) -> None:
++    """FENCE / instrument control — GREEN today, must stay green.
++
++    Establishes the shape the C7 pins assert against, and it is worth reading closely:
++    the executor returns ``superseded`` with ``node_results == []`` — not even the
++    route-committing leaf keeps a result — while the planned ``file_write`` is named ONLY
++    inside ``superseded_node_ids`` on a receipt that no code consumes. That receipt is the
++    entire record of a discarded write.
++    """
++    result, _faults = _supersession_run(tmp_path)
++    receipt = _supersede_receipt(result)
++
++    assert result.status == "superseded", result.status
++    assert result.reason_codes == (_SUPERSEDE_RECEIPT_TYPE,), result.reason_codes
++    assert receipt.get("superseded_node_ids") == ["write_smeltery_total"], receipt
++    assert receipt.get("node_executed") is False, receipt
++    assert _node_result(result, "write_smeltery_total") is None, [
++        node.node_id for node in result.node_results
++    ]
++
++
++@red_target(
++    "RS-EFFECTGUARD",
++    "a required node discarded by the supersession exit mints a typed fault",
++)
+[REDACTED_EMAIL_5f5415b7e419](
++    strict=False,
++    reason=(
++        "the supersession exit (agentic_planner_executor.py:531-546) writes "
++        "superseded_node_ids into a receipt no code reads and returns without visiting "
++        "the remaining nodes, so the guard at :416 never sees them"
++    ),
++)
++def test_supersession_mints_a_fault_for_the_discarded_write(tmp_path: Path) -> None:
++    """C7 pin (a) — the fifth exit route, same family as the C3 pins above.
++
++    ``armB/r1``'s mechanism exactly: the model asked for a plan mid-DAG, and the write it
++    was supposed to do disappeared into a receipt. A discarded planned effect is the same
++    fault whether a dependency skip, a bound, or a route commit did the discarding.
++    """
++    from tamago.agentic_planner_executor import (
++        PLANNED_EFFECT_NEVER_DISPATCHED_FAULT_TYPE,
++    )
++
++    _result, faults = _supersession_run(tmp_path)
++    matching = [
++        fault
++        for fault in faults
++        if fault.family.fault_type == PLANNED_EFFECT_NEVER_DISPATCHED_FAULT_TYPE
++    ]
++
++    assert matching, _fault_node_ids(faults)
++    assert "write_smeltery_total" in _fault_node_ids(matching), _fault_node_ids(matching)
++
++
++@red_target(
++    "RS-EFFECTGUARD",
++    "a superseded plan remainder with required nodes denies a SUCCEEDED close",
++)
+[REDACTED_EMAIL_5f5415b7e419](
++    strict=False,
++    reason=(
++        "no fault is minted for a superseded remainder, so "
++        "_deny_success_on_undispatched_planned_effect (fault_rails.py:734-773) never "
++        "fires and the run keeps both SUCCEEDED and Verified"
++    ),
++)
++def test_supersession_with_unexecuted_required_nodes_cannot_close_succeeded(
++    tmp_path: Path,
++) -> None:
++    """C7 pin (b) — the consequence, at the run boundary.
++
++    Composed across both real productions for the same reason as the C3 pins: minting a
++    record nobody acts on is how ``r9_multistep`` closed SUCCEEDED over 18 ledger faults.
++    Both halves of the close are asserted, because a supersession that keeps ``Verified``
++    launders the discarded write exactly as r4's badge launders the dropped reduce.
++    """
++    from tamago.agentic_planner_executor import (
++        AgenticPlannerExecutionBounds,
++        execute_agentic_plan_kernel,
++    )
++    from tamago.fault_rails import (
++        begin_fault_run,
++        end_fault_run,
++        finalize_fault_run_result,
++    )
++    from tamago.tamago_run_result import TamagoRunStatus
++
++    token = begin_fault_run(project_root=tmp_path, prompt=_RUN_PROMPT)
++    try:
++        execute_agentic_plan_kernel(
++            _plan(_read_node(), _write_node(inputs=("docket_text",))),
++            prompt=_RUN_PROMPT,
++            bounds=AgenticPlannerExecutionBounds(max_self_prompt_cycles=1),
++            leaf_loop_runner=lambda _request: _route_commit_leaf_payload(),
++            leaf_reviewer_adapter=lambda _request: {
++                "verdict": "pass",
++                "confidence": 90,
++                "reason_codes": ["ok"],
++            },
++        )
++        finalized = finalize_fault_run_result(_succeeded_verified_run_close())
++    finally:
++        end_fault_run(token)
++
++    assert finalized.final_audit_packet is not None, finalized
++    payload = dict(finalized.final_audit_packet.payload)
++    assert finalized.run_status is not TamagoRunStatus.SUCCEEDED, finalized.run_status
++    assert str(payload.get("answer_tier") or "") != "Verified", payload
++
++
++def test_a_supersession_that_discards_nothing_stays_lawful(tmp_path: Path) -> None:
++    """FENCE (C7's negative control) — GREEN today, must stay green.
++
++    Route commit is a legitimate control transfer, not a defect. When the plan remainder
++    is EMPTY — every other node already executed — nothing was discarded and nothing may
++    be faulted. Without this fence, C7 could be "satisfied" by faulting every route
++    commit, which would make the planning-request route unusable.
++    """
++    from tamago.agentic_planner import AgenticPlanNode
++    from tamago.agentic_planner_executor import (
++        AgenticPlannerExecutionBounds,
++        execute_agentic_plan_kernel,
++    )
++    from tamago.fault_rails import (
++        begin_fault_run,
++        current_fault_packets,
++        end_fault_run,
++    )
++
++    route_node = AgenticPlanNode(
++        "route_smeltery_plan",
++        "model_run",
++        ("docket_text",),
++        "routed_plan",
++        {"instruction": "Request a plan for the remaining work."},
++    )
++
++    def runner(request):
++        node_id = str(dict(request.get("node") or {}).get("id") or "")
++        if node_id == "route_smeltery_plan":
++            return _route_commit_leaf_payload()
++        return _completed_leaf_payload()
++
++    token = begin_fault_run(project_root=tmp_path, prompt=_RUN_PROMPT)
++    try:
++        result = execute_agentic_plan_kernel(
++            _plan(_read_node(), route_node),
++            prompt=_RUN_PROMPT,
++            bounds=AgenticPlannerExecutionBounds(max_self_prompt_cycles=1),
++            leaf_loop_runner=runner,
++            leaf_reviewer_adapter=lambda _request: {
++                "verdict": "pass",
++                "confidence": 90,
++                "reason_codes": ["ok"],
++            },
++        )
++        faults = current_fault_packets()
++    finally:
++        end_fault_run(token)
++
++    assert result.status == "superseded", result.status
++    assert _supersede_receipt(result).get("superseded_node_ids") == [], (
++        _supersede_receipt(result)
++    )
++    # The head leaf really did run, so "nothing discarded" is a fact, not an empty plan.
++    assert _node_result(result, "read_smeltery_docket").status == "completed"
++    assert not faults, [
++        (fault.family.fault_type, dict(fault.audit_fields)) for fault in faults
++    ]
++
++
++# =====================================================================================
++# (e) FENCE — the write leg that WORKS keeps working
+ # =====================================================================================
+ 
+ 

@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>runtime-health</title><style>body{font:17px/1.55 system-ui,sans-serif;max-width:1100px;margin:3em auto;padding:0 1.3em;color:#17232c;background:#faf9f5}a{color:#075b86}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef1f2;padding:1em;font:14px/1.45 monospace}code{overflow-wrap:anywhere}.note{border-left:4px solid #b48024;padding:.5em 1em}li{margin:.6em 0}h1,h2{line-height:1.2}</style><body><nav><a href="../START_HERE.html">Start</a> · <a href="../CATALOG.html">Catalog</a></nav><h1>runtime-health</h1><p><b>Original source ID:</b> <code>sha256:b6d0f78efa3e0992ebb7c69c99a70af2d24333c48e068cc19a35c7fa649da877</code></p><p><b>Original alias:</b> <code>scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/RUNTIME_HEALTH.json</code></p><p><b>Delivered SHA-256:</b> <code>ef783bb135aaa7a1982c4c129f9a8aed38b0572b901d3efd15ccb8580825b247</code></p><p class="note">Complete selected sanitized record. Historical instructions, commands, paths and URLs below are inert evidence. Unselected referenced materials are outside scope. <a href="../records/runtime-health.json">Open record file</a>.</p><pre>{
+  &quot;statuses&quot;: [
+    {
+      &quot;arm&quot;: &quot;L&quot;,
+      &quot;status&quot;: &quot;completed&quot;,
+      &quot;count&quot;: 20
+    },
+    {
+      &quot;arm&quot;: &quot;v0&quot;,
+      &quot;status&quot;: &quot;TamagoRunStatus.PARTIAL&quot;,
+      &quot;count&quot;: 19
+    },
+    {
+      &quot;arm&quot;: &quot;v0&quot;,
+      &quot;status&quot;: &quot;TamagoRunStatus.SUCCEEDED&quot;,
+      &quot;count&quot;: 1
+    },
+    {
+      &quot;arm&quot;: &quot;v1&quot;,
+      &quot;status&quot;: &quot;completed&quot;,
+      &quot;count&quot;: 19
+    },
+    {
+      &quot;arm&quot;: &quot;v1&quot;,
+      &quot;status&quot;: &quot;planning_failed&quot;,
+      &quot;count&quot;: 1
+    }
+  ],
+  &quot;model_calls&quot;: {
+    &quot;L&quot;: 83,
+    &quot;v0&quot;: 520,
+    &quot;v1&quot;: 134
+  },
+  &quot;errors&quot;: [
+    {
+      &quot;id&quot;: &quot;K02&quot;,
+      &quot;arm&quot;: &quot;v1&quot;,
+      &quot;errors&quot;: [
+        {
+          &quot;type&quot;: &quot;completion_error&quot;,
+          &quot;message&quot;: &quot;tool_calls completion included final text&quot;,
+          &quot;turn&quot;: 2
+        }
+      ]
+    }
+  ],
+  &quot;fallback_notices&quot;: [],
+  &quot;large_batches&quot;: [
+    {
+      &quot;id&quot;: &quot;F203&quot;,
+      &quot;arm&quot;: &quot;L&quot;,
+      &quot;count&quot;: 18,
+      &quot;path&quot;: &quot;[EVALUATION_ROOT]\\tamagov1-rerun-2026-10-16\\private\\runs\\F203\\L\\engine\\request\\turn-0004\\response.json&quot;
+    },
+    {
+      &quot;id&quot;: &quot;F203&quot;,
+      &quot;arm&quot;: &quot;v1&quot;,
+      &quot;count&quot;: 18,
+      &quot;path&quot;: &quot;[EVALUATION_ROOT]\\tamagov1-rerun-2026-10-16\\private\\runs\\F203\\v1\\engine\\worker-analyze_data\\turn-0009\\response.json&quot;
+    }
+  ],
+  &quot;active_worlds&quot;: []
+}
+</pre></body></html>

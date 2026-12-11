@@ -1,0 +1,59 @@
+# Adapter compatibility regression checkpoint — 2026-10-16
+
+**Result: 30 passed, 0 failed, 0 skipped, 0 xfail/xpass** (11 test functions, parametrized to 30).
+No runtime/model calls. No production or original-test edits; only `contract_tests/` was written.
+Run after reading `ADAPTER_PATCH_REPORT.md`.
+
+Command (also in `out/COMMAND.txt`):
+
+```
+cd [PROJECT_ROOT]/scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16 && PYTHONDONTWRITEBYTECODE=1 python -m pytest contract_tests/test_adapter_compat.py -p no:cacheprovider -v --tb=short --junitxml=contract_tests/out/junit.xml
+```
+
+Artifacts in `out/`: `stdout.txt`, `junit.xml`, `COMMAND.txt`, `SHA256.txt`, `mutant_c.txt`.
+Note: pytest picks up the repo's `pytest.ini` (rootdir `[PROJECT_ROOT]`).
+
+Sources under test (sha256 in `out/SHA256.txt`): `Tamago-Lite/luna.py` db0a1f2a…, `v0_run.py` 73c54833…,
+`pilot_run.py` c4b61540…, test module 5c680493… The frozen export copy of `luna.py` (used by the runner
+audit and v0 bridge) is byte-identical to the source; a test pins this.
+
+## Coverage
+
+| Contract clause | Layer | Test |
+|---|---|---|
+| fallback notice + `turn.completed` keeps a valid response; event bytes kept | L/v1 `CodexCompletion` (fake CLI stdout) | `test_l_fallback_notice_then_completed_…` |
+| same, runner posthoc audit; reasoning allowance kept | `pilot_run.response_only_violations` | `test_runner_audit_accepts_fallback_and_reasoning` |
+| same, v0 adapter guard; reasoning allowed; events/exit/request saved; model + `low` recorded | `v0_run.main()` wiring, stubbed v0 package | `test_v0_guard_accepts_…` |
+| original failed stream replays clean through all three layers | K01 `turn-0005/events.jsonl` (read-only) | `test_original_k01_…` |
+| failed turn, unfinished fallback (no message / no `turn.completed`), unrelated error, native command / file-change (with and without notice) never succeed; bytes still kept | all three layers | `test_l_never_…`, `test_runner_audit_still_flags_…`, `test_v0_guard_still_rejects_…` |
+| 17 and 40 calls execute in order, every result retained, side effects ordered | shared `Loop` | `test_loop_executes_every_call_…` |
+| empty list / non-object / non-string args / final-with-calls still error; not-allowed tool and bad JSON stay per-call typed outcomes; a large batch costs one model turn | shared `Loop` | `test_loop_batch_validation_and_budget_remain` |
+| model, low effort, auto-compact limit, read-only ephemeral argv, schema shape (no `maxItems`) unchanged | `completion_argv`, `response_schema` | `test_model_effort_context_…` |
+
+## Mutation evidence (scratch copies in `out/mut_*`, source never touched)
+
+| Arm | Change | Failing tests |
+|---|---|---|
+| a | reinstate a 16-call ceiling | 4 (both large-batch cases, validation/budget, export-sync pin) |
+| b | waive every error item regardless of completion/failure | 6 (unrelated error, unfinished, no-`turn.completed` in L and v0, export-sync pin) |
+| c | never waive the notice (pre-patch behaviour) | 4 (L positive, v0 positive, K01 replay, export-sync pin) |
+
+The export-sync pin fails in every arm by design (the arm differs from the frozen export). The pass of the
+real suite is therefore attributable to the patched classifier and the removed ceiling, not to vacuous oracles.
+
+## Observations for the keeper (nothing failed; no repair attempted)
+
+1. **Interpretation I encoded:** "unfinished fallback" includes notice + agent message but *no* later
+   `turn.completed`. The patch rejects it at all three layers. If the keeper intends a looser reading, that
+   one parametrized case (`fallback_message_but_no_turn_completed`) is the only thing to change.
+2. **v0 guard is a closure inside `v0_run.main()`**, so it cannot be unit-tested directly. The tests run
+   `main()` against a stub `tamago` package (`spark_backend._run_codex_exec` stands in for the CLI). That proves
+   the wiring — `main()` installs a guard that uses the shared `luna.response_only_violations(allow_reasoning=True)` —
+   but not the real v0 production package's own handling of a non-zero return code.
+3. **v0 saves `events.jsonl` with `write_text`**, which writes CRLF on Windows (`v0_run.py:53`, pre-existing).
+   The content is preserved but not byte-identical to the stdout string; the v0 tests compare modulo line
+   terminator. L's `events.jsonl` (`_write_bytes`) is exact. Flagging only; not changed.
+4. The patched classifier's `turn.failed` rule applies to the whole stream, so a pure failed turn with no
+   notice is also reported as a violation by the audit and v0 guard (stricter than the old item-only audit).
+   Consistent with the contract; no test depends on it.
+5. `CONTRACT_LUNA_DIR` (env var) exists only to point the L and v0 layers at a mutant copy; unset by default.

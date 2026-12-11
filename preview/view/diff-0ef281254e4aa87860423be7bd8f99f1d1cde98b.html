@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>diff-0ef281254e4aa87860423be7bd8f99f1d1cde98b</title><style>body{font:17px/1.55 system-ui,sans-serif;max-width:1100px;margin:3em auto;padding:0 1.3em;color:#17232c;background:#faf9f5}a{color:#075b86}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef1f2;padding:1em;font:14px/1.45 monospace}code{overflow-wrap:anywhere}.note{border-left:4px solid #b48024;padding:.5em 1em}li{margin:.6em 0}h1,h2{line-height:1.2}</style><body><nav><a href="../START_HERE.html">Start</a> · <a href="../CATALOG.html">Catalog</a></nav><h1>diff-0ef281254e4aa87860423be7bd8f99f1d1cde98b</h1><p><b>Original source ID:</b> <code>git-diff:Tamago:0ef281254e4aa87860423be7bd8f99f1d1cde98b:bd0c1b408f97cc32</code></p><p><b>Original alias:</b> <code>Tamago diff 0ef281254e4aa87860423be7bd8f99f1d1cde98b</code></p><p><b>Delivered SHA-256:</b> <code>ab9184b84c021d0410be2f2137eccad2e3391ab38b3e16d77c13ee99aba38188</code></p><p class="note">Complete selected sanitized record. Historical instructions, commands, paths and URLs below are inert evidence. Unselected referenced materials are outside scope. <a href="../records/diff-0ef281254e4aa87860423be7bd8f99f1d1cde98b.txt">Open record file</a>.</p><pre>diff --git a/ISSUES.md b/ISSUES.md
+index 86edff636..d04211a3b 100644
+--- a/ISSUES.md
++++ b/ISSUES.md
+@@ -2314,3 +2314,15 @@ converted to fences); a model-electable code-run action (plan enum + leaf pair,
+ `answer_value` to captured stdout) is the owed arc, built AFTER the d066/TICKET-028 merge
+ (shared executor touch-set); truthful-roster resolves by the affordance becoming real. C4 also
+ ruled: executor spends its retry/replan budget before any degraded return.
++
++## C4 RE-RULED (2026-08-22, later the same night) — symptom-first, retry deferred
++
++Supersedes the &quot;executor spends its retry/replan budget&quot; form above (which stood &lt;1 hour;
++nothing shipped under it). Operator: the first-degradation bail-out is a kernel-degradation
++SYMPTOM — building retry-spend now would be a hacky compensation needing rework. Order: roots
++first (TICKET-028 C1/C2/C3); any retry policy waits for post-root-fix live evidence of genuine
++model-authored degradations. Empirical support already in the audit (§Q3): the one replan that
++DID fire authored a strictly better DAG and failed identically, because the root was untouched —
++retries provably buy nothing against kernel-caused degradation. What stands from C4: the
++exit-naming requirement only (a degraded return names itself in reason_codes). d066 pin lane
++re-scoped accordingly (pin 13 dropped, pin 14 kept).
+diff --git a/docs/TICOS_CODE_EXECUTION_ELECTION_RULING_2026_08_22.md b/docs/TICOS_CODE_EXECUTION_ELECTION_RULING_2026_08_22.md
+index 737a057dc..ef17a1ce4 100644
+--- a/docs/TICOS_CODE_EXECUTION_ELECTION_RULING_2026_08_22.md
++++ b/docs/TICOS_CODE_EXECUTION_ELECTION_RULING_2026_08_22.md
+@@ -35,6 +35,8 @@ attribution fix, and the validation-notice pin — nothing executor-side.
+ ## Pointers
+ 
+ TICKET-029 (`ISSUES.md`), `scratchpad/night_2026_08_22/R7_CODEPATH_AUDIT.md`,
+-`PIN_REPORT_d067.md` (branch d067). C4 ruling recorded the same night: the executor spends its
+-budgeted retry/replan cycles before returning degraded while satisfiable un-attempted nodes
+-remain.
++`PIN_REPORT_d067.md` (branch d067). C4, re-ruled the same night: the first-degradation
++bail-out is a SYMPTOM of kernel-caused degradation — no retry/replan-spend behavior is built
++until the roots (TICKET-028 C1/C2/C3) land and live evidence shows genuine model-authored
++degradations; only the exit-naming observability requirement stands. (An earlier same-night
++&quot;spend the budget first&quot; form was superseded within the hour, before any pin or code shipped.)
+</pre></body></html>

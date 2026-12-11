@@ -1,0 +1,1 @@
+cd [PROJECT_ROOT]/scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16 && PYTHONDONTWRITEBYTECODE=1 python -m pytest contract_tests/test_adapter_compat.py -p no:cacheprovider -v --tb=short --junitxml=contract_tests/out/junit.xml

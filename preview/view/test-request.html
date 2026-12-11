@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>test-request</title><style>body{font:17px/1.55 system-ui,sans-serif;max-width:1100px;margin:3em auto;padding:0 1.3em;color:#17232c;background:#faf9f5}a{color:#075b86}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef1f2;padding:1em;font:14px/1.45 monospace}code{overflow-wrap:anywhere}.note{border-left:4px solid #b48024;padding:.5em 1em}li{margin:.6em 0}h1,h2{line-height:1.2}</style><body><nav><a href="../START_HERE.html">Start</a> · <a href="../CATALOG.html">Catalog</a></nav><h1>test-request</h1><p><b>Original source ID:</b> <code>sha256:69e4060c7eae9ceeb583c57e63a3b4883ea2cab616b9d0e5b045dd3e1e4deae1</code></p><p><b>Original alias:</b> <code>scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/CLAUDE_TEST_REQUEST.md</code></p><p><b>Delivered SHA-256:</b> <code>1e8625ab19f1ef785a239ddeb4ce9a4d04caab65442af3132c922173bc5e94b7</code></p><p class="note">Complete selected sanitized record. Historical instructions, commands, paths and URLs below are inert evidence. Unselected referenced materials are outside scope. <a href="../records/test-request.txt">Open record file</a>.</p><pre>Author and run a small independent compatibility regression checkpoint. Read the
+mandatory doctrine at [PROJECT_ROOT]/docs/WORKFLOW.md and the task ledger
+[PROJECT_ROOT]/scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/LEDGER.md.
+No runtime/model calls. No production edits. All output on E:.
+
+You own only the new campaign&#x27;s contract_tests/ directory (create it). Write a
+focused pytest module and concise REPORT.md; do not modify original tests. Source:
+[PROJECT_ROOT]-Lite/luna.py and new campaign v0_run.py / pilot_run.py.
+Builder is making the small patch concurrently; read ADAPTER_PATCH_REPORT.md when
+available before the final run. Do not spend time on unrelated code or grade data.
+
+Behavioral contract:
+- A recorded item.type=error containing the actual notice &quot;Falling back from
+  WebSockets to HTTPS transport&quot; followed by successful turn.completed is not
+  native-tool execution. It must not discard a valid response in L/v1, v0&#x27;s
+  adapter guard, or the runner&#x27;s posthoc event audit.
+- A terminal failed turn, unfinished fallback, unrelated error, or actual native
+  command/file/tool event must not be turned into successful inference. Preserve
+  original v0 reasoning-item allowance, and keep all event bytes for evidence.
+- A valid batch of 17 or more permitted tool calls executes every entry in order
+  and retains all results; nonempty/type/argument/allowed-tool checks remain.
+  Model, low reasoning, full-context transport, call budget, prompts and response
+  schema remain unchanged. The old 16 maximum was arbitrary and absent in schema.
+
+Use small deterministic fake completions/events; no test tied to alpha prompts.
+Exercise the shared loop and guard plus runner audit; inspect v0 guard wiring.
+Include a replay of the original failed fallback stream if useful, reading only
+[EVALUATION_ROOT]/tamagov1-2026-10-16/private/runs/K01/v1/engine/final/turn-0005/events.jsonl.
+An informative compact suite is preferred to exhaustive parametrization. About
+10 focused tests, at most 25 tool calls. Run tests, save stdout/JUnit and exact
+command. Report any failures to keeper without expanding repair scope. Stop.
+</pre></body></html>

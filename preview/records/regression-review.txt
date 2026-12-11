@@ -1,0 +1,15 @@
+# Unchanged-suite check
+
+The original independently authored 150-case suite ran against the adapter patch:
+146 pass / 3 fail / 1 environment skip. Evidence: regression_junit.xml.
+
+Two failures are unchanged original Lite behavior (search-line clipping and CRLF
+normalization). The third is the original `too_many_tool_calls` case, which pins
+the now explicitly removed 16-call maximum. Its write now occurs because that
+batch is valid under the operator's revised compatibility contract. No test was
+edited or deleted; the independent focused suite must positively verify complete
+ordered execution of the larger batch and preservation of other validations.
+This is an expected contract change, not evidence for restoring the old ceiling.
+
+No other transition from the original 147-pass baseline was observed. Original
+Lite, DAG, CLI, v0 production code and runtime configuration remain unchanged.

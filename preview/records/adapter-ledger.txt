@@ -1,0 +1,69 @@
+# Adapter-only rerun — 2026-10-16
+
+Operator explicitly authorized fixing two adapter issues and rerunning exactly
+the same 20 sealed tasks on L, v0 and v1. T is not rerun; retain its original
+scores as a historical control. All runtime calls stay gpt-5.6-luna / low,
+fresh processes/contexts/worlds, no context clipping, v0 redo allowance one.
+The same 15 randomized tasks and five historical tasks are copied byte-for-byte
+from the original TASKS.json. No DAG, tool implementation, prompt or rubric change.
+
+Old campaign and evidence remain immutable. New evidence root:
+[EVALUATION_ROOT]/tamagov1-rerun-2026-10-16/private.
+The original balanced schedule is filtered to the three requested arms (60 runs).
+Use four concurrent isolated processes, the last proven provider-stable level.
+On terminal provider failure stop launches and drain before bounded recovery.
+
+Only compatibility changes: recognize successful WebSocket-to-HTTPS fallback
+notices separately from native tool execution; remove the arbitrary 16-call
+batch ceiling while retaining nonempty/schema/allowed-tool validation. Terminal
+failures and actual native-tool events must still fail. Apply equivalent notice
+classification to v0 bridge and final event audit so neither re-rejects the turn.
+No underlying v0 production edit. No runtime prompt/schema changes.
+
+Root owns orchestration, source freeze, grading and backup. A bounded builder owns
+only local Tamago-Lite/luna.py plus new-campaign v0_run.py and pilot_run.py.
+Independent Claude authors the focused checks; Codex does not edit tests.
+One focused repair/test cycle; switch test transport if compatibility is not
+promptly resolved instead of expanding harness or changing model behavior.
+
+Source of documentation for CLI event distinctions:
+https://learn.chatgpt.com/docs/non-interactive-mode (official OpenAI documentation).
+Actual installed CLI traces remain the authority for the observed notice shape.
+
+Operator interpretation to revisit after grading: persistent weakness in L is a
+reason to investigate shared adapter/tool compatibility before redesigning
+Tamago orchestration or assigning v0's deficit to its kernel. Qwen history is
+context, not a matched comparison. The current rerun remains unchanged; no
+additional investigation or runtime mechanism change is mixed into it.
+
+Patch gate passed: independent Sonnet suite 30/30, including mutation checks and
+replay of original K01 fallback through L/v1 completion, v0 guard, and runner audit.
+Original suite 146/3/1: two inherited Lite defects plus obsolete 16-call ceiling
+assertion. No tests edited/deleted. See REGRESSION_REVIEW.md and contract_tests/REPORT.md.
+Frozen 244 files; only changed exported runtime source is shared luna.py, plus
+new campaign bridge/audit wiring. Original freeze verifies intact. 60 attempts
+launched at four-way concurrency after the gate; no further runtime changes.
+
+Runtime finished: 60 outcomes, no provider interruptions/retries. 737 audited
+Luna-low CLI invocations, zero configuration/custody problems. L 83 calls, v1 134,
+v0 520. L 20 completed, v1 19 completed/one planning failure, v0 19 PARTIAL/one
+SUCCEEDED (not correctness claims). No live fallback notice; original-event replay
+verifies that repair. F203 L/v1 each executed an 18-call batch. K02/v1 mixed tool
+requests/final graph text failed existing validation; no third fix during frozen
+run. F1/K independent graders started as groups completed; F2 launched after60.
+
+Final grades and independent audit complete: 60 valid new rows plus original20T
+controls. Means L6.00, v1 5.90, v0 4.15, T9.30. Fresh4.73/5.33/3.73/9.13;
+historical9.8/7.6/5.4/9.8. Full task success7/4/1/16; false-claim runs12/12/9/3.
+Source of detailed findings: docs/TAMAGOV1_ADAPTER_RERUN_2026_10_16.md and private
+grades/{F1,F2,K}/REPORT.md. F207/L raw stream confirms an earlier valid tool_calls
+agent message discarded by the adapter's last-message selection; do not confuse
+this distinct interface failure with the two repaired cases. No third fix started.
+All worker processes complete, no active worlds. Delivery branch
+codex/tamagov1-adapter-rerun-2026-10-16. Final private backup verified:
+codex/backup-tamagov1-rerun-2026-10-17-000048 at
+822af95b364c322c6a819dc0bfaf5bf68b34f4e7; 5,853 files, archive SHA256
+ba507305a18267635d8fee8fa6a7a1adc3c971bd1f69e3a25bfe8cbc15ff5a43.
+Roadmap tail complete: DELIVERY.V1 built/verified evidence filed through the tool;
+no connected claim. Fence GREEN, zero errors and 17 existing warnings. Delivery
+commit includes the final backup receipt and report; no further runtime work.

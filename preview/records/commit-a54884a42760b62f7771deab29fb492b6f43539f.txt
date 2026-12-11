@@ -1,0 +1,52 @@
+tree d8e3ba327647e0187af231f5075558615ac51375
+parent 852a0d95d09ebb31d1e55a14d62d3bb29a0bba58
+author [REDACTED_PERSON] <[REDACTED_EMAIL_5f5e50df3bc7]> 1787410310 +0500
+committer [REDACTED_PERSON] <[REDACTED_EMAIL_5f5e50df3bc7]> 1787410310 +0500
+
+test(TICKET-028): RED pins for the ARCH-4 fix contract C1-C6 (15 RED, 13 fences)
+
+Tests only, zero production changes. Turns ARCH4_FALLBACK_AUDIT.md §7's draft pins
+into runnable suites, following the tests/test_rs_leafscope.py convention
+(red_target + xfail(strict=False), unbuilt symbols imported in-body, undecorated
+tests are fences). Every RED pin was checked under --runxfail and dies at its own
+assertion on the defect's behaviour; zero broken pins.
+
+tests/test_rs_leafanswer.py  RS-LEAFANSWER  6 RED + 7 fences/controls
+  C1 pins 1-3: the loop replaces the leaf's final_answer with
+  _grounded_answer(verified_values) (iterative_model_tool_loop.py:801), so the
+  reviewer's proposed_answer IS expected_answer (executor :2513-2514) and its
+  "reject concrete mismatches" instruction is unanswerable. Driven through the real
+  chain: run_iterative_model_tool_loop -> _leaf_loop_runner.run_leaf ->
+  execute_agentic_plan_kernel -> _review_leaf_loop_output, no model.
+  C2 pins 4-5: a bounded_partial leaf carrying notary_verified_substep_support_recorded
+  has its produce quarantined at executor :585 and every dependent skipped (r4's
+  dropped reduce). Fences 6-7/19 keep C2 from becoming a blanket pass.
+  C6 pin 17: a typed fault on turn 2 deletes turn 1's notarised read (:2283-2298).
+
+tests/test_rs_effectguard.py  RS-EFFECTGUARD/RS-DEGRADEEXIT  6 RED + 5 fences/controls
+  C3 pins 8-10: reduce is outside PLANNED_EFFECTFUL_ACTION_TYPES (:93-95), so a
+  dropped reduce mints nothing, closes SUCCEEDED and keeps Verified/100 - r4 exactly.
+  C3 pin 11 (2 arms) + pin 12: bounded_total_actions_exceeded and
+  bounded_token_budget_exceeded leave a planned file_write with no result, no receipt
+  and no fault; the seam census does not balance.
+  C4 pin 14: the degraded exit at :623-658 emits only the union of node reason codes
+  and never names itself. Fence 18 keeps the healthy write chain landing on disk.
+
+tests/test_rs_lanelabel.py  RS-LANELABEL  2 RED + 4 fences/controls
+  C5 pin 15: _combined_tool_payload_from_loop_result hardcodes the fallback source
+  literal (:1946) and both callers get it, so a pure DAG run stamps 6 no_plan_fallback
+  substrings against 8 genuine agentic_planner_dag_node markers - the false signal
+  that mis-routed this ticket, reproduced at unit level. Fences 16/20 keep the
+  genuine fallback lane's typed markers and its honest no-progress close.
+
+Deterministic and unit-level throughout: no live model, no ollama, no codex CLI, no
+draw dependence (ISSUES.md §A). Deviations, unreachable arms and two owed
+adjudications - notably C3's model_run clause colliding with the standing green fence
+at tests/test_rs_leafscope.py:563 - are recorded in
+scratchpad/night_2026_08_22/PIN_REPORT_d066.md.
+
+Draft pin 13 (replan budget spent before a degraded return) was authored and then
+removed per the operator's C4 re-ruling of 2026-08-22: symptom-first, retry policy
+deferred pending post-root-fix evidence.
+
+Co-Authored-By: [REDACTED_PERSON] <[REDACTED_EMAIL_5f5e50df3bc7]>

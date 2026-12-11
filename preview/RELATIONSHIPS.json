@@ -1,0 +1,103 @@
+{
+  "scope": "Only selected direct links and explicitly qualified narrative associations; no global causal graph",
+  "links": [
+    {
+      "from": "sha256:953448136e48b4ef188cfd749f1364fc10ff0232d67e1463194e918e3cddfd57",
+      "to": "sha256:987d2fac12aa302921bc53aa1ae3fe58ad1edbf6635a48e64a15394e26a20ae8",
+      "relationship": "ordered_tool_signature_match",
+      "basis": "18 ordered name/arguments_json pairs; unique one-based loop span 13-30; all matched outcome.ok true",
+      "inferred_from_timing_or_theme": false
+    },
+    {
+      "from": "sha256:e18969179efe0a5b0041f3cda0988358c7a92fe2d2491e0ecdad15f046645417",
+      "to": "sha256:8f99af6218ab6679639ebc922bdd952f3654bd1dc476b70c08123eb9a4115267",
+      "relationship": "ordered_tool_signature_match",
+      "basis": "18 ordered name/arguments_json pairs; unique one-based loop span 53-70; all matched outcome.ok true",
+      "inferred_from_timing_or_theme": false
+    },
+    {
+      "from": "claude:c4b78aa4-ddd3-448d-82aa-28bcc659e809",
+      "to": "claude:d71ae432-8c60-44b3-b177-7d8694e0f0d0",
+      "relationship": "tool_use_result",
+      "basis": "Exact tool_use.id equals tool_result.tool_use_id, checked on delivered JSON",
+      "inferred_from_timing_or_theme": false
+    },
+    {
+      "from": "claude:f547d276-c59f-449e-abd0-7d2cba9e7136",
+      "to": "claude:6be02d1b-e030-4888-a220-b6abdc99837c",
+      "relationship": "tool_use_result",
+      "basis": "Exact tool_use.id equals tool_result.tool_use_id, checked on delivered JSON",
+      "inferred_from_timing_or_theme": false
+    },
+    {
+      "from": "claude:ad303991-b64a-49b8-9383-83cbc3d19c35",
+      "to": "claude:efe06e3a-49b0-464b-a616-cd5948949842",
+      "relationship": "tool_use_result",
+      "basis": "Exact tool_use.id equals tool_result.tool_use_id, checked on delivered JSON",
+      "inferred_from_timing_or_theme": false
+    },
+    {
+      "from": "claude:ee790033-6d85-4e3d-a383-05e3d2796b7b",
+      "to": "claude:c4b78aa4-ddd3-448d-82aa-28bcc659e809",
+      "relationship": "selected_sequence",
+      "basis": "Same session; earlier timestamp and related discussion; intervening records omitted",
+      "inferred_from_timing_or_theme": true
+    },
+    {
+      "from": "claude:cf36b85c-b887-4f21-a7fb-693b974fba3c",
+      "to": "sha256:e6873b4f15061c2c688e62b4e7d9f203cc22b45ce2aab55a028821bd7f8311a7",
+      "relationship": "decision_context",
+      "basis": "Thematic and temporal association of recorded objection with S3 account; no authenticated causal proof",
+      "inferred_from_timing_or_theme": true
+    },
+    {
+      "from": "claude:efe06e3a-49b0-464b-a616-cd5948949842",
+      "to": "git:Tamago:9cf700d520ff1fbdbaec36d6a93ca05defdfc12c",
+      "relationship": "receipt_mentions_commit",
+      "basis": "Recorded tool receipt contains unique short commit identifier 9cf700d; exporter resolved full original commit",
+      "inferred_from_timing_or_theme": false
+    },
+    {
+      "from": "git-diff:Tamago:822af95b364c322c6a819dc0bfaf5bf68b34f4e7:e525ff02ca4ce604",
+      "to": "git:Tamago:822af95b364c322c6a819dc0bfaf5bf68b34f4e7",
+      "relationship": "exported_from_commit",
+      "basis": "Read-only Git object/diff extraction; explicit original commit ID",
+      "inferred_from_timing_or_theme": false
+    },
+    {
+      "from": "git-diff:Tamago:a54884a42760b62f7771deab29fb492b6f43539f:a056b986ae82c451",
+      "to": "git:Tamago:a54884a42760b62f7771deab29fb492b6f43539f",
+      "relationship": "exported_from_commit",
+      "basis": "Read-only Git object/diff extraction; explicit original commit ID",
+      "inferred_from_timing_or_theme": false
+    },
+    {
+      "from": "git-diff:Tamago:415dbf36161ed8fd20be2e14a9725f12cbe31303:629e26f462f7673a",
+      "to": "git:Tamago:415dbf36161ed8fd20be2e14a9725f12cbe31303",
+      "relationship": "exported_from_commit",
+      "basis": "Read-only Git object/diff extraction; explicit original commit ID",
+      "inferred_from_timing_or_theme": false
+    },
+    {
+      "from": "git-diff:Tamago:0ef281254e4aa87860423be7bd8f99f1d1cde98b:bd0c1b408f97cc32",
+      "to": "git:Tamago:0ef281254e4aa87860423be7bd8f99f1d1cde98b",
+      "relationship": "exported_from_commit",
+      "basis": "Read-only Git object/diff extraction; explicit original commit ID",
+      "inferred_from_timing_or_theme": false
+    },
+    {
+      "from": "git-diff:Tamago:9cf700d520ff1fbdbaec36d6a93ca05defdfc12c:57fbeecc9f499940",
+      "to": "git:Tamago:9cf700d520ff1fbdbaec36d6a93ca05defdfc12c",
+      "relationship": "exported_from_commit",
+      "basis": "Read-only Git object/diff extraction; explicit original commit ID",
+      "inferred_from_timing_or_theme": false
+    },
+    {
+      "from": "sha256:93d9bce9171e90f939fca17bc3e1e82205812d9d9b613349f92f862c0c1782b2",
+      "to": "git:Tamago:415dbf36161ed8fd20be2e14a9725f12cbe31303",
+      "relationship": "exported_from_commit",
+      "basis": "Read-only Git object/diff extraction; explicit original commit ID",
+      "inferred_from_timing_or_theme": false
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>focused-test-source</title><style>body{font:17px/1.55 system-ui,sans-serif;max-width:1100px;margin:3em auto;padding:0 1.3em;color:#17232c;background:#faf9f5}a{color:#075b86}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef1f2;padding:1em;font:14px/1.45 monospace}code{overflow-wrap:anywhere}.note{border-left:4px solid #b48024;padding:.5em 1em}li{margin:.6em 0}h1,h2{line-height:1.2}</style><body><nav><a href="../START_HERE.html">Start</a> · <a href="../CATALOG.html">Catalog</a></nav><h1>focused-test-source</h1><p><b>Original source ID:</b> <code>sha256:5c6804938d327a95d7f57b76a2c2c2d43bec80615d40a25504ffb47a1d7363bd</code></p><p><b>Original alias:</b> <code>scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/contract_tests/test_adapter_compat.py</code></p><p><b>Delivered SHA-256:</b> <code>b9ec6a669df7be73137c5b33484fd275f7f808f7b2689ad96e4bc27451c59000</code></p><p class="note">Complete selected sanitized record. Historical instructions, commands, paths and URLs below are inert evidence. Unselected referenced materials are outside scope. <a href="../records/focused-test-source.txt">Open record file</a>.</p><pre>&quot;&quot;&quot;Adapter compatibility contract: WebSocket-&gt;HTTPS fallback notice and the batch ceiling.
+
+No runtime/model calls.  Everything below drives the real source modules with fake
+subprocess output / fake completions:
+
+* L/v1 transport   -&gt; Tamago-Lite/luna.py  CodexCompletion + Loop (shared loop)
+* v0 adapter guard -&gt; campaign v0_run.main() wiring (the guard is a closure installed on
+                      a stubbed spark_backend; the real v0 package is never imported)
+* runner audit     -&gt; campaign pilot_run.response_only_violations
+&quot;&quot;&quot;
+from __future__ import annotations
+
+import importlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import types
+
+import pytest
+
+CAMPAIGN = Path(__file__).resolve().parent.parent
+LITE = Path(os.environ.get(&quot;CONTRACT_LUNA_DIR&quot;, &quot;[PROJECT_ROOT]-Lite&quot;))  # override: mutation arms only
+EXPORT_LUNA = Path(&quot;[EVALUATION_ROOT]/tamagov1-rerun-2026-10-16/private/exports/Tamago-Lite/luna.py&quot;)
+K01_STREAM = Path(&quot;[EVALUATION_ROOT]/tamagov1-2026-10-16/private/runs/K01/v1/engine/final/&quot;
+                  &quot;turn-0005/events.jsonl&quot;)
+NOTICE = (&quot;Falling back from WebSockets to HTTPS transport. unexpected status 403 Forbidden: &quot;
+          &quot;Unknown error, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: x-PHL&quot;)
+FINAL = {&quot;kind&quot;: &quot;final&quot;, &quot;tool_calls&quot;: [], &quot;final&quot;: &quot;42&quot;}
+
+
+# ---------------------------------------------------------------- event builders
+def _line(**event) -&gt; str:
+    return json.dumps(event, separators=(&quot;,&quot;, &quot;:&quot;))
+
+
+def _msg(response: dict, n: int = 1) -&gt; str:
+    return _line(type=&quot;item.completed&quot;,
+                 item={&quot;id&quot;: f&quot;item_{n}&quot;, &quot;type&quot;: &quot;agent_message&quot;, &quot;text&quot;: json.dumps(response)})
+
+
+def _item(kind: str, **fields) -&gt; str:
+    return _line(type=&quot;item.completed&quot;, item={&quot;id&quot;: &quot;item_x&quot;, &quot;type&quot;: kind, **fields})
+
+
+HEAD = [_line(type=&quot;thread.started&quot;, thread_id=&quot;t&quot;), _line(type=&quot;turn.started&quot;)]
+DONE = _line(type=&quot;turn.completed&quot;, usage={&quot;input_tokens&quot;: 1, &quot;output_tokens&quot;: 1})
+FALLBACK = _item(&quot;error&quot;, message=NOTICE)
+
+
+def stream(*lines: str) -&gt; str:
+    return &quot;\n&quot;.join([*HEAD, *lines]) + &quot;\n&quot;
+
+
+GOOD = {
+    &quot;fallback_then_completed&quot;: stream(
+        _line(type=&quot;error&quot;, message=&quot;Reconnecting... 2/5 (unexpected status 403 Forbidden)&quot;),
+        FALLBACK, _msg(FINAL), DONE),
+    &quot;plain_completed&quot;: stream(_msg(FINAL), DONE),
+}
+# Each of these must never become a successful inference at any layer.
+BAD = {
+    &quot;terminal_failed_turn&quot;: stream(FALLBACK, _line(type=&quot;turn.failed&quot;, error={&quot;message&quot;: &quot;boom&quot;})),
+    &quot;unfinished_fallback_no_message&quot;: stream(FALLBACK),
+    &quot;fallback_message_but_no_turn_completed&quot;: stream(FALLBACK, _msg(FINAL)),
+    &quot;unrelated_error&quot;: stream(_item(&quot;error&quot;, message=&quot;Model refused: quota exceeded&quot;), _msg(FINAL), DONE),
+    &quot;native_command_without_notice&quot;: stream(
+        _item(&quot;command_execution&quot;, command=&quot;dir&quot;, status=&quot;completed&quot;), _msg(FINAL), DONE),
+    &quot;native_command_after_fallback&quot;: stream(
+        FALLBACK, _item(&quot;command_execution&quot;, command=&quot;dir&quot;, status=&quot;completed&quot;), _msg(FINAL), DONE),
+    &quot;native_file_change_after_fallback&quot;: stream(
+        FALLBACK, _item(&quot;file_change&quot;, changes=[]), _msg(FINAL), DONE),
+}
+
+
+# ---------------------------------------------------------------- fixtures
+@pytest.fixture()
+def luna(monkeypatch):
+    &quot;&quot;&quot;Fresh copy of the source luna.py under test (not the frozen export copy).&quot;&quot;&quot;
+    monkeypatch.syspath_prepend(str(LITE))
+    spec = importlib.util.spec_from_file_location(&quot;luna_under_test&quot;, LITE / &quot;luna.py&quot;)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    monkeypatch.setattr(module, &quot;codex_executable&quot;, lambda: &quot;codex-fake&quot;)
+    monkeypatch.setattr(module, &quot;KEEPER_TEMP&quot;, Path(module.KEEPER_TEMP))
+    return module
+
+
+def _fake_process(monkeypatch, stdout: str, returncode: int = 0):
+    def run(argv, **kwargs):
+        return subprocess.CompletedProcess(argv, returncode, stdout=stdout, stderr=&quot;&quot;)
+    monkeypatch.setattr(subprocess, &quot;run&quot;, run)
+
+
+def _l_complete(luna, monkeypatch, tmp_path, stdout, returncode=0):
+    &quot;&quot;&quot;Run one real CodexCompletion turn against fake CLI output; returns (response, call_dir).&quot;&quot;&quot;
+    _fake_process(monkeypatch, stdout, returncode)
+    trace = tmp_path / &quot;trace&quot;
+    response = luna.CodexCompletion(trace)([{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;q&quot;}], (&quot;calculator&quot;,), &quot;s&quot;, 1)
+    return response, trace / &quot;s&quot; / &quot;turn-0001&quot;
+
+
+@pytest.fixture()
+def campaign_modules(monkeypatch):
+    monkeypatch.syspath_prepend(str(CAMPAIGN))
+    return importlib.import_module(&quot;pilot_run&quot;), importlib.import_module(&quot;v0_run&quot;)
+
+
+def _lf(path: Path) -&gt; bytes:
+    &quot;&quot;&quot;v0_run saves events with write_text(), which writes CRLF on Windows (pre-existing,
+    content-preserving); compare modulo line terminator.&quot;&quot;&quot;
+    return path.read_bytes().replace(b&quot;\r\n&quot;, b&quot;\n&quot;)
+
+
+def _audit(pilot_run, tmp_path, stdout: str) -&gt; list[dict]:
+    path = tmp_path / &quot;audit_trace&quot; / &quot;engine&quot; / &quot;final&quot; / &quot;turn-0001&quot; / &quot;events.jsonl&quot;
+    path.parent.mkdir(parents=True)
+    path.write_bytes(stdout.encode(&quot;utf-8&quot;))
+    return pilot_run.response_only_violations(tmp_path / &quot;audit_trace&quot;)
+
+
+def _run_v0_guard(luna, v0_run, monkeypatch, tmp_path, stdout: str, returncode: int = 0):
+    &quot;&quot;&quot;Execute v0_run.main() with stubbed v0 package; the stubbed app pushes `stdout`
+    through whatever guard main() installed on backend._run_codex_exec.&quot;&quot;&quot;
+    export = tmp_path / &quot;private&quot; / &quot;exports&quot; / &quot;v0&quot;
+    export.mkdir(parents=True)
+    group = lambda **kw: types.SimpleNamespace(to_dict=lambda: {}, **kw)  # noqa: E731
+    config = types.SimpleNamespace(
+        context=group(budget_enforcement_enabled=False),
+        model_calls=group(considerate_mode_enabled=False, real_model_adapter_allowed=True),
+        retries=group(synthesis_redo_limit=1),
+        reviewer=group(redo_limit_per_call=1),
+        validation_issues=[])
+    backend = types.ModuleType(&quot;tamago.spark_backend&quot;)
+    backend.SPARK_TIMEOUT_S = 0
+    backend._codex_exec_argv = None
+    backend._run_codex_exec = lambda *, argv, prompt: types.SimpleNamespace(
+        stdout=stdout, stderr=&quot;&quot;, returncode=returncode)
+
+    class App:
+        def __init__(self, project_root):
+            pass
+
+        def handle_command(self, command):
+            pass
+
+        def run_prompt(self, prompt):
+            backend._run_codex_exec(argv=[&quot;codex&quot;], prompt=prompt)
+            return types.SimpleNamespace(final_answer=&quot;ok&quot;, run_status=&quot;completed&quot;,
+                                         to_dict=lambda: {&quot;status&quot;: &quot;completed&quot;})
+
+    package = types.ModuleType(&quot;tamago&quot;)
+    package.__file__ = str(export / &quot;tamago&quot; / &quot;__init__.py&quot;)
+    package.spark_backend = backend
+    app_mod = types.ModuleType(&quot;tamago.app&quot;)
+    app_mod.TamagoApp = App
+    cfg_mod = types.ModuleType(&quot;tamago.tamago_config&quot;)
+    cfg_mod.load_tamago_config = lambda path: config
+    for name, mod in ((&quot;luna&quot;, luna), (&quot;tamago&quot;, package), (&quot;tamago.app&quot;, app_mod),
+                      (&quot;tamago.spark_backend&quot;, backend), (&quot;tamago.tamago_config&quot;, cfg_mod)):
+        monkeypatch.setitem(sys.modules, name, mod)
+    monkeypatch.setattr(sys, &quot;path&quot;, list(sys.path))
+    monkeypatch.setattr(v0_run, &quot;PRIVATE&quot;, tmp_path / &quot;private&quot;)
+    prompt_file = tmp_path / &quot;prompt.txt&quot;
+    prompt_file.write_text(&quot;hello&quot;, encoding=&quot;utf-8&quot;)
+    trace = tmp_path / &quot;v0_trace&quot;
+    monkeypatch.setattr(sys, &quot;argv&quot;, [&quot;v0_run&quot;, &quot;--root&quot;, str(tmp_path), &quot;--trace-dir&quot;, str(trace),
+                                      &quot;--prompt-file&quot;, str(prompt_file)])
+    rc = v0_run.main()
+    result = json.loads((trace / &quot;result.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+    return rc, result, trace / &quot;transport&quot; / &quot;0001&quot;
+
+
+# ---------------------------------------------------------------- L / v1 transport
+def test_l_fallback_notice_then_completed_returns_response_and_keeps_bytes(luna, monkeypatch, tmp_path):
+    raw = GOOD[&quot;fallback_then_completed&quot;]
+    response, call_dir = _l_complete(luna, monkeypatch, tmp_path, raw)
+    assert response == FINAL
+    assert (call_dir / &quot;events.jsonl&quot;).read_bytes() == raw.encode(&quot;utf-8&quot;)  # evidence verbatim
+    assert &quot;error&quot; in json.loads((call_dir / &quot;transport.json&quot;).read_text())[&quot;item_types&quot;]
+
+
+@pytest.mark.parametrize(&quot;case&quot;, sorted(BAD))
+def test_l_never_turns_failure_or_native_event_into_inference(luna, monkeypatch, tmp_path, case):
+    with pytest.raises(luna.CompletionError):
+        _l_complete(luna, monkeypatch, tmp_path, BAD[case])
+    # even a rejected stream keeps its bytes for evidence
+    assert (tmp_path / &quot;trace&quot; / &quot;s&quot; / &quot;turn-0001&quot; / &quot;events.jsonl&quot;).read_bytes() == BAD[case].encode(&quot;utf-8&quot;)
+
+
+# ---------------------------------------------------------------- runner audit
+@pytest.mark.parametrize(&quot;case&quot;, sorted(GOOD))
+def test_runner_audit_accepts_fallback_and_reasoning(campaign_modules, tmp_path, case):
+    pilot_run, _ = campaign_modules
+    assert _audit(pilot_run, tmp_path, GOOD[case]) == []
+    reasoning = stream(_item(&quot;reasoning&quot;, text=&quot;...&quot;), FALLBACK, _msg(FINAL), DONE)
+    again = tmp_path / &quot;second&quot;
+    again.mkdir()
+    assert _audit(pilot_run, again, reasoning) == []  # original v0 reasoning allowance kept
+
+
+@pytest.mark.parametrize(&quot;case&quot;, sorted(BAD))
+def test_runner_audit_still_flags_failures_and_native_events(campaign_modules, tmp_path, case):
+    pilot_run, _ = campaign_modules
+    assert _audit(pilot_run, tmp_path, BAD[case]), f&quot;{case}: audit passed a non-success stream&quot;
+
+
+# ---------------------------------------------------------------- v0 adapter guard wiring
+def test_v0_guard_accepts_fallback_and_reasoning_and_keeps_bytes(luna, campaign_modules, monkeypatch, tmp_path):
+    _, v0_run = campaign_modules
+    raw = stream(_item(&quot;reasoning&quot;, text=&quot;think&quot;), FALLBACK, _msg(FINAL), DONE)
+    rc, result, transport = _run_v0_guard(luna, v0_run, monkeypatch, tmp_path, raw)
+    assert (rc, result[&quot;errors&quot;]) == (0, [])
+    assert _lf(transport / &quot;events.jsonl&quot;) == raw.encode(&quot;utf-8&quot;)
+    assert json.loads((transport / &quot;exit.json&quot;).read_text())[&quot;native_tool_items&quot;] == []
+    request = json.loads((transport / &quot;request.json&quot;).read_text())
+    assert (request[&quot;model&quot;], request[&quot;reasoning_effort&quot;]) == (&quot;gpt-5.6-luna&quot;, &quot;low&quot;)
+
+
+@pytest.mark.parametrize(&quot;case&quot;, sorted(BAD))
+def test_v0_guard_still_rejects_failures_and_native_events(luna, campaign_modules, monkeypatch, tmp_path, case):
+    _, v0_run = campaign_modules
+    rc, result, transport = _run_v0_guard(luna, v0_run, monkeypatch, tmp_path, BAD[case])
+    assert rc == 1 and result[&quot;errors&quot;], f&quot;{case}: v0 guard let a non-success stream through&quot;
+    assert _lf(transport / &quot;events.jsonl&quot;) == BAD[case].encode(&quot;utf-8&quot;)
+
+
+# ---------------------------------------------------------------- original failed stream replay
+@pytest.mark.skipif(not K01_STREAM.is_file(), reason=&quot;original K01 evidence not present&quot;)
+def test_original_k01_fallback_stream_is_accepted_by_all_layers(luna, campaign_modules, monkeypatch, tmp_path):
+    pilot_run, v0_run = campaign_modules
+    raw = K01_STREAM.read_bytes().decode(&quot;utf-8&quot;)  # read-only; never written
+    assert &quot;Falling back from WebSockets to HTTPS transport&quot; in raw and &#x27;&quot;turn.completed&quot;&#x27; in raw
+    response, call_dir = _l_complete(luna, monkeypatch, tmp_path / &quot;l&quot;, raw)
+    assert response[&quot;kind&quot;] == &quot;final&quot; and &quot;13.1&quot; in response[&quot;final&quot;]
+    assert (call_dir / &quot;events.jsonl&quot;).read_bytes() == raw.encode(&quot;utf-8&quot;)
+    assert _audit(pilot_run, tmp_path / &quot;audit&quot;, raw) == []
+    rc, result, transport = _run_v0_guard(luna, v0_run, monkeypatch, tmp_path / &quot;v0&quot;, raw)
+    assert (rc, result[&quot;errors&quot;]) == (0, [])
+    assert _lf(transport / &quot;events.jsonl&quot;) == raw.encode(&quot;utf-8&quot;)
+
+
+# ---------------------------------------------------------------- shared loop: batch ceiling
+def _scripted(batches):
+    queue = list(batches)
+    seen = []
+
+    def completion(messages, allowed, stage_id, turn):
+        seen.append((len(messages), tuple(allowed), turn))
+        return queue.pop(0)
+    return completion, seen
+
+
+def _call(name, **arguments):
+    return {&quot;name&quot;: name, &quot;arguments_json&quot;: json.dumps(arguments)}
+
+
+@pytest.mark.parametrize(&quot;count&quot;, [17, 40])
+def test_loop_executes_every_call_of_a_large_batch_in_order(luna, tmp_path, count):
+    appends = [_call(&quot;append_file&quot;, path=&quot;log.txt&quot;, content=f&quot;{i};&quot;) for i in range(count)]
+    batch = [_call(&quot;write_file&quot;, path=&quot;log.txt&quot;, content=&quot;&quot;)] + appends + [_call(&quot;read_file&quot;, path=&quot;log.txt&quot;)]
+    completion, _ = _scripted([{&quot;kind&quot;: &quot;tool_calls&quot;, &quot;tool_calls&quot;: batch, &quot;final&quot;: &quot;&quot;}, FINAL])
+    loop = luna.Loop(tmp_path / &quot;w&quot;, tmp_path / &quot;t&quot;, 4, completion=completion)
+    result = loop.run_loop([{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;go&quot;}], (&quot;write_file&quot;, &quot;append_file&quot;, &quot;read_file&quot;), &quot;s&quot;)
+    assert result[&quot;status&quot;] == &quot;completed&quot; and len(result[&quot;tool_calls&quot;]) == count + 2
+    assert [c[&quot;name&quot;] for c in result[&quot;tool_calls&quot;]] == [c[&quot;name&quot;] for c in batch]
+    assert all(c[&quot;outcome&quot;][&quot;ok&quot;] for c in result[&quot;tool_calls&quot;])
+    expected = &quot;&quot;.join(f&quot;{i};&quot; for i in range(count))
+    assert expected in json.dumps(result[&quot;tool_calls&quot;][-1][&quot;outcome&quot;])  # appends landed in order
+    assert (tmp_path / &quot;w&quot; / &quot;log.txt&quot;).read_text(encoding=&quot;utf-8&quot;) == expected
+    assert sum(m[&quot;role&quot;] == &quot;tool&quot; for m in result[&quot;messages&quot;]) == count + 2  # all results retained
+    assert json.loads((tmp_path / &quot;t&quot; / &quot;s&quot; / &quot;loop-result.json&quot;).read_text())[&quot;status&quot;] == &quot;completed&quot;
+
+
+def test_loop_batch_validation_and_budget_remain(luna, tmp_path):
+    def run(first, max_turns=3):
+        completion, _ = _scripted([first, FINAL, FINAL, FINAL])
+        loop = luna.Loop(tmp_path / &quot;w&quot;, tmp_path / &quot;t&quot;, max_turns, completion=completion)
+        return loop.run_loop([{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;go&quot;}], (&quot;calculator&quot;,), &quot;s&quot;)
+
+    big = [_call(&quot;calculator&quot;, expression=f&quot;{i}+1&quot;) for i in range(20)]
+    # nonempty / type / argument checks still reject the whole turn as a typed error
+    assert run({&quot;kind&quot;: &quot;tool_calls&quot;, &quot;tool_calls&quot;: [], &quot;final&quot;: &quot;&quot;})[&quot;status&quot;] == &quot;error&quot;
+    assert run({&quot;kind&quot;: &quot;tool_calls&quot;, &quot;tool_calls&quot;: big + [&quot;nope&quot;], &quot;final&quot;: &quot;&quot;})[&quot;status&quot;] == &quot;error&quot;
+    assert run({&quot;kind&quot;: &quot;tool_calls&quot;, &quot;tool_calls&quot;: big + [{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments_json&quot;: 5}],
+                &quot;final&quot;: &quot;&quot;})[&quot;status&quot;] == &quot;error&quot;
+    assert run({&quot;kind&quot;: &quot;tool_calls&quot;, &quot;tool_calls&quot;: big, &quot;final&quot;: &quot;text&quot;})[&quot;status&quot;] == &quot;error&quot;
+    # not-allowed tool and bad JSON arguments stay per-call typed outcomes, in a large batch
+    mixed = run({&quot;kind&quot;: &quot;tool_calls&quot;, &quot;final&quot;: &quot;&quot;, &quot;tool_calls&quot;: big + [
+        _call(&quot;write_file&quot;, path=&quot;x&quot;, content=&quot;y&quot;), {&quot;name&quot;: &quot;calculator&quot;, &quot;arguments_json&quot;: &quot;{&quot;}]})
+    assert mixed[&quot;status&quot;] == &quot;completed&quot; and len(mixed[&quot;tool_calls&quot;]) == 22
+    assert mixed[&quot;tool_calls&quot;][20][&quot;outcome&quot;][&quot;error&quot;][&quot;type&quot;] == &quot;tool_not_allowed&quot;
+    assert mixed[&quot;tool_calls&quot;][21][&quot;outcome&quot;][&quot;error&quot;][&quot;type&quot;] == &quot;invalid_arguments&quot;
+    # call budget is per turn count, unchanged: a big batch costs one model turn
+    only = run({&quot;kind&quot;: &quot;tool_calls&quot;, &quot;tool_calls&quot;: big, &quot;final&quot;: &quot;&quot;}, max_turns=1)
+    assert only[&quot;status&quot;] == &quot;turn_limit&quot; and len(only[&quot;tool_calls&quot;]) == 20 and len(only[&quot;model_calls&quot;]) == 1
+
+
+# ---------------------------------------------------------------- unchanged transport surface
+def test_model_effort_context_transport_and_schema_unchanged(luna, tmp_path):
+    # runner audit / v0 bridge import the frozen export copy: it must be the patched source
+    assert EXPORT_LUNA.read_bytes() == (LITE / &quot;luna.py&quot;).read_bytes()
+    argv = luna.completion_argv(tmp_path, tmp_path / &quot;schema.json&quot;, executable=&quot;codex-fake&quot;)
+    assert argv[argv.index(&quot;-m&quot;) + 1] == &quot;gpt-5.6-luna&quot;
+    assert &#x27;model_reasoning_effort=&quot;low&quot;&#x27; in argv
+    assert &quot;model_auto_compact_token_limit=1000000000&quot; in argv
+    assert argv[-1] == &quot;-&quot; and &quot;read-only&quot; in argv and &quot;--ephemeral&quot; in argv
+    assert &quot;--output-schema&quot; in argv and &quot;--output-schema&quot; not in luna.completion_argv(tmp_path, None, executable=&quot;c&quot;)
+    schema = luna.response_schema([&quot;calculator&quot;])
+    assert &quot;maxItems&quot; not in schema[&quot;properties&quot;][&quot;tool_calls&quot;]
+    assert schema[&quot;properties&quot;][&quot;kind&quot;][&quot;enum&quot;] == [&quot;tool_calls&quot;, &quot;final&quot;]
+    assert schema[&quot;required&quot;] == [&quot;kind&quot;, &quot;tool_calls&quot;, &quot;final&quot;] and schema[&quot;additionalProperties&quot;] is False
+    item = schema[&quot;properties&quot;][&quot;tool_calls&quot;][&quot;items&quot;]
+    assert item[&quot;properties&quot;][&quot;name&quot;][&quot;enum&quot;] == [&quot;calculator&quot;] and item[&quot;additionalProperties&quot;] is False
+</pre></body></html>

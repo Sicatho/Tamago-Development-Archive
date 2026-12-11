@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>adapter-patch-report</title><style>body{font:17px/1.55 system-ui,sans-serif;max-width:1100px;margin:3em auto;padding:0 1.3em;color:#17232c;background:#faf9f5}a{color:#075b86}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef1f2;padding:1em;font:14px/1.45 monospace}code{overflow-wrap:anywhere}.note{border-left:4px solid #b48024;padding:.5em 1em}li{margin:.6em 0}h1,h2{line-height:1.2}</style><body><nav><a href="../START_HERE.html">Start</a> · <a href="../CATALOG.html">Catalog</a></nav><h1>adapter-patch-report</h1><p><b>Original source ID:</b> <code>sha256:8f12101c3641f34278c0601e326716c7c32165da3330f124088181a5d50c8c9e</code></p><p><b>Original alias:</b> <code>scratchpad/keeper/tamagov1_adapter_rerun_2026_10_16/ADAPTER_PATCH_REPORT.md</code></p><p><b>Delivered SHA-256:</b> <code>acb0680a040a6ff83b98092ba4431074c96c4003eb30db652689b9a5122b14f9</code></p><p class="note">Complete selected sanitized record. Historical instructions, commands, paths and URLs below are inert evidence. Unselected referenced materials are outside scope. <a href="../records/adapter-patch-report.txt">Open record file</a>.</p><pre># Adapter patch report — 2026-10-16 rerun
+
+Changed only the authorized adapter surfaces:
+
+- `[PROJECT_ROOT]-Lite/luna.py`
+- `v0_run.py`
+- `pilot_run.py`
+
+`luna.response_only_violations()` is now the shared raw-event classifier. It ignores an
+`item.completed` item of type `error` only when its message contains the observed
+`Falling back from WebSockets to HTTPS transport` notice, a later `turn.completed` exists
+in the same raw stream, and no `turn.failed` exists anywhere in that stream. It preserves
+raw events. Every other non-message item remains disallowed; a terminal turn explicitly
+remains disallowed.
+
+The v0 bridge calls that shared classifier with `allow_reasoning=True`, preserving its
+existing reasoning-item allowance. The runner’s posthoc audit loads the frozen Lite helper
+and applies the same classifier, so it cannot re-reject an accepted completed fallback.
+
+Removed the `MAX_TOOL_CALLS_PER_TURN = 16` ceiling. A `tool_calls` response still requires
+a nonempty list, then follows the existing object/name/JSON/allowed-tool checks and executes
+each requested call in original list order under the unchanged global turn budget.
+
+No live model call, task, prompt, schema, DAG, tool implementation, runtime configuration,
+or test was changed. Focused tests are intentionally left to the independent Claude lane.
+</pre></body></html>

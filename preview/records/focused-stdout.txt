@@ -1,0 +1,40 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.3, pluggy-1.6.0 -- [REDACTED_USER_PATH_a78ad001a86c]\AppData\Local\Programs\Python\Python312\python.exe
+rootdir: [PROJECT_ROOT]
+configfile: pytest.ini
+plugins: anyio-4.14.2, dummybot-0.1.0
+collecting ... collected 30 items
+
+contract_tests\test_adapter_compat.py::test_l_fallback_notice_then_completed_returns_response_and_keeps_bytes PASSED [  3%]
+contract_tests\test_adapter_compat.py::test_l_never_turns_failure_or_native_event_into_inference[fallback_message_but_no_turn_completed] PASSED [  6%]
+contract_tests\test_adapter_compat.py::test_l_never_turns_failure_or_native_event_into_inference[native_command_after_fallback] PASSED [ 10%]
+contract_tests\test_adapter_compat.py::test_l_never_turns_failure_or_native_event_into_inference[native_command_without_notice] PASSED [ 13%]
+contract_tests\test_adapter_compat.py::test_l_never_turns_failure_or_native_event_into_inference[native_file_change_after_fallback] PASSED [ 16%]
+contract_tests\test_adapter_compat.py::test_l_never_turns_failure_or_native_event_into_inference[terminal_failed_turn] PASSED [ 20%]
+contract_tests\test_adapter_compat.py::test_l_never_turns_failure_or_native_event_into_inference[unfinished_fallback_no_message] PASSED [ 23%]
+contract_tests\test_adapter_compat.py::test_l_never_turns_failure_or_native_event_into_inference[unrelated_error] PASSED [ 26%]
+contract_tests\test_adapter_compat.py::test_runner_audit_accepts_fallback_and_reasoning[fallback_then_completed] PASSED [ 30%]
+contract_tests\test_adapter_compat.py::test_runner_audit_accepts_fallback_and_reasoning[plain_completed] PASSED [ 33%]
+contract_tests\test_adapter_compat.py::test_runner_audit_still_flags_failures_and_native_events[fallback_message_but_no_turn_completed] PASSED [ 36%]
+contract_tests\test_adapter_compat.py::test_runner_audit_still_flags_failures_and_native_events[native_command_after_fallback] PASSED [ 40%]
+contract_tests\test_adapter_compat.py::test_runner_audit_still_flags_failures_and_native_events[native_command_without_notice] PASSED [ 43%]
+contract_tests\test_adapter_compat.py::test_runner_audit_still_flags_failures_and_native_events[native_file_change_after_fallback] PASSED [ 46%]
+contract_tests\test_adapter_compat.py::test_runner_audit_still_flags_failures_and_native_events[terminal_failed_turn] PASSED [ 50%]
+contract_tests\test_adapter_compat.py::test_runner_audit_still_flags_failures_and_native_events[unfinished_fallback_no_message] PASSED [ 53%]
+contract_tests\test_adapter_compat.py::test_runner_audit_still_flags_failures_and_native_events[unrelated_error] PASSED [ 56%]
+contract_tests\test_adapter_compat.py::test_v0_guard_accepts_fallback_and_reasoning_and_keeps_bytes PASSED [ 60%]
+contract_tests\test_adapter_compat.py::test_v0_guard_still_rejects_failures_and_native_events[fallback_message_but_no_turn_completed] PASSED [ 63%]
+contract_tests\test_adapter_compat.py::test_v0_guard_still_rejects_failures_and_native_events[native_command_after_fallback] PASSED [ 66%]
+contract_tests\test_adapter_compat.py::test_v0_guard_still_rejects_failures_and_native_events[native_command_without_notice] PASSED [ 70%]
+contract_tests\test_adapter_compat.py::test_v0_guard_still_rejects_failures_and_native_events[native_file_change_after_fallback] PASSED [ 73%]
+contract_tests\test_adapter_compat.py::test_v0_guard_still_rejects_failures_and_native_events[terminal_failed_turn] PASSED [ 76%]
+contract_tests\test_adapter_compat.py::test_v0_guard_still_rejects_failures_and_native_events[unfinished_fallback_no_message] PASSED [ 80%]
+contract_tests\test_adapter_compat.py::test_v0_guard_still_rejects_failures_and_native_events[unrelated_error] PASSED [ 83%]
+contract_tests\test_adapter_compat.py::test_original_k01_fallback_stream_is_accepted_by_all_layers PASSED [ 86%]
+contract_tests\test_adapter_compat.py::test_loop_executes_every_call_of_a_large_batch_in_order[17] PASSED [ 90%]
+contract_tests\test_adapter_compat.py::test_loop_executes_every_call_of_a_large_batch_in_order[40] PASSED [ 93%]
+contract_tests\test_adapter_compat.py::test_loop_batch_validation_and_budget_remain PASSED [ 96%]
+contract_tests\test_adapter_compat.py::test_model_effort_context_transport_and_schema_unchanged PASSED [100%]
+
+- generated xml file: [PROJECT_ROOT]\scratchpad\keeper\tamagov1_adapter_rerun_2026_10_16\contract_tests\out\junit.xml -
+============================= 30 passed in 0.60s ==============================
